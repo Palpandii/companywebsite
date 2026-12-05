@@ -2,7 +2,7 @@
 export const SITE = {
   owner: 'Palpandi M',
   role: 'Full Stack Developer',
-  email: 'lenotech@gmail.com',
+  email: 'lenotech.in@gmail.com',
   phone: '+91 9384904114',
   phoneHref: 'tel:+919384904114',
   location: '424/h4 North Street Mettamalai, Virudhunagar, Tamil Nadu, 626203',
