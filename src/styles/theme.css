@@ -1068,3 +1068,106 @@ html {
     filter: none;
   }
 }
+
+/* ==========================================================================
+   Projects: live sites open straight from the card image
+   ========================================================================== */
+.work-media-wrap.is-live {
+  display: block;
+  cursor: pointer;
+}
+
+.work-live-pill {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #fff;
+  background: rgba(17, 17, 17, 0.82);
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+}
+
+.work-live-pill i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  animation: livePulse 2s ease-out infinite;
+}
+
+.work-live-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  background: rgba(17, 17, 17, 0.55);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.work-live-overlay>span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  font-weight: 800;
+  color: var(--carbon);
+  background: var(--giallo);
+  border-radius: 999px;
+  transform: translateY(10px);
+  transition: transform 0.4s var(--ease);
+}
+
+@media (hover: hover) {
+
+  .work-media-wrap.is-live:hover .work-live-overlay,
+  .work-media-wrap.is-live:focus-visible .work-live-overlay {
+    opacity: 1;
+  }
+
+  .work-media-wrap.is-live:hover .work-live-overlay>span {
+    transform: none;
+  }
+}
+
+.work-live-btn.is-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  color: var(--carbon);
+  background: var(--giallo);
+  border-radius: 999px;
+  font-weight: 800;
+}
+
+.work-live-btn.is-primary:hover {
+  color: var(--giallo);
+  background: var(--carbon);
+}
+
+/* Project card buttons: dark "details", Giallo only for the live site */
+.work-view-btn {
+  color: #fff;
+  background: var(--carbon);
+  box-shadow: none;
+  --ripple: rgba(255, 192, 0, 0.35);
+}
+
+.work-view-btn:hover {
+  color: var(--giallo);
+}
+
+.work-live-btn.is-primary {
+  padding: 10px 18px;
+  border-radius: 12px;
+  box-shadow: none;
+}

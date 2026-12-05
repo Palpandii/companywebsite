@@ -17,9 +17,9 @@ function SplitWords({ text, start = 0 }) {
 
 // Real project screenshots that fade into each other inside the laptop mockup.
 const SHOTS = [
+  '/assets/images/vaigai_snacks.webp',
   '/assets/images/anish_crackers.webp',
-  '/assets/images/varathan_road_ways.webp',
-  '/assets/images/video_interview_ai.webp'
+  '/assets/images/velavan_transport.webp'
 ];
 
 export default function Hero() {

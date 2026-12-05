@@ -1,5 +1,40 @@
 [
   {
+    "slug": "vaigai-snacks",
+    "title": "Vaigai Snacks Online Store",
+    "filterGroup": "Client Work",
+    "badge": "Live Client Project",
+    "category": "E-Commerce (Client Project)",
+    "tagline": "Bilingual online snack shop for a Ponnamaravathy, Pudukkottai brand, with per-kilo pricing, WhatsApp and UPI ordering and a full admin panel.",
+    "cardText": "Tamil and English storefront selling murukku, mixture and kadala varieties by the kilo, with cart, wishlist, coupons, UPI QR payment and order tracking, plus an admin panel, backed by Spring Boot and MySQL.",
+    "summary": "Built and launched the online store for Vaigai Snacks, a traditional snacks brand in Ponnamaravathy, Pudukkottai. Customers browse the menu in Tamil or English, add snacks by the kilo, apply coupons and pay by UPI or send the order on WhatsApp, then track it with their order number. The owner runs products, categories, banners, orders, customers and reviews from a private admin panel. The site is live on its own domain, vaigaisnacks.in.",
+    "role": "Full stack design, engineering and launch for the client by Palpandi M",
+    "imageUrl": "/assets/images/vaigai_snacks.webp",
+    "imageAlt": "Vaigai Snacks home page with the headline Crunchy Murukku, Made to Munch over a brass bowl of murukku",
+    "liveUrl": "https://vaigaisnacks.in",
+    "repoUrl": "",
+    "sortOrder": 1,
+    "tech": [
+      "React.js",
+      "Vite",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Spring Boot",
+      "Java 17",
+      "MySQL",
+      "JWT",
+      "Railway",
+      "Vercel"
+    ],
+    "highlights": [
+      "Designed a bilingual (Tamil and English) React storefront with a hero slider, categories, cart drawer, wishlist and search, with every item priced per kilo",
+      "Built checkout that saves the order in MySQL first and gives the customer an order number, then sends the order on WhatsApp or takes payment through a UPI QR code",
+      "Added coupon codes and a public order-tracking page",
+      "Developed an admin panel with a sales dashboard and 7-day revenue chart, products, categories, banners, orders, customers, reviews and data export, secured with JWT",
+      "Deployed the Spring Boot API with MySQL on Railway and the frontend on Vercel, connected to the client's own domain vaigaisnacks.in"
+    ]
+  },
+  {
     "slug": "anish-crackers",
     "title": "Anish Crackers Storefront and Admin Panel",
     "filterGroup": "Client Work",
@@ -13,7 +48,7 @@
     "imageAlt": "Anish Crackers website home page showing the brand logo banner and the headline Born from the Fireworks Capital",
     "liveUrl": "https://www.anishcrackerssivakasi.in",
     "repoUrl": "",
-    "sortOrder": 1,
+    "sortOrder": 2,
     "tech": [
       "React.js",
       "React Router",
@@ -33,6 +68,41 @@
     ]
   },
   {
+    "slug": "velavan-transport",
+    "title": "Velavan Transport Parcel Management System",
+    "filterGroup": "Client Work",
+    "badge": "Client Project",
+    "category": "Logistics Software (Client Project)",
+    "tagline": "Booking, LR, tracking and accounts platform for a Sivakasi parcel service that runs across many hubs.",
+    "cardText": "Public parcel-tracking website plus a staff app for bookings, LR numbers, invoices, hubs, staff activity, accounts and reports, with WhatsApp updates to the sender and the receiver.",
+    "summary": "Built the complete parcel management system for Velavan Transport, a parcel service based in Sivakasi with routes to Vellore, Chennai, Bengaluru and more. Customers track parcels on the public website in Tamil or English. Staff at each hub create bookings, print LRs and invoices and update parcel status, while the admin controls hubs, staff logins, reports and accounts from one place.",
+    "role": "Full stack design and engineering for the client by Palpandi M",
+    "imageUrl": "/assets/images/velavan_transport.webp",
+    "imageAlt": "Velavan Transport home page with the headline Where's my parcel, a tracking number search box and a branded truck",
+    "liveUrl": "",
+    "repoUrl": "",
+    "sortOrder": 3,
+    "tech": [
+      "React.js",
+      "Vite",
+      "Recharts",
+      "Spring Boot",
+      "Java 17",
+      "Spring Security",
+      "JWT",
+      "MySQL",
+      "Railway"
+    ],
+    "highlights": [
+      "Built a bilingual (Tamil and English) public website where customers track a parcel by its LR number",
+      "Created bookings for Paid, To Pay and Credit parcels with per-box-size pricing, automatic LR numbers and the receiving hub's phone number on every LR",
+      "Sent booking updates on WhatsApp to both the sender and the receiver",
+      "Added admin and staff roles, unlimited staff logins and a daily staff activity view, with delete and cancel actions limited to the admin",
+      "Developed an accounts module with payments and outstanding balances, expenses, a daily cash book and monthly profit, along with invoices, CSV export and reports",
+      "Secured the Spring Boot API with JWT and request rate limiting, covered key flows with tests, and deployed it with MySQL on Railway"
+    ]
+  },
+  {
     "slug": "gayathiri-pyrotech",
     "title": "Gayathiri Pyrotech Storefront and Admin Panel",
     "filterGroup": "Client Work",
@@ -46,7 +116,7 @@
     "imageAlt": "Gayathiri Pyrotech admin dashboard with sales, order and pending order totals and a recent orders table (sample data)",
     "liveUrl": "",
     "repoUrl": "",
-    "sortOrder": 2,
+    "sortOrder": 4,
     "tech": [
       "React.js",
       "React Router",
@@ -65,96 +135,32 @@
     ]
   },
   {
-    "slug": "varathan-road-ways",
-    "title": "Varathan Road Ways Transport Management",
+    "slug": "wedding-invitation",
+    "title": "Digital Wedding Invitation Website",
     "filterGroup": "Client Work",
     "badge": "Client Project",
-    "category": "Logistics and Transport Management (Client Project)",
-    "tagline": "Parcel booking, LR tracking, invoicing and SMS alerts for a road transport and freight business.",
-    "cardText": "Booking and tracking system with LR numbers, five freight payment types, a public tracking page, invoices with CSV export, reports and SMS notifications, built with React and Spring Boot.",
-    "summary": "Built a transport management system for Varathan Road Ways. Staff book parcels with a generated LR number, move each one through a controlled status flow, issue invoices and review reports, while customers can look up a parcel on a public tracking page without logging in.",
-    "role": "Full stack design and engineering for the client by Palpandi M",
-    "imageUrl": "/assets/images/varathan_road_ways.webp",
-    "imageAlt": "Varathan Road Ways transport dashboard with parcel counts, a weekly booking chart and quick actions (sample data)",
-    "liveUrl": "",
-    "repoUrl": "",
-    "sortOrder": 3,
-    "tech": [
-      "React.js",
-      "Vite",
-      "Recharts",
-      "Spring Boot",
-      "Spring Security",
-      "JWT",
-      "MySQL",
-      "Twilio"
-    ],
-    "highlights": [
-      "Built a React dashboard with live data for bookings, parcels, customers, tracking, invoices, reports and settings, in both light and dark themes",
-      "Designed booking flows for Paid, From Pay, To Pay, Credit and COD freight types, with automatic LR and invoice number generation",
-      "Enforced a strict status flow of Booked, In Transit and Delivered (with Cancelled allowed before delivery), and exposed a masked, rate-limited public tracking endpoint",
-      "Secured the Spring Boot API with JWT, per-IP rate limiting on login and public routes, and a production profile that refuses to start without proper secrets",
-      "Added SMS notifications to sender and receiver on booking and delivery through Twilio or Fast2SMS, sent in the background so a failed SMS never blocks a booking",
-      "Added invoice CSV export and unit tests for the status flow and rate limiter"
-    ]
-  },
-  {
-    "slug": "video-interview-ai",
-    "title": "Video Interview AI Platform",
-    "filterGroup": "Full Stack & AI",
-    "badge": "Full Stack & AI",
-    "category": "Full Stack Web Application",
-    "tagline": "AI-powered mock video interviews with real-time NLP evaluation and WebRTC streaming.",
-    "cardText": "AI-powered mock interview platform conducting real-time video interviews and evaluating responses with NLP-based AI APIs, WebRTC audio/video streaming, and live speech-to-text feedback.",
-    "summary": "Built an AI-powered mock interview platform conducting real-time video interviews and evaluating responses using NLP-based AI APIs. Features WebRTC audio/video streaming with speech-to-text transcription to capture and analyze user answers in real time.",
-    "role": "Full stack architecture and engineering by Palpandi M",
-    "imageUrl": "/assets/images/video_interview_ai.webp",
-    "imageAlt": "Video interview platform showing a candidate on camera with live AI feedback",
-    "liveUrl": "",
-    "repoUrl": "",
-    "sortOrder": 4,
-    "tech": [
-      "React.js",
-      "Core Java",
-      "Spring Boot",
-      "REST API",
-      "WebRTC",
-      "AI/ML API"
-    ],
-    "highlights": [
-      "Built an AI-powered mock interview platform conducting real-time video interviews and evaluating responses using NLP-based AI APIs",
-      "Integrated WebRTC for live video/audio streaming with speech-to-text transcription to capture and analyze user answers in real time",
-      "Developed React.js frontend with dynamic question flow, timer controls, and instant AI-generated feedback after each answer",
-      "Engineered Java Spring Boot RESTful API endpoints for session persistence and scoring aggregates"
-    ]
-  },
-  {
-    "slug": "ticket-booking-system",
-    "title": "Ticket Booking System",
-    "filterGroup": "Core Java & MySQL",
-    "badge": "Core Java & MySQL",
-    "category": "Core Java and Database Architecture",
-    "tagline": "Modular ticket booking application with clean OOP design and JDBC persistence in MySQL.",
-    "cardText": "Modular ticket booking application using Core Java and OOP principles (encapsulation, inheritance, polymorphism), with JDBC and MySQL for seat availability and user records.",
-    "summary": "Developed a ticket booking application applying Core Java and OOP principles: encapsulation, inheritance, polymorphism. Implemented JDBC for database connectivity to manage seat availability, booking records, and user data in MySQL.",
-    "role": "Core Java and database engineering by Palpandi M",
-    "imageUrl": "/assets/images/saas_analytics.webp",
-    "imageAlt": "Ticket booking system architecture and booking dashboard",
+    "category": "Event Website (Client Project)",
+    "tagline": "Animated wedding invitation website, opened with a tap and shared on WhatsApp.",
+    "cardText": "Invitation site with an opening cover animation, live countdown, couple and family details, venue map, bus route, photo gallery and sound effects, made to share on WhatsApp.",
+    "summary": "Designed and built a digital wedding invitation for a family in Sathur. Guests open a printed-style invitation card with a tap, then scroll through the couple's details, a live countdown to the wedding, family members, the venue with a map, the bus route and a photo gallery, with gentle petal animations and sound effects.",
+    "role": "Design and development for the client by Palpandi M",
+    "imageUrl": "/assets/images/wedding_invitation.webp",
+    "imageAlt": "Wedding invitation website cover showing an invitation card with an Open Invitation button on a deep maroon background",
     "liveUrl": "",
     "repoUrl": "",
     "sortOrder": 5,
     "tech": [
-      "Core Java",
-      "Advanced Java",
-      "OOP",
-      "JDBC",
-      "MySQL"
+      "React.js",
+      "Vite",
+      "Tailwind CSS",
+      "Web Audio API",
+      "Netlify"
     ],
     "highlights": [
-      "Developed a ticket booking application using Core Java and OOP principles: encapsulation, inheritance, polymorphism",
-      "Implemented JDBC for database connectivity to manage seat availability, booking records, and user data in MySQL",
-      "Designed modular class structures for Ticket, Passenger, Booking, and Payment using clean OOP design patterns",
-      "Applied transactional integrity and prepared statements to prevent SQL injection"
+      "Created an opening cover that unfolds into the invitation with a tap, then unlocks scrolling",
+      "Added a live countdown, couple and family sections, venue details with a map and a bus route guide",
+      "Built a photo gallery, falling petal effects, a scroll progress bar and tap sound effects made with the Web Audio API (no audio files)",
+      "Kept it fast on mobile data and deployed it on Netlify for sharing as a single WhatsApp link"
     ]
   }
 ]

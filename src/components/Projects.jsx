@@ -46,10 +46,22 @@ export default function Projects() {
         <div className="work-grid">
           {visible.map((p) => (
             <article className="work-card" key={`${filter}-${p.slug}`}>
-              <div className="work-media-wrap">
-                <img src={p.imageUrl} alt={p.imageAlt || p.title} width="1280" height="714" loading="lazy" />
-                <span className="work-category-badge">{p.badge || p.filterGroup}</span>
-              </div>
+              {p.liveUrl ? (
+                <a className="work-media-wrap is-live" href={p.liveUrl} target="_blank" rel="noopener noreferrer"
+                  aria-label={`${t('projects.live')}: ${p.title}`}>
+                  <img src={p.imageUrl} alt={p.imageAlt || p.title} width="1280" height="714" loading="lazy" />
+                  <span className="work-category-badge">{p.badge || p.filterGroup}</span>
+                  <span className="work-live-pill"><i aria-hidden="true" />{p.liveUrl.replace(/^https?:\/\/(www\.)?/, '')}</span>
+                  <span className="work-live-overlay" aria-hidden="true">
+                    <span>{t('projects.live')} <Icon name="external" size={16} /></span>
+                  </span>
+                </a>
+              ) : (
+                <div className="work-media-wrap">
+                  <img src={p.imageUrl} alt={p.imageAlt || p.title} width="1280" height="714" loading="lazy" />
+                  <span className="work-category-badge">{p.badge || p.filterGroup}</span>
+                </div>
+              )}
               <div className="work-info-body">
                 <h3 className="work-card-title">{p.title}</h3>
                 <p className="work-card-desc">{p.cardText}</p>
@@ -62,7 +74,7 @@ export default function Projects() {
                     <Icon name="arrow" size={14} strokeWidth={2.5} />
                   </button>
                   {p.liveUrl && (
-                    <a className="work-live-btn" href={p.liveUrl} target="_blank" rel="noopener noreferrer">
+                    <a className="work-live-btn is-primary" href={p.liveUrl} target="_blank" rel="noopener noreferrer">
                       {t('projects.live')} <Icon name="external" size={14} />
                     </a>
                   )}
