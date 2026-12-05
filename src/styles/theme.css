@@ -912,3 +912,159 @@ html {
     color: var(--carbon);
   }
 }
+
+/* ==========================================================================
+   Contact: studio location map
+   ========================================================================== */
+.map-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  margin-top: 56px;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: var(--carbon);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.18);
+}
+
+.map-frame {
+  position: relative;
+  min-height: 380px;
+  background: #2a2a2a;
+}
+
+.map-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: grayscale(0.85) contrast(1.05) brightness(0.95);
+  transition: filter 0.6s var(--ease);
+}
+
+.map-card:hover .map-frame iframe,
+.map-frame:focus-within iframe {
+  filter: none;
+}
+
+/* Giallo edge between the map and the info panel */
+.map-frame::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--giallo);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.9s var(--ease-cine);
+}
+
+.map-card.in .map-frame::after,
+.map-card:hover .map-frame::after {
+  transform: scaleY(1);
+}
+
+.map-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 36px;
+  color: #fff;
+  background:
+    radial-gradient(320px 220px at 100% 0%, rgba(255, 192, 0, 0.16), transparent 70%),
+    var(--carbon);
+}
+
+.map-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--giallo);
+}
+
+.map-title {
+  color: #fff;
+  font-size: 1.6rem;
+}
+
+.map-address {
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.95rem;
+}
+
+.map-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.map-call {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+}
+
+.map-call svg {
+  color: var(--giallo);
+}
+
+.map-call:hover {
+  color: var(--giallo);
+}
+
+.map-info .btn-primary::after {
+  background: #fff;
+}
+
+@media (hover: hover) {
+  .map-info .btn-primary:hover {
+    color: var(--carbon);
+  }
+}
+
+@media (max-width: 860px) {
+  .map-card {
+    grid-template-columns: 1fr;
+    margin-top: 40px;
+    border-radius: 22px;
+  }
+
+  .map-frame {
+    min-height: 280px;
+  }
+
+  .map-frame::after {
+    top: auto;
+    left: 0;
+    width: auto;
+    height: 4px;
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  .map-card.in .map-frame::after {
+    transform: scaleX(1);
+  }
+
+  .map-info {
+    padding: 26px 22px;
+  }
+
+  /* Phones: keep the map in colour (no hover there) */
+  .map-frame iframe {
+    filter: none;
+  }
+}

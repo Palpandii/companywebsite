@@ -186,6 +186,37 @@ export default function Contact({ prefill, onToast }) {
           </div>
         </form>
       </div>
+
+      {SITE.mapEmbed && (
+        <div className="container">
+          <div className="map-card">
+            <div className="map-frame">
+              <iframe
+                src={SITE.mapEmbed}
+                title={t('map.title')}
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+            </div>
+            <div className="map-info">
+              <span className="map-eyebrow"><Icon name="pin" size={14} /> {t('map.eyebrow')}</span>
+              <h3 className="map-title">LenoTech Software</h3>
+              <p className="map-address">{t('site.location')}</p>
+              <div className="map-actions">
+                <a className="btn btn-primary btn-sm" href={SITE.mapLink} target="_blank" rel="noopener noreferrer">
+                  <span>{t('map.directions')}</span>
+                  <Icon name="arrow" size={16} className="btn-icon-right" />
+                </a>
+                <a className="map-call" href={SITE.phoneHref}>
+                  <Icon name="phone" size={16} />
+                  <span>{SITE.phone}</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

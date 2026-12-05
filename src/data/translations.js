@@ -148,6 +148,9 @@ export const ui = {
     'contact.toastMail': 'Your email app should open with the message ready to send.',
     'contact.toastCopied': 'Copied {email}',
     'contact.toastEmail': 'Email: {email}',
+    'map.eyebrow': 'Visit the studio',
+    'map.title': 'LenoTech Software location on Google Maps',
+    'map.directions': 'Get directions',
 
     // Footer
     'footer.mission':
@@ -341,6 +344,9 @@ export const ui = {
     'contact.toastMail': 'உங்கள் மின்னஞ்சல் ஆப் செய்தியுடன் திறக்கும்.',
     'contact.toastCopied': 'நகலெடுக்கப்பட்டது: {email}',
     'contact.toastEmail': 'மின்னஞ்சல்: {email}',
+    'map.eyebrow': 'எங்கள் அலுவலகம்',
+    'map.title': 'Google Maps-இல் LenoTech Software இருப்பிடம்',
+    'map.directions': 'வழி காட்டு',
 
     'footer.mission':
       'React, Spring Boot மற்றும் MySQL கொண்டு தொடக்கம் முதல் முடிவு வரை உருவாக்கப்படும் வெப்சைட்டுகளும் வெப் அப்ளிகேஷன்களும்.',

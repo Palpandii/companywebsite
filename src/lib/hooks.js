@@ -49,7 +49,7 @@ export function useToast(duration = 4000) {
 const REVEAL_SELECTOR = [
   '.section-header', '.service-card', '.work-card', '.cap-card', '.adv-card', '.pillar-item',
   '.about-narrative > *', '.vcard-aside', '.estimator-card', '.direct-connect-card',
-  '.contact-form-card', '.footer-top-grid > *', '.footer-cta-band',
+  '.contact-form-card', '.footer-top-grid > *', '.footer-cta-band', '.map-card',
   '.services-grid', '.work-grid', '.pricing-grid', '.acc', '.quotes-grid', '.stats-strip', '.marquee', '.capabilities-grid', '.advantage-cards-grid'
 ].join(',');
 
