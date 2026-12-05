@@ -66,7 +66,7 @@ export default function ParticleField() {
           const dy = a.y - b.y;
           const d = Math.sqrt(dx * dx + dy * dy);
           if (d < LINK) {
-            ctx.strokeStyle = `rgba(37, 99, 235, ${(1 - d / LINK) * 0.18})`;
+            ctx.strokeStyle = `rgba(255, 255, 255, ${(1 - d / LINK) * 0.12})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
@@ -76,13 +76,13 @@ export default function ParticleField() {
         }
         const md = Math.hypot(mouse.x - a.x, mouse.y - a.y);
         if (md < 160) {
-          ctx.strokeStyle = `rgba(14, 165, 233, ${(1 - md / 160) * 0.45})`;
+          ctx.strokeStyle = `rgba(255, 192, 0, ${(1 - md / 160) * 0.5})`;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(mouse.x, mouse.y);
           ctx.stroke();
         }
-        ctx.fillStyle = md < 160 ? 'rgba(14, 165, 233, 0.9)' : 'rgba(37, 99, 235, 0.45)';
+        ctx.fillStyle = md < 160 ? 'rgba(255, 192, 0, 0.95)' : 'rgba(255, 255, 255, 0.35)';
         ctx.beginPath();
         ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
         ctx.fill();

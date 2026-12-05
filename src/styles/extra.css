@@ -24,7 +24,7 @@
   z-index: 0;
   border-radius: 50%;
   pointer-events: none;
-  background: var(--ripple, rgba(37, 99, 235, 0.22));
+  background: var(--ripple, rgba(32, 32, 32, 0.22));
   transform: scale(0);
   opacity: 1;
   animation: rippleOut 0.65s cubic-bezier(0.22, 0.8, 0.3, 1) forwards;

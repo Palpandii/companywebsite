@@ -65,7 +65,7 @@ export default function App() {
         <TechMarquee />
         <Services />
         <Process />
-        <About />
+        <About onToast={showToast} />
         <Stack />
         <Projects />
         <Testimonials />

@@ -121,7 +121,7 @@ html.is-loading .split-word>span {
 }
 
 .gradient-text--animated .split-word>span {
-  background: linear-gradient(100deg, #1d4ed8 0%, #2563eb 25%, #0ea5e9 50%, #2563eb 75%, #1d4ed8 100%);
+  background: linear-gradient(100deg, #181818 0%, #202020 25%, #ffc000 50%, #202020 75%, #181818 100%);
   background-size: 300% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -176,7 +176,7 @@ html.is-loading .split-word>span {
   padding: 2px 12px;
   border-radius: 10px;
   color: var(--blue-700);
-  background: linear-gradient(135deg, var(--blue-50), #e0f2fe);
+  background: linear-gradient(135deg, var(--blue-50), #f2f2f2);
   border: 1px solid var(--blue-200);
   overflow: hidden;
 }
@@ -355,14 +355,14 @@ html.is-loading :is(.hero-status-pill, .hero-rotator, .hero-subtitle, .hero-cta-
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  border: 1.5px solid rgba(37, 99, 235, 0.45);
+  border: 1.5px solid rgba(32, 32, 32, 0.45);
   transition: transform 0.35s var(--ease), background 0.3s ease, border-color 0.3s ease;
 }
 
 .cursor-ring.is-hover::before {
   transform: scale(1.6);
-  background: rgba(59, 130, 246, 0.08);
-  border-color: rgba(37, 99, 235, 0.25);
+  background: rgba(255, 192, 0, 0.08);
+  border-color: rgba(32, 32, 32, 0.25);
 }
 
 .cursor-ring.is-down::before {
@@ -384,7 +384,7 @@ html.is-loading :is(.hero-status-pill, .hero-rotator, .hero-subtitle, .hero-cta-
 
 .cursor-ring.is-media::before {
   transform: scale(2.3);
-  background: rgba(29, 78, 216, 0.88);
+  background: rgba(24, 24, 24, 0.88);
   border-color: transparent;
   backdrop-filter: blur(2px);
 }
@@ -443,7 +443,7 @@ html.is-loading :is(.hero-status-pill, .hero-rotator, .hero-subtitle, .hero-cta-
   border-radius: inherit;
   padding: 1.5px;
   pointer-events: none;
-  background: radial-gradient(260px circle at var(--gx, 50%) var(--gy, 0%), #3b82f6, #38bdf8 40%, transparent 70%);
+  background: radial-gradient(260px circle at var(--gx, 50%) var(--gy, 0%), #ffc000, #ffc000 40%, transparent 70%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
@@ -467,7 +467,7 @@ html.is-loading :is(.hero-status-pill, .hero-rotator, .hero-subtitle, .hero-cta-
   inset: -2px;
   z-index: -1;
   border-radius: calc(var(--radius-xl, 28px) + 2px);
-  background: conic-gradient(from var(--angle, 0deg), #3b82f6, #38bdf8, #a5b4fc, #2563eb, #3b82f6);
+  background: conic-gradient(from var(--angle, 0deg), #ffc000, #ffc000, #ffe08a, #202020, #ffc000);
   animation: auroraSpin 8s linear infinite;
   opacity: 0.85;
 }
@@ -502,7 +502,7 @@ html.is-loading :is(.hero-status-pill, .hero-rotator, .hero-subtitle, .hero-cta-
   position: absolute;
   inset: -5px;
   border-radius: inherit;
-  border: 2px solid rgba(59, 130, 246, 0.35);
+  border: 2px solid rgba(255, 192, 0, 0.35);
   animation: avatarPulse 2.6s ease-out infinite;
 }
 
@@ -617,7 +617,7 @@ kbd {
   justify-content: center;
   align-items: flex-start;
   padding: 12vh 16px 16px;
-  background: rgba(7, 18, 51, 0.42);
+  background: rgba(0, 0, 0, 0.42);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   animation: fadeIn 0.2s ease both;
@@ -630,7 +630,7 @@ kbd {
   border-radius: 20px;
   background: rgba(255, 255, 255, 0.96);
   border: 1px solid var(--line);
-  box-shadow: 0 40px 100px rgba(7, 18, 51, 0.35);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.35);
   animation: cmdIn 0.35s var(--spring) both;
 }
 
@@ -842,8 +842,8 @@ kbd {
   padding: 48px 52px;
   border-radius: 30px;
   color: #fff;
-  background: linear-gradient(125deg, #0b1f5c 0%, #1d4ed8 55%, #0ea5e9 120%);
-  box-shadow: 0 30px 80px rgba(29, 78, 216, 0.35);
+  background: linear-gradient(125deg, #181818 0%, #181818 55%, #ffc000 120%);
+  box-shadow: 0 30px 80px rgba(24, 24, 24, 0.35);
 }
 
 .site-footer {
@@ -869,7 +869,7 @@ kbd {
   right: -80px;
   top: -200px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.55), transparent 65%);
+  background: radial-gradient(circle, rgba(255, 192, 0, 0.55), transparent 65%);
   animation: glowDrift 9s ease-in-out infinite alternate;
 }
 
@@ -890,7 +890,7 @@ kbd {
 }
 
 .footer-cta-text p {
-  color: rgba(219, 234, 254, 0.88);
+  color: rgba(255, 255, 255, 0.88);
 }
 
 .footer-cta-actions {
@@ -902,7 +902,7 @@ kbd {
 .btn-light {
   color: var(--blue-700);
   background: #fff;
-  box-shadow: 0 10px 26px rgba(7, 18, 51, 0.25);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
 }
 
 .btn-ghost-light {
@@ -915,7 +915,7 @@ kbd {
 @media (hover: hover) {
   .btn-light:hover {
     transform: translateY(-2px);
-    box-shadow: 0 16px 34px rgba(7, 18, 51, 0.32);
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.32);
   }
 
   .btn-ghost-light:hover {
@@ -987,14 +987,14 @@ kbd {
   letter-spacing: -0.06em;
   text-align: center;
   user-select: none;
-  background: linear-gradient(180deg, rgba(37, 99, 235, 0.16) 0%, rgba(37, 99, 235, 0) 85%);
+  background: linear-gradient(180deg, rgba(32, 32, 32, 0.16) 0%, rgba(32, 32, 32, 0) 85%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .footer-giant-word span {
-  background: linear-gradient(180deg, rgba(14, 165, 233, 0.3) 0%, rgba(14, 165, 233, 0) 85%);
+  background: linear-gradient(180deg, rgba(255, 192, 0, 0.3) 0%, rgba(255, 192, 0, 0) 85%);
   -webkit-background-clip: text;
   background-clip: text;
 }
@@ -1070,230 +1070,404 @@ kbd {
 
 
 /* ==========================================================================
-   About profile card → compact "developer ID card" on phones
-   (desktop keeps the full card; everything below is phone/tablet only)
+   About: visiting card (Deep Midnight Teal · Soft Pearl · Vibrant Neon Lime)
    ========================================================================== */
-.profile-id-chip,
-.profile-id-meta {
-  display: none;
+.vcard-aside {
+  --vc-teal: #181818;
+  --vc-teal-2: #232323;
+  --vc-pearl: #FFFFFF;
+  --vc-lime: #FFC000;
+  position: sticky;
+  top: calc(var(--nav-height) + 24px);
+  display: grid;
+  gap: 14px;
 }
 
-@media (max-width: 860px) {
-  .about-profile-card {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    grid-template-areas:
-      "head head"
-      "meta meta"
-      "soc  cta";
-    align-items: center;
-    gap: 16px 12px;
-    padding: 20px;
-    overflow: hidden;
-    border: 0;
-    border-radius: 24px;
-    color: #fff;
-    box-shadow: 0 24px 50px rgba(11, 31, 92, 0.32);
+.vcard {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  width: 100%;
+  aspect-ratio: 1.75 / 1;
+  padding: 22px 24px 22px 30px;
+  text-align: left;
+  font: inherit;
+  color: var(--vc-pearl);
+  background:
+    radial-gradient(340px circle at 100% 0%, rgba(255, 192, 0, 0.18), transparent 60%),
+    radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1.4px) 0 0 / 18px 18px,
+    linear-gradient(145deg, var(--vc-teal) 0%, var(--vc-teal-2) 100%);
+  border: 0;
+  border-radius: 22px;
+  box-shadow: 0 28px 60px rgba(24, 24, 24, 0.38), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.5s var(--ease), box-shadow 0.4s var(--ease);
+}
+
+/* Lime edge bar */
+.vcard::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 7px;
+  background: var(--vc-lime);
+  z-index: -1;
+}
+
+.vcard-wedge {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  width: 32%;
+  height: 34%;
+  background: var(--vc-lime);
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  opacity: 0.95;
+}
+
+.vcard-shine {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, 0.18) 46%, rgba(255, 192, 0, 0.16) 52%, transparent 64%) -220% 0 / 220% 100% no-repeat;
+  animation: vcShine 5.5s ease-in-out 1.2s infinite;
+}
+
+@keyframes vcShine {
+
+  0%,
+  55% {
+    background-position: -220% 0;
   }
 
-  /* Rotating aurora stays as the border; the inner fill turns into a dark glass card. */
-  .about-profile-card::before {
-    border-radius: 26px;
+  100% {
+    background-position: 220% 0;
+  }
+}
+
+@media (hover: hover) {
+  .vcard:hover {
+    transform: translateY(-4px) rotate(-0.6deg);
+    box-shadow: 0 36px 70px rgba(24, 24, 24, 0.45), inset 0 0 0 1px rgba(255, 192, 0, 0.3);
+  }
+}
+
+.vcard.is-open {
+  box-shadow: 0 30px 64px rgba(24, 24, 24, 0.45), 0 0 0 3px var(--vc-lime);
+}
+
+.vcard-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.vcard-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.vcard-brand img {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+}
+
+.vcard-brand b {
+  color: var(--vc-lime);
+}
+
+.vcard-tap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--vc-teal);
+  background: var(--vc-lime);
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 0 0 0 rgba(255, 192, 0, 0.6);
+  animation: vcPulse 2.4s ease-out infinite;
+}
+
+@keyframes vcPulse {
+  to {
+    box-shadow: 0 0 0 10px rgba(255, 192, 0, 0);
+  }
+}
+
+.vcard-body {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+}
+
+.vcard-photo {
+  flex-shrink: 0;
+  width: 104px;
+  height: 104px;
+  padding: 4px;
+  border-radius: 50%;
+  background: var(--vc-lime);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.vcard-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--vc-teal);
+}
+
+.vcard-info {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.vcard-name {
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--vc-pearl);
+}
+
+.vcard-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--vc-lime);
+}
+
+.vcard-lines {
+  display: grid;
+  gap: 4px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.vcard-lines>span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.88);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vcard-lines svg {
+  flex-shrink: 0;
+  color: var(--vc-lime);
+}
+
+/* Download options that slide open under the card */
+.vcard-actions {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s var(--ease);
+}
+
+.vcard-actions.is-open {
+  grid-template-rows: 1fr;
+}
+
+.vcard-actions-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.vcard-action {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  font: inherit;
+  text-align: left;
+  color: var(--vc-teal);
+  background: var(--vc-pearl);
+  border: 1.5px solid rgba(24, 24, 24, 0.12);
+  border-radius: 16px;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.3s ease, transform 0.4s var(--ease), border-color 0.25s ease, background 0.25s ease;
+}
+
+.vcard-actions.is-open .vcard-action {
+  opacity: 1;
+  transform: none;
+}
+
+.vcard-actions.is-open .vcard-action:nth-child(2) {
+  transition-delay: 0.06s;
+}
+
+.vcard-action:hover {
+  border-color: var(--vc-lime);
+  background: #fff;
+}
+
+.vcard-action:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.vcard-action-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  color: var(--vc-teal);
+  background: var(--vc-lime);
+}
+
+.vcard-action strong {
+  display: block;
+  font-size: 0.86rem;
+  line-height: 1.25;
+}
+
+.vcard-action small {
+  display: block;
+  font-size: 0.72rem;
+  color: rgba(24, 24, 24, 0.65);
+}
+
+.vcard-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.vcard-socials {
+  display: flex;
+  gap: 8px;
+}
+
+.vcard-socials a {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  color: var(--vc-teal);
+  background: var(--vc-pearl);
+  border: 1.5px solid rgba(24, 24, 24, 0.12);
+  border-radius: 13px;
+  transition: transform 0.25s var(--ease), background 0.25s ease, color 0.25s ease;
+}
+
+.vcard-socials a:hover {
+  transform: translateY(-2px);
+  color: var(--vc-lime);
+  background: var(--vc-teal);
+}
+
+.vcard-cta {
+  color: var(--vc-teal);
+  background: var(--vc-lime);
+  box-shadow: 0 8px 20px rgba(255, 192, 0, 0.35);
+}
+
+@media (hover: hover) {
+  .vcard-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(255, 192, 0, 0.5);
+  }
+}
+
+@media (max-width: 960px) {
+  .vcard-aside {
+    position: relative;
+    top: auto;
+    max-width: 520px;
+    width: 100%;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 580px) {
+  .vcard {
+    aspect-ratio: auto;
+    gap: 16px;
+    padding: 18px 18px 20px 24px;
+    border-radius: 20px;
   }
 
-  .about-profile-card::after {
-    inset: 1.5px;
-    border-radius: 23px;
-    background:
-      radial-gradient(260px circle at 100% 0%, rgba(56, 189, 248, 0.35), transparent 60%),
-      radial-gradient(220px circle at 0% 100%, rgba(99, 102, 241, 0.35), transparent 60%),
-      linear-gradient(140deg, #0b1f5c 0%, #102a7a 55%, #0c4a8a 100%);
+  .vcard-wedge {
+    width: 30%;
+    height: 14%;
   }
 
-  .about-profile-card>div:first-child {
-    display: contents;
-  }
-
-  /* Dotted texture + holographic shine sweep */
-  .profile-card-header::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    border-radius: 24px;
-    background:
-      linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.16) 45%, rgba(147, 197, 253, 0.18) 50%, transparent 62%) -200% 0 / 200% 100% no-repeat,
-      radial-gradient(rgba(255, 255, 255, 0.10) 1px, transparent 1.3px) 0 0 / 16px 16px;
-    animation: idShine 5s ease-in-out 1s infinite;
-  }
-
-  @keyframes idShine {
-
-    0%,
-    55% {
-      background-position: -200% 0, 0 0;
-    }
-
-    100% {
-      background-position: 200% 0, 0 0;
-    }
-  }
-
-  .profile-card-header {
-    grid-area: head;
-    margin: 0;
+  .vcard-body {
     gap: 14px;
   }
 
-  .profile-avatar-symbol {
-    width: 54px;
-    height: 54px;
-    border-radius: 17px;
-    font-size: 1.1rem;
-    background: linear-gradient(135deg, #60a5fa, #2563eb);
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.14), 0 10px 24px rgba(37, 99, 235, 0.55);
+  .vcard-photo {
+    width: 82px;
+    height: 82px;
+    padding: 3px;
   }
 
-  .profile-avatar-symbol::after {
-    border-color: rgba(147, 197, 253, 0.5);
+  .vcard-name {
+    font-size: 1.2rem;
   }
 
-  .profile-id-details {
-    min-width: 0;
+  .vcard-title {
+    font-size: 0.7rem;
   }
 
-  .profile-id-details h3 {
-    color: #fff;
-    font-size: 1.12rem;
+  .vcard-lines {
+    margin-top: 8px;
+    padding-top: 8px;
   }
 
-  .profile-title-text {
-    color: rgba(191, 219, 254, 0.85);
-    font-size: 0.82rem;
+  .vcard-lines>span {
+    font-size: 0.74rem;
   }
 
-  .profile-id-chip {
-    display: inline-block;
-    align-self: flex-start;
-    margin-left: auto;
-    padding: 4px 10px;
-    font-size: 0.72rem;
-    font-weight: 800;
-    letter-spacing: 0.02em;
-    color: #fff;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 999px;
-    white-space: nowrap;
+  .vcard-actions-inner {
+    grid-template-columns: 1fr;
   }
-
-  .profile-id-chip b {
-    color: #7dd3fc;
-  }
-
-  .profile-id-meta {
-    grid-area: meta;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding: 12px 0;
-    border-block: 1px dashed rgba(255, 255, 255, 0.18);
-  }
-
-  .profile-id-live,
-  .profile-id-loc {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 5px 11px;
-    font-size: 0.76rem;
-    font-weight: 700;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.08);
-  }
-
-  .profile-id-live {
-    color: #86efac;
-  }
-
-  .profile-id-live i {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #22c55e;
-    animation: livePulse 2s ease-out infinite;
-  }
-
-  .profile-id-loc {
-    color: rgba(219, 234, 254, 0.9);
-  }
-
-  /* The long studio paragraph and full address stay on desktop only. */
-  .profile-company-callout,
-  .status-indicator-box {
-    display: none;
-  }
-
-  .profile-socials {
-    grid-area: soc;
-    margin: 0;
-    gap: 8px;
-    flex-wrap: nowrap;
-  }
-
-  .profile-socials .social-link {
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    justify-content: center;
-    color: #fff;
-    background: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.2);
-  }
-
-  .profile-socials .social-link span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-  }
-
-  .profile-card-footer {
-    grid-area: cta;
-    justify-content: flex-end;
-    padding: 0;
-    border: 0;
-  }
-
-  .profile-card-footer .btn {
-    height: 44px;
-    padding: 0 16px;
-    white-space: nowrap;
-    color: var(--blue-700);
-    background: #fff;
-    border-color: transparent;
-    box-shadow: 0 8px 20px rgba(7, 18, 51, 0.3);
-  }
-}
-
-html[lang="ta"] .profile-card-footer .btn {
-  font-size: 0.8rem;
 }
 
 @media (max-width: 360px) {
-  .profile-id-chip {
+  .vcard-tap {
     display: none;
-  }
-
-  .profile-card-footer .btn {
-    padding: 0 12px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .profile-card-header::after {
+
+  .vcard-shine,
+  .vcard-tap {
     animation: none;
   }
 }

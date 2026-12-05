@@ -5,7 +5,7 @@ const finePointer = () =>
   window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
   !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const TILT_SELECTOR = '.service-card, .work-card, .cap-card, .adv-card, .about-profile-card, .price-card';
+const TILT_SELECTOR = '.service-card, .work-card, .cap-card, .adv-card, .price-card';
 const MAGNET_SELECTOR = '.btn, .back-to-top-ring, .cmd-trigger';
 
 /**
@@ -139,7 +139,7 @@ export function burstConfetti(originX = window.innerWidth / 2, originY = window.
   const ctx = canvas.getContext('2d');
   ctx.scale(dpr, dpr);
 
-  const colors = ['#2563eb', '#3b82f6', '#38bdf8', '#93c5fd', '#facc15', '#22c55e'];
+  const colors = ['#ffc000', '#ffd54d', '#917300', '#202020', '#ffffff'];
   const pieces = Array.from({ length: 120 }, () => {
     const angle = Math.random() * Math.PI * 2;
     const speed = 4 + Math.random() * 9;

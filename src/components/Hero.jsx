@@ -114,6 +114,10 @@ export default function Hero() {
             </div>
           </div>
 
+          <div className="hero-pips" aria-hidden="true">
+            {SHOTS.map((src, i) => <i key={src} style={{ '--i': i }} />)}
+          </div>
+
           <div className="phone-mock">
             <div className="phone-mock-screen">
               <img className="phone-mock-logo" src="/assets/logo.webp" alt="" width="34" height="34" />
