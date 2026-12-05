@@ -7,12 +7,14 @@ import './styles/extra.css';
 import './styles/sections.css';
 import './styles/premium.css';
 
+// Same as <React.StrictMode><LanguageProvider><App /></LanguageProvider></React.StrictMode>,
+// written without JSX tags so copy-paste can never strip them.
 createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
-    <LanguageProvider>
-      <App />
-    </LanguageProvider>
-  </React.StrictMode>
+  React.createElement(
+    React.StrictMode,
+    null,
+    React.createElement(LanguageProvider, null, React.createElement(App))
+  )
 );
 
 // Fade out the static preloader from index.html once the page has loaded,
