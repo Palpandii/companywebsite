@@ -67,6 +67,8 @@ export function LanguageProvider({ children }) {
       STACK: src.STACK,
       ADVANTAGES: src.ADVANTAGES,
       SERVICE_OPTIONS: src.SERVICE_OPTIONS,
+      PROCESS: src.PROCESS,
+      FAQ: src.FAQ,
       PROJECTS: projects
     };
   }, [lang]);

@@ -12,24 +12,33 @@ import Footer from './components/Footer.jsx';
 import { useClickEffects, useScrollReveal, useToast } from './lib/hooks.js';
 import ScrollProgress from './components/ScrollProgress.jsx';
 import MobileDock from './components/MobileDock.jsx';
-import Process from './components/Process.jsx';
-import Pricing from './components/Pricing.jsx';
-import Faq from './components/Faq.jsx';
-import Testimonials from './components/Testimonials.jsx';
+import { useLanguage } from './context/LanguageContext.jsx';
+import Preloader from './components/Preloader.jsx';
+import CursorFollower from './components/CursorFollower.jsx';
 import StatsStrip from './components/StatsStrip.jsx';
 import TechMarquee from './components/TechMarquee.jsx';
-import WhatsAppFloat from './components/WhatsAppFloat.jsx';
-import { useLanguage } from './context/LanguageContext.jsx';
+import Process from './components/Process.jsx';
+import FAQ from './components/FAQ.jsx';
+import BackToTop from './components/BackToTop.jsx';
+import CommandPalette from './components/CommandPalette.jsx';
+import { burstConfetti, useKonami, useTiltAndMagnet } from './lib/premium.js';
 
 export default function App() {
   const { t } = useLanguage();
   useScrollReveal();
   useClickEffects();
+  useTiltAndMagnet();
   const [toast, showToast] = useToast();
+  useKonami(useCallback(() => {
+    burstConfetti();
+    showToast(t('toast.konami'));
+  }, [showToast, t]));
   const [prefill, setPrefill] = useState(null);
 
   const applyScope = useCallback((scope) => {
     setPrefill({ ...scope, nonce: Date.now() });
+    const btn = document.activeElement?.getBoundingClientRect?.();
+    burstConfetti(btn ? btn.left + btn.width / 2 : undefined, btn ? btn.top + btn.height / 2 : undefined);
     document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
     showToast(t('toast.scope'));
   }, [showToast, t]);
@@ -43,6 +52,8 @@ export default function App() {
         <div className="grid-overlay" />
       </div>
 
+      <Preloader />
+      <CursorFollower />
       <ScrollProgress />
       <a className="skip-link" href="#services">{t('a11y.skip')}</a>
       <Header />
@@ -50,23 +61,22 @@ export default function App() {
       <main>
         <Hero />
         <StatsStrip />
-        <TechMarquee />
         <Services />
-        <Process />
         <About />
         <Stack />
+        <TechMarquee />
         <Projects />
-        <Testimonials />
+        <Process />
         <Estimator onApply={applyScope} />
-        <Pricing onApply={applyScope} />
         <Advantage />
-        <Faq />
+        <FAQ />
         <Contact prefill={prefill} onToast={showToast} />
       </main>
 
       <Footer />
       <MobileDock />
-      <WhatsAppFloat />
+      <BackToTop />
+      <CommandPalette onToast={showToast} />
 
       <div className={`toast-notice${toast.visible ? ' show' : ''}`} role="status" aria-live="polite">
         {toast.text}

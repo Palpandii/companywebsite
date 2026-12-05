@@ -1,27 +1,39 @@
 import { SITE } from '../config.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
+import { Fragment, useMemo } from 'react';
 import Icon from './Icon.jsx';
+import ParticleField from './ParticleField.jsx';
+import RotatingWords from './RotatingWords.jsx';
 
-// Real project screenshots that fade into each other inside the laptop mockup.
-const SHOTS = [
-  '/assets/images/anish_crackers.webp',
-  '/assets/images/varathan_road_ways.webp',
-  '/assets/images/video_interview_ai.webp'
-];
+/** Splits a line into words that rise in one after another. */
+function SplitWords({ text, start = 0 }) {
+  return String(text).split(' ').map((word, i) => (
+    <Fragment key={i}>
+      {i > 0 && ' '}
+      <span className="split-word" style={{ '--w': start + i }}><span>{word}</span></span>
+    </Fragment>
+  ));
+}
 
 export default function Hero() {
   const { t } = useLanguage();
+  const words = useMemo(() => t('hero.rotate').split('|'), [t]);
+  const title1 = t('hero.title1');
+  const title1Count = String(title1).split(' ').length;
 
-  // Soft blue spotlight that follows a mouse pointer (ignored for touch).
+  // Soft blue spotlight + subtle 3D parallax of the mockup that follow a mouse pointer (ignored for touch).
   const trackPointer = (e) => {
     if (e.pointerType !== 'mouse') return;
     const box = e.currentTarget.getBoundingClientRect();
     e.currentTarget.style.setProperty('--mx', `${e.clientX - box.left}px`);
     e.currentTarget.style.setProperty('--my', `${e.clientY - box.top}px`);
+    e.currentTarget.style.setProperty('--px', ((e.clientX - box.left) / box.width - 0.5).toFixed(3));
+    e.currentTarget.style.setProperty('--py', ((e.clientY - box.top) / box.height - 0.5).toFixed(3));
   };
 
   return (
     <section className="hero-section" id="hero" aria-labelledby="hero-title" onPointerMove={trackPointer}>
+      <ParticleField />
       <div className="hero-spotlight" aria-hidden="true" />
       <div className="container hero-layout">
         <div className="hero-content-wrapper">
@@ -31,10 +43,16 @@ export default function Hero() {
           </div>
 
           <h1 className="hero-title" id="hero-title">
-            {t('hero.title1')}
+            <SplitWords text={title1} />
             <br />
-            <span className="gradient-text">{t('hero.title2')}</span>
+            <span className="gradient-text gradient-text--animated"><SplitWords text={t('hero.title2')} start={title1Count} /></span>
           </h1>
+
+          <p className="hero-rotator">
+            <Icon name="sparkle" size={16} />
+            <span>{t('hero.rotatePrefix')}</span>
+            <RotatingWords words={words} />
+          </p>
 
           <p className="hero-subtitle">{t('hero.subtitle', { owner: SITE.owner })}</p>
 
@@ -81,17 +99,24 @@ export default function Hero() {
               <div className="mockup-status-tag">{t('hero.status')}</div>
             </div>
 
-            <div className="mockup-media-container mockup-media--shots">
-              {SHOTS.map((src, i) => (
-                <img key={src} className="mockup-shot" src={src} alt="" width="1280" height="714"
-                  loading={i ? 'lazy' : 'eager'} style={{ '--i': i }} />
-              ))}
+            <div className="mockup-media-container">
+              <div className="code-rail"><i /><i /><i /><i /></div>
+              <div className="code-body">
+                <span className="code-line" style={{ '--i': 0 }}><span className="c">// LenoTech</span></span>
+                <span className="code-line" style={{ '--i': 1 }}><span className="k">const</span> <span className="f">site</span> = build({'{'}</span>
+                <span className="code-line" style={{ '--i': 2 }}>{'  '}frontend: <span className="s">'React'</span>,</span>
+                <span className="code-line" style={{ '--i': 3 }}>{'  '}backend: <span className="s">'Spring Boot'</span>,</span>
+                <span className="code-line" style={{ '--i': 4 }}>{'  '}database: <span className="s">'MySQL'</span>,</span>
+                <span className="code-line" style={{ '--i': 5 }}>{'  '}responsive: <span className="k">true</span>,</span>
+                <span className="code-line" style={{ '--i': 6 }}>{'}'});</span>
+                <span className="code-line" style={{ '--i': 7 }}>site.<span className="f">launch</span>();<span className="code-caret" /></span>
+              </div>
             </div>
           </div>
 
           <div className="phone-mock">
             <div className="phone-mock-screen">
-              <img className="phone-mock-logo" src="/assets/logo.webp" alt="" width="34" height="34" />
+              <img className="phone-mock-logo" src="/assets/logo.svg" alt="" width="34" height="34" />
               <span className="phone-mock-line w1" />
               <span className="phone-mock-line w2" />
               <span className="phone-mock-line w3" />

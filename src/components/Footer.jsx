@@ -1,6 +1,17 @@
 import { SITE } from '../config.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
+import { useEffect, useState } from 'react';
 import Icon from './Icon.jsx';
+
+function LocalClock() {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(id);
+  }, []);
+  const time = now.toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+  return <span className="footer-clock-time" suppressHydrationWarning>{time}</span>;
+}
 
 export default function Footer() {
   const { t, content } = useLanguage();
@@ -8,6 +19,24 @@ export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="container">
+        <div className="footer-cta-band">
+          <div className="footer-cta-glow" aria-hidden="true" />
+          <div className="footer-cta-text">
+            <h2>{t('cta.title')}</h2>
+            <p>{t('cta.desc')}</p>
+          </div>
+          <div className="footer-cta-actions">
+            <a href="#contact" className="btn btn-light">
+              <span>{t('cta.primary')}</span>
+              <Icon name="arrow" size={18} className="btn-icon-right" />
+            </a>
+            <a href={`https://wa.me/${SITE.whatsapp}`} className="btn btn-ghost-light" target="_blank" rel="noopener noreferrer">
+              <Icon name="chat" size={18} />
+              <span>WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
         <div className="footer-top-grid">
           <div className="footer-brand-col">
             <div className="footer-brand-title">Leno<span>Tech</span></div>
@@ -16,6 +45,14 @@ export default function Footer() {
               <span className="footer-dev-title">{t('site.role')}</span>
             </div>
             <p className="footer-mission-statement">{t('footer.mission')}</p>
+            <div className="footer-clock">
+              <span className="footer-clock-dot" aria-hidden="true" />
+              <div>
+                <span className="footer-clock-label">{t('footer.localTime')}</span>
+                <LocalClock />
+                <span className="footer-clock-note">{t('footer.available')}</span>
+              </div>
+            </div>
           </div>
 
           <div className="footer-links-col">
@@ -41,6 +78,8 @@ export default function Footer() {
             </ul>
           </div>
         </div>
+
+        <div className="footer-giant-word" aria-hidden="true">Leno<span>Tech</span></div>
 
         <div className="footer-bottom-row">
           <div className="footer-copy-text">

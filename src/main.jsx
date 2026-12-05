@@ -5,6 +5,7 @@ import { LanguageProvider } from './context/LanguageContext.jsx';
 import './styles/style.css';
 import './styles/extra.css';
 import './styles/sections.css';
+import './styles/premium.css';
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
@@ -15,10 +16,24 @@ createRoot(document.getElementById('root')).render(
 );
 
 // Fade out the static preloader from index.html once the page has loaded.
-const pre = document.getElementById('preloader');
-if (pre) {
-  const hide = () => { pre.classList.add('done'); setTimeout(() => pre.remove(), 600); };
-  if (document.readyState === 'complete') setTimeout(hide, 300);
-  else window.addEventListener('load', () => setTimeout(hide, 300), { once: true });
-  setTimeout(hide, 4000); // never block the page if a resource hangs
+const preloader = document.getElementById('preloader');
+
+if (preloader) {
+  let hidden = false;
+
+  const hide = () => {
+    if (hidden) return;
+    hidden = true;
+    preloader.classList.add('done');
+    setTimeout(() => preloader.remove(), 600);
+  };
+
+  if (document.readyState === 'complete') {
+    setTimeout(hide, 300);
+  } else {
+    window.addEventListener('load', () => setTimeout(hide, 300), { once: true });
+  }
+
+  // Never block the page if a resource hangs.
+  setTimeout(hide, 4000);
 }
