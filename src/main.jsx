@@ -7,41 +7,27 @@ import './styles/extra.css';
 import './styles/sections.css';
 import './styles/premium.css';
 
-const root = createRoot(document.getElementById('root'));
-
-root.render(
-  React.createElement(
-    React.StrictMode,
-    null,
-    React.createElement(
-      LanguageProvider,
-      null,
-      React.createElement(App)
-    )
-  )
+createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <LanguageProvider>
+      <App />
+    </LanguageProvider>
+  </React.StrictMode>
 );
 
-const preloader = document.getElementById('preloader');
+// Fade out the static preloader from index.html once the page has loaded,
+// then start the hero entrance animations (index.html holds them with .is-loading).
+const pre = document.getElementById('preloader');
 let hidden = false;
-
-function hide() {
+const hide = () => {
   if (hidden) return;
   hidden = true;
   document.documentElement.classList.remove('is-loading');
-  if (preloader) {
-    preloader.classList.add('done');
-    setTimeout(function () {
-      preloader.remove();
-    }, 600);
+  if (pre) {
+    pre.classList.add('done');
+    setTimeout(() => pre.remove(), 600);
   }
-}
-
-if (document.readyState === 'complete') {
-  setTimeout(hide, 300);
-} else {
-  window.addEventListener('load', function () {
-    setTimeout(hide, 300);
-  }, { once: true });
-}
-
-setTimeout(hide, 4000);
+};
+if (document.readyState === 'complete') setTimeout(hide, 300);
+else window.addEventListener('load', () => setTimeout(hide, 300), { once: true });
+setTimeout(hide, 4000); // never block the page if a resource hangs
