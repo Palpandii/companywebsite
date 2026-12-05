@@ -15,25 +15,26 @@ createRoot(document.getElementById('root')).render(
   </React.StrictMode>
 );
 
-// Fade out the static preloader from index.html once the page has loaded.
+// Fade out the static preloader from index.html once the page has loaded,
+// then release the hero entrance animations.
 const preloader = document.getElementById('preloader');
+let hidden = false;
 
-if (preloader) {
-  let hidden = false;
-
-  const hide = () => {
-    if (hidden) return;
-    hidden = true;
+const hide = () => {
+  if (hidden) return;
+  hidden = true;
+  document.documentElement.classList.remove('is-loading');
+  if (preloader) {
     preloader.classList.add('done');
     setTimeout(() => preloader.remove(), 600);
-  };
-
-  if (document.readyState === 'complete') {
-    setTimeout(hide, 300);
-  } else {
-    window.addEventListener('load', () => setTimeout(hide, 300), { once: true });
   }
+};
 
-  // Never block the page if a resource hangs.
-  setTimeout(hide, 4000);
+if (document.readyState === 'complete') {
+  setTimeout(hide, 300);
+} else {
+  window.addEventListener('load', () => setTimeout(hide, 300), { once: true });
 }
+
+// Never block the page if a resource hangs.
+setTimeout(hide, 4000);
