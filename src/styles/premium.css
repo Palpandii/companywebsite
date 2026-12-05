@@ -583,7 +583,7 @@ html.is-loading :is(.hero-status-pill, .hero-rotator, .hero-subtitle, .hero-cta-
   align-items: center;
   gap: 8px;
   height: 40px;
-  padding: 0 10px 0 12px;
+  padding: 0 14px 0 12px;
   font: inherit;
   color: var(--muted);
   background: var(--surface);
@@ -758,6 +758,11 @@ kbd {
 
 .cmd-brand b {
   color: var(--blue-600);
+}
+
+.cmd-trigger-label {
+  font-size: 0.88rem;
+  font-weight: 600;
 }
 
 /* ==========================================================================
@@ -1060,5 +1065,235 @@ kbd {
   .hero-particles,
   .hero-scroll-cue {
     display: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   About profile card → compact "developer ID card" on phones
+   (desktop keeps the full card; everything below is phone/tablet only)
+   ========================================================================== */
+.profile-id-chip,
+.profile-id-meta {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .about-profile-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      "head head"
+      "meta meta"
+      "soc  cta";
+    align-items: center;
+    gap: 16px 12px;
+    padding: 20px;
+    overflow: hidden;
+    border: 0;
+    border-radius: 24px;
+    color: #fff;
+    box-shadow: 0 24px 50px rgba(11, 31, 92, 0.32);
+  }
+
+  /* Rotating aurora stays as the border; the inner fill turns into a dark glass card. */
+  .about-profile-card::before {
+    border-radius: 26px;
+  }
+
+  .about-profile-card::after {
+    inset: 1.5px;
+    border-radius: 23px;
+    background:
+      radial-gradient(260px circle at 100% 0%, rgba(56, 189, 248, 0.35), transparent 60%),
+      radial-gradient(220px circle at 0% 100%, rgba(99, 102, 241, 0.35), transparent 60%),
+      linear-gradient(140deg, #0b1f5c 0%, #102a7a 55%, #0c4a8a 100%);
+  }
+
+  .about-profile-card>div:first-child {
+    display: contents;
+  }
+
+  /* Dotted texture + holographic shine sweep */
+  .profile-card-header::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: 24px;
+    background:
+      linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.16) 45%, rgba(147, 197, 253, 0.18) 50%, transparent 62%) -200% 0 / 200% 100% no-repeat,
+      radial-gradient(rgba(255, 255, 255, 0.10) 1px, transparent 1.3px) 0 0 / 16px 16px;
+    animation: idShine 5s ease-in-out 1s infinite;
+  }
+
+  @keyframes idShine {
+
+    0%,
+    55% {
+      background-position: -200% 0, 0 0;
+    }
+
+    100% {
+      background-position: 200% 0, 0 0;
+    }
+  }
+
+  .profile-card-header {
+    grid-area: head;
+    margin: 0;
+    gap: 14px;
+  }
+
+  .profile-avatar-symbol {
+    width: 54px;
+    height: 54px;
+    border-radius: 17px;
+    font-size: 1.1rem;
+    background: linear-gradient(135deg, #60a5fa, #2563eb);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.14), 0 10px 24px rgba(37, 99, 235, 0.55);
+  }
+
+  .profile-avatar-symbol::after {
+    border-color: rgba(147, 197, 253, 0.5);
+  }
+
+  .profile-id-details {
+    min-width: 0;
+  }
+
+  .profile-id-details h3 {
+    color: #fff;
+    font-size: 1.12rem;
+  }
+
+  .profile-title-text {
+    color: rgba(191, 219, 254, 0.85);
+    font-size: 0.82rem;
+  }
+
+  .profile-id-chip {
+    display: inline-block;
+    align-self: flex-start;
+    margin-left: auto;
+    padding: 4px 10px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .profile-id-chip b {
+    color: #7dd3fc;
+  }
+
+  .profile-id-meta {
+    grid-area: meta;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 0;
+    border-block: 1px dashed rgba(255, 255, 255, 0.18);
+  }
+
+  .profile-id-live,
+  .profile-id-loc {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 11px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .profile-id-live {
+    color: #86efac;
+  }
+
+  .profile-id-live i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #22c55e;
+    animation: livePulse 2s ease-out infinite;
+  }
+
+  .profile-id-loc {
+    color: rgba(219, 234, 254, 0.9);
+  }
+
+  /* The long studio paragraph and full address stay on desktop only. */
+  .profile-company-callout,
+  .status-indicator-box {
+    display: none;
+  }
+
+  .profile-socials {
+    grid-area: soc;
+    margin: 0;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+
+  .profile-socials .social-link {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    justify-content: center;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  .profile-socials .social-link span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .profile-card-footer {
+    grid-area: cta;
+    justify-content: flex-end;
+    padding: 0;
+    border: 0;
+  }
+
+  .profile-card-footer .btn {
+    height: 44px;
+    padding: 0 16px;
+    white-space: nowrap;
+    color: var(--blue-700);
+    background: #fff;
+    border-color: transparent;
+    box-shadow: 0 8px 20px rgba(7, 18, 51, 0.3);
+  }
+}
+
+html[lang="ta"] .profile-card-footer .btn {
+  font-size: 0.8rem;
+}
+
+@media (max-width: 360px) {
+  .profile-id-chip {
+    display: none;
+  }
+
+  .profile-card-footer .btn {
+    padding: 0 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-card-header::after {
+    animation: none;
   }
 }

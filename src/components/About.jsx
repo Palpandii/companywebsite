@@ -17,6 +17,8 @@ function SocialLink({ href, label, path }) {
 export default function About() {
   const { t, content } = useLanguage();
   const { ABOUT } = content;
+  // "Virudhunagar, Tamil Nadu" out of the full postal address, for the small phone card.
+  const shortLocation = SITE.location.split(',').slice(1, 3).map((x) => x.trim()).join(', ');
   return (
     <section className="about-section" id="about" aria-labelledby="about-title">
       <div className="container about-grid">
@@ -54,6 +56,13 @@ export default function About() {
                 <h3>{SITE.owner}</h3>
                 <span className="profile-title-text">{t('site.role')}</span>
               </div>
+              <span className="profile-id-chip" aria-hidden="true">Leno<b>Tech</b></span>
+            </div>
+
+            {/* Compact status line, shown only on the phone ID-card layout. */}
+            <div className="profile-id-meta">
+              <span className="profile-id-live"><i aria-hidden="true" />{t('hero.status')}</span>
+              <span className="profile-id-loc"><Icon name="pin" size={13} />{shortLocation}</span>
             </div>
 
             <div className="profile-company-callout">

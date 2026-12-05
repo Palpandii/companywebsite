@@ -3,8 +3,6 @@ import { SITE } from '../config.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import Icon from './Icon.jsx';
 
-const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
-
 /** Ctrl/Cmd + K quick navigation: jump to any section or run a contact action from the keyboard. */
 export default function CommandPalette({ onToast }) {
   const { t, content, lang, setLang } = useLanguage();
@@ -159,7 +157,7 @@ export function CommandTrigger() {
       onClick={() => window.dispatchEvent(new Event('open-command-palette'))}
     >
       <Icon name="search" size={16} />
-      <kbd>{isMac ? '⌘' : 'Ctrl'} K</kbd>
+      <span className="cmd-trigger-label">{t('cmd.search')}</span>
     </button>
   );
 }
