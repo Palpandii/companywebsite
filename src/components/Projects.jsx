@@ -248,7 +248,6 @@ export default function Projects() {
             <button type="button" className="work-scroller-btn is-next" onClick={() => slide(1)} disabled={current === last} aria-label={t('projects.scrollNext')}>
               <Icon name="arrow" size={18} strokeWidth={2.5} />
             </button>
-            <span className="work-scroller-hint">{t(pinned ? 'projects.scrollHintWheel' : 'projects.scrollHintSwipe')}</span>
           </div>
         )}
         </div>
