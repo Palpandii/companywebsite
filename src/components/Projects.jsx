@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { usePinnedScroll } from '../lib/premium.js';
 import { playProjectSound, setSoundsEnabled, soundsEnabled } from '../lib/projectSounds.js';
 import { playProjectFx } from '../lib/projectFx.js';
@@ -23,6 +24,33 @@ export default function Projects() {
 
   const visible = filter === ALL ? projects : projects.filter((p) => p.groupKey === filter);
   const selected = selectedSlug ? projects.find((p) => p.slug === selectedSlug) : null;
+  const selectedIndex = selected ? visible.findIndex((p) => p.slug === selected.slug) : -1;
+  const step = useCallback((dir) => {
+    if (selectedIndex < 0 || visible.length < 2) return;
+    setSelectedSlug(visible[(selectedIndex + dir + visible.length) % visible.length].slug);
+  }, [selectedIndex, visible]);
+  const closeModal = useCallback(() => setSelectedSlug(null), []);
+
+  // Every project has its own link (#project/slug) that opens it straight away, so a card can be shared with a client.
+  useEffect(() => {
+    const fromHash = () => {
+      const m = window.location.hash.match(/^#project\/([\w-]+)$/);
+      if (m && projects.some((p) => p.slug === m[1])) {
+        setFilter(ALL);
+        setSelectedSlug(m[1]);
+        document.getElementById('work')?.scrollIntoView();
+      }
+    };
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+    return () => window.removeEventListener('hashchange', fromHash);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    const url = window.location.pathname + window.location.search;
+    if (selectedSlug) window.history.replaceState(null, '', `${url}#project/${selectedSlug}`);
+    else if (window.location.hash.startsWith('#project/')) window.history.replaceState(null, '', `${url}#work`);
+  }, [selectedSlug]);
 
   // The search palette can open a project directly
   useEffect(() => {
@@ -88,8 +116,13 @@ export default function Projects() {
         <div className="work-pin-sticky">
         <div className="work-stage-word" aria-hidden="true">Work</div>
         <div className={`work-grid${pinned ? ' is-hscroll' : ''}`} ref={trackRef}>
-          {visible.map((p) => (
-            <article className={`work-card work-card--${p.sound || 'plain'}`} key={`${filter}-${p.slug}`} onClickCapture={celebrate(p)}>
+          {visible.map((p, i) => (
+            <article
+              className={`work-card work-card--${p.sound || 'plain'}${p.color ? ' has-brand' : ''}`}
+              key={`${filter}-${p.slug}`}
+              style={p.color ? { '--brand': p.color, '--brand-accent': p.accent } : undefined}
+              onClickCapture={celebrate(p)}
+            >
               {p.liveUrl ? (
                 <a className="work-media-wrap is-live" href={p.liveUrl} target="_blank" rel="noopener noreferrer"
                   aria-label={`${t('projects.live')}: ${p.title}`}>
@@ -107,6 +140,9 @@ export default function Projects() {
                 </div>
               )}
               <div className="work-info-body">
+                <span className="work-card-index" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}<em>/{String(visible.length).padStart(2, '0')}</em>
+                </span>
                 <h3 className="work-card-title">{p.title}</h3>
                 <p className="work-card-desc">{p.cardText}</p>
                 <div className="work-tech-chips">
@@ -138,7 +174,17 @@ export default function Projects() {
         </div>
       </div>
 
-      {selected && <ProjectModal project={selected} onClose={() => setSelectedSlug(null)} />}
+      {/* Rendered on <body> so the section's transforms can't trap it under the header */}
+      {selected && createPortal(
+        <ProjectModal
+          project={selected}
+          onClose={closeModal}
+          onPrev={() => step(-1)}
+          onNext={() => step(1)}
+          position={{ n: selectedIndex + 1, total: visible.length }}
+        />,
+        document.body
+      )}
     </section>
   );
 }

@@ -33,7 +33,9 @@
       "Developed an admin panel with a sales dashboard and 7-day revenue chart, products, categories, banners, orders, customers, reviews and data export, secured with JWT",
       "Deployed the Spring Boot API with MySQL on Railway and the frontend on Vercel, connected to the client's own domain vaigaisnacks.in"
     ],
-    "sound": "sweets"
+    "sound": "sweets",
+    "color": "#3a0a12",
+    "accent": "#f2b33d"
   },
   {
     "slug": "anish-crackers",
@@ -67,7 +69,42 @@
       "Secured the admin area with JWT authentication and added Cloudinary image uploads and a PDF generation service built on OpenPDF",
       "Wrote a startup catalog seeder that loads 219 products and 17 categories into an empty database, then deployed the backend with MySQL on Railway"
     ],
-    "sound": "crackers"
+    "sound": "crackers",
+    "color": "#0e1a45",
+    "accent": "#ff8a1e"
+  },
+  {
+    "slug": "as-crackers",
+    "title": "AS Crackers Online Fireworks Store",
+    "filterGroup": "Client Work",
+    "badge": "Live Client Project",
+    "category": "E-Commerce (Client Project)",
+    "tagline": "Night-sky themed fireworks shop for a Sivakasi wholesale and retail brand, built to make ordering crackers quick and easy.",
+    "cardText": "Fireworks storefront with 191 products across 24 categories, instant product search, an order cart and an admin panel, backed by Spring Boot and MySQL.",
+    "summary": "Built the online store for AS Crackers, a wholesale and retail fireworks seller in Sivakasi. Customers search and browse fancy crackers, sparklers and gift boxes, build their order in the cart and send it straight to the shop, while the owner keeps products, prices and orders up to date from the admin panel.",
+    "role": "Full stack design and engineering for the client by Palpandi M",
+    "imageUrl": "/assets/images/as_crackers.webp",
+    "imageAlt": "AS Crackers website home page with the headline Light up the night, the Sivakasi way and the AS Crackers logo with fireworks",
+    "liveUrl": "https://ascrackersworld.in",
+    "repoUrl": "",
+    "sortOrder": 3,
+    "tech": [
+      "React.js",
+      "Spring Boot",
+      "Java",
+      "MySQL",
+      "REST API"
+    ],
+    "highlights": [
+      "Designed a night-sky fireworks theme with the AS Crackers brand, a live search bar for crackers, sparklers and gift boxes, and a Your Order cart",
+      "Organised a catalog of 191 products in 24 categories with category browsing and product pages",
+      "Built a Spring Boot REST API with MySQL so the owner's product and price changes show on the site immediately",
+      "Added an admin panel for products, categories, prices and incoming orders",
+      "Deployed the store on its own domain, ascrackersworld.in"
+    ],
+    "sound": "crackers",
+    "color": "#1c1238",
+    "accent": "#f5a524"
   },
   {
     "slug": "lenotech-cargo",
@@ -83,7 +120,7 @@
     "imageAlt": "LenoTech Cargo home page with the headline Where's my parcel, a tracking number search box and a LenoTech Cargo branded truck",
     "liveUrl": "",
     "repoUrl": "",
-    "sortOrder": 3,
+    "sortOrder": 4,
     "tech": [
       "React.js",
       "Vite",
@@ -104,7 +141,9 @@
       "Secured the Spring Boot API with JWT and request rate limiting, covered key flows with tests, and deployed it with MySQL on Railway",
       "Built to be white-labelled: each parcel company gets its own name, logo, hubs and phone numbers"
     ],
-    "sound": "vehicle"
+    "sound": "vehicle",
+    "color": "#0b2a7a",
+    "accent": "#ff9f1c"
   },
   {
     "slug": "gayathiri-pyrotech",
@@ -120,7 +159,7 @@
     "imageAlt": "Gayathiri Pyrotech admin dashboard with sales, order and pending order totals and a recent orders table (sample data)",
     "liveUrl": "",
     "repoUrl": "",
-    "sortOrder": 4,
+    "sortOrder": 5,
     "tech": [
       "React.js",
       "React Router",
@@ -137,7 +176,9 @@
       "Created an admin panel covering dashboard, products, categories, banners, orders, customers, payments, estimates, purchases, expenses, taxes, reports and user accounts",
       "Secured the admin area with JWT authentication and added Cloudinary image uploads and PDF estimate generation using OpenPDF"
     ],
-    "sound": "crackers"
+    "sound": "crackers",
+    "color": "#23104a",
+    "accent": "#ff3d8b"
   },
   {
     "slug": "wedding-invitation",
@@ -153,7 +194,7 @@
     "imageAlt": "Wedding invitation website cover showing an invitation card with an Open Invitation button on a deep maroon background",
     "liveUrl": "",
     "repoUrl": "",
-    "sortOrder": 5,
+    "sortOrder": 6,
     "tech": [
       "React.js",
       "Vite",
@@ -167,6 +208,8 @@
       "Built a photo gallery, falling petal effects, a scroll progress bar and tap sound effects made with the Web Audio API (no audio files)",
       "Kept it fast on mobile data and deployed it on Netlify for sharing as a single WhatsApp link"
     ],
-    "sound": "kettimelam"
+    "sound": "kettimelam",
+    "color": "#3d0d1f",
+    "accent": "#e9b649"
   }
 ]

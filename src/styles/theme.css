@@ -1980,3 +1980,255 @@ html[lang="ta"] .work-sound-hint {
     opacity: 1;
   }
 }
+
+/* =====================================================================
+   BRAND-COLOURED PROJECTS
+   Each project card and its details window wear that client's own colours,
+   set from `color` (deep brand tone) and `accent` (highlight) in projects.json.
+   ===================================================================== */
+.work-section .work-card.has-brand {
+  --glow: color-mix(in srgb, var(--brand-accent) 55%, transparent);
+  background:
+    radial-gradient(120% 70% at 100% 100%, color-mix(in srgb, var(--brand-accent) 22%, transparent), transparent 60%),
+    linear-gradient(165deg, var(--brand) 0%, color-mix(in srgb, var(--brand) 62%, #000) 100%);
+  border-color: color-mix(in srgb, var(--brand-accent) 28%, transparent);
+  color: #fff;
+}
+
+.work-card.has-brand .work-info-body {
+  position: relative;
+  background: transparent;
+  border-top: 3px solid var(--brand-accent);
+}
+
+.work-card.has-brand .work-card-title {
+  color: #fff;
+}
+
+.work-card.has-brand .work-card-desc {
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.work-card.has-brand .tech-tag-sm {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.work-card.has-brand .work-category-badge {
+  color: #141414;
+  background: var(--brand-accent);
+  border-color: transparent;
+}
+
+.work-card.has-brand .work-view-btn {
+  color: #141414;
+  background: var(--brand-accent);
+  border-color: var(--brand-accent);
+}
+
+.work-card.has-brand .work-view-btn:hover {
+  background: #fff;
+  border-color: #fff;
+}
+
+.work-card.has-brand .work-live-btn.is-primary {
+  color: var(--brand-accent);
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--brand-accent) 60%, transparent);
+}
+
+.work-card.has-brand .work-live-btn.is-primary:hover {
+  color: #141414;
+  background: var(--brand-accent);
+}
+
+.work-card.has-brand .work-media-wrap {
+  border-bottom: 0;
+}
+
+/* Showroom lot number: 01/06 */
+.work-card-index {
+  display: block;
+  margin-bottom: 10px;
+  font-family: var(--font-display, inherit);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--brand-accent, var(--giallo, #ffc000));
+}
+
+.work-card-index em {
+  font-style: normal;
+  opacity: 0.45;
+}
+
+@media (hover: hover) {
+  .work-section .work-card.has-brand:hover {
+    border-color: color-mix(in srgb, var(--brand-accent) 70%, transparent);
+  }
+
+  .work-card.has-brand:hover .work-card-title {
+    color: var(--brand-accent);
+  }
+}
+
+/* ---- Details window in the client's colours ---- */
+.modal-window[data-brand] {
+  padding-top: 42px;
+}
+
+.modal-brand-bar {
+  display: none;
+}
+
+.modal-window[data-brand] .modal-brand-bar {
+  display: block;
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--brand), var(--brand-accent), var(--brand));
+}
+
+.modal-window[data-brand] .modal-hero {
+  box-shadow: 0 20px 50px color-mix(in srgb, var(--brand) 35%, transparent);
+}
+
+.modal-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding-right: 48px;
+}
+
+.modal-window[data-brand] .modal-category {
+  color: var(--brand);
+}
+
+.modal-count {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted, #6b6b6b);
+}
+
+.modal-window[data-brand] .modal-heading {
+  border-left: 3px solid var(--brand-accent);
+  padding-left: 10px;
+}
+
+.modal-window[data-brand] .case-step {
+  background: color-mix(in srgb, var(--brand) 6%, transparent);
+  border-color: color-mix(in srgb, var(--brand) 16%, transparent);
+}
+
+.modal-window[data-brand] .modal-list li > span:first-child {
+  color: var(--brand);
+}
+
+.modal-links {
+  flex-wrap: wrap;
+}
+
+.modal-similar-btn,
+.modal-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 16px;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  border-radius: 999px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.modal-similar-btn {
+  color: #fff;
+  background: var(--brand, #181818);
+  border: 1px solid var(--brand, #181818);
+}
+
+.modal-similar-btn:hover {
+  transform: translateY(-2px);
+  color: #141414;
+  background: var(--brand-accent, #ffc000);
+  border-color: var(--brand-accent, #ffc000);
+}
+
+.modal-copy-btn {
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--line, rgba(0, 0, 0, 0.15));
+}
+
+.modal-copy-btn:hover {
+  transform: translateY(-2px);
+  border-color: currentColor;
+}
+
+/* Previous / next project */
+.modal-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line, rgba(0, 0, 0, 0.1));
+}
+
+.modal-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 16px;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--line, rgba(0, 0, 0, 0.15));
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.modal-nav-btn:first-child svg {
+  transform: rotate(180deg);
+}
+
+.modal-nav-btn:hover {
+  color: #fff;
+  background: var(--brand, #181818);
+  border-color: var(--brand, #181818);
+}
+
+.modal-nav-hint {
+  font-size: 0.75rem;
+  color: var(--muted, #6b6b6b);
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .modal-nav-hint {
+    display: none;
+  }
+
+  .modal-nav-btn span {
+    display: none;
+  }
+
+  .modal-nav-btn {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+}
