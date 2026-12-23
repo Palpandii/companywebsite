@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { usePinnedScroll } from '../lib/premium.js';
+import { usePinnedScroll, scrollPageTo } from '../lib/premium.js';
 import { playProjectSound, setSoundsEnabled, soundsEnabled } from '../lib/projectSounds.js';
 import { playProjectFx } from '../lib/projectFx.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
@@ -8,6 +8,10 @@ import Icon from './Icon.jsx';
 import ProjectModal from './ProjectModal.jsx';
 
 const ALL = '__all__';
+// Neighbouring cards never share a layout: photo on top, full-bleed poster, or framed in a browser window.
+const LAYOUTS = ['classic', 'poster', 'framed'];
+const clamp01 = (v) => Math.min(1, Math.max(0, v));
+const navHeight = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-height')) || 76;
 
 export default function Projects() {
   const { t, content } = useLanguage();
@@ -78,6 +82,62 @@ export default function Projects() {
   const trackRef = useRef(null);
   const pinned = usePinnedScroll(pinRef, trackRef, [filter, visible.length]);
 
+  // Scroll controls under the cards: arrows step one project at a time, the bar can be dragged.
+  // They work with the pinned wheel scroll on laptops and with the swipe row on phones.
+  const [progress, setProgress] = useState(0);
+  const [canScroll, setCanScroll] = useState(false);
+  const metrics = useCallback(() => {
+    const pin = pinRef.current;
+    const track = trackRef.current;
+    if (!pin || !track) return null;
+    if (pinned) {
+      const distance = pin.offsetHeight - track.parentElement.offsetHeight;
+      return { distance, p: distance > 0 ? clamp01((navHeight() - pin.getBoundingClientRect().top) / distance) : 0 };
+    }
+    const distance = track.scrollWidth - track.clientWidth;
+    return { distance, p: distance > 0 ? clamp01(track.scrollLeft / distance) : 0 };
+  }, [pinned]);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return undefined;
+    let frame = 0;
+    const read = () => {
+      frame = 0;
+      const m = metrics();
+      if (!m) return;
+      setCanScroll(m.distance > 4);
+      setProgress(m.p);
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(read); };
+    read();
+    const settle = setTimeout(read, 400);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    track.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      clearTimeout(settle);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      track.removeEventListener('scroll', onScroll);
+    };
+  }, [metrics, filter, visible.length]);
+
+  const scrollToProgress = (p, immediate = false) => {
+    const m = metrics();
+    if (!m) return;
+    if (pinned) {
+      const top = window.scrollY + pinRef.current.getBoundingClientRect().top - navHeight();
+      scrollPageTo(top + clamp01(p) * m.distance, immediate);
+    } else {
+      trackRef.current.scrollTo({ left: clamp01(p) * m.distance, behavior: immediate ? 'auto' : 'smooth' });
+    }
+  };
+  const last = Math.max(1, visible.length - 1);
+  const current = Math.round(progress * last);
+  const slide = (dir) => scrollToProgress(Math.min(last, Math.max(0, current + dir)) / last);
+
   return (
     <section className="work-section" id="work" aria-labelledby="work-title">
       <div className="work-stage" aria-hidden="true">
@@ -118,7 +178,7 @@ export default function Projects() {
         <div className={`work-grid${pinned ? ' is-hscroll' : ''}`} ref={trackRef}>
           {visible.map((p, i) => (
             <article
-              className={`work-card work-card--${p.sound || 'plain'}${p.color ? ' has-brand' : ''}`}
+              className={`work-card work-card--${p.sound || 'plain'} work-layout--${LAYOUTS[i % LAYOUTS.length]}${p.color ? ' has-brand' : ''}${i === current && canScroll ? ' is-current' : ''}`}
               key={`${filter}-${p.slug}`}
               style={p.color ? { '--brand': p.color, '--brand-accent': p.accent } : undefined}
               onClickCapture={celebrate(p)}
@@ -126,7 +186,9 @@ export default function Projects() {
               {p.liveUrl ? (
                 <a className="work-media-wrap is-live" href={p.liveUrl} target="_blank" rel="noopener noreferrer"
                   aria-label={`${t('projects.live')}: ${p.title}`}>
+                  <span className="work-browser-dots" aria-hidden="true"><i /><i /><i /></span>
                   <img src={p.imageUrl} alt={p.imageAlt || p.title} width="1280" height="714" loading="lazy" />
+                  <span className="work-media-shade" aria-hidden="true" />
                   <span className="work-category-badge">{p.badge || p.filterGroup}</span>
                   <span className="work-live-pill"><i aria-hidden="true" />{p.liveUrl.replace(/^https?:\/\/(www\.)?/, '')}</span>
                   <span className="work-live-overlay" aria-hidden="true">
@@ -135,7 +197,9 @@ export default function Projects() {
                 </a>
               ) : (
                 <div className="work-media-wrap">
+                  <span className="work-browser-dots" aria-hidden="true"><i /><i /><i /></span>
                   <img src={p.imageUrl} alt={p.imageAlt || p.title} width="1280" height="714" loading="lazy" />
+                  <span className="work-media-shade" aria-hidden="true" />
                   <span className="work-category-badge">{p.badge || p.filterGroup}</span>
                 </div>
               )}
@@ -163,11 +227,28 @@ export default function Projects() {
             </article>
           ))}
         </div>
-        {pinned && (
-          <div className="work-pin-hud" aria-hidden="true">
-            <span className="work-pin-count">{String(visible.length).padStart(2, '0')} · {t('projects.title')}</span>
-            <span className="work-pin-bar"><i /></span>
-            <span className="work-pin-hint">Scroll <Icon name="arrow" size={14} /></span>
+        {canScroll && visible.length > 1 && (
+          <div className="work-scroller" style={{ '--p': progress }}>
+            <span className="work-scroller-count" aria-live="polite">
+              <b>{String(current + 1).padStart(2, '0')}</b> / {String(visible.length).padStart(2, '0')}
+            </span>
+            <button type="button" className="work-scroller-btn" onClick={() => slide(-1)} disabled={current === 0} aria-label={t('projects.scrollPrev')}>
+              <Icon name="arrow" size={18} strokeWidth={2.5} />
+            </button>
+            <input
+              type="range"
+              className="work-scroller-range"
+              min="0"
+              max="1000"
+              step="1"
+              value={Math.round(progress * 1000)}
+              onChange={(e) => scrollToProgress(Number(e.target.value) / 1000, true)}
+              aria-label={t('projects.scrollBar')}
+            />
+            <button type="button" className="work-scroller-btn is-next" onClick={() => slide(1)} disabled={current === last} aria-label={t('projects.scrollNext')}>
+              <Icon name="arrow" size={18} strokeWidth={2.5} />
+            </button>
+            <span className="work-scroller-hint">{t(pinned ? 'projects.scrollHintWheel' : 'projects.scrollHintSwipe')}</span>
           </div>
         )}
         </div>

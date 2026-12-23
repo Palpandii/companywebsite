@@ -75,6 +75,7 @@ export function useSmoothScroll() {
         autoRaf: true,
         prevent: (node) => !!node.closest?.('.cmd-panel, .modal-window, [role="dialog"], .nav-menu, [data-lenis-prevent]')
       });
+      window.__lenis = lenis;
       const sync = () => (document.body.style.overflow === 'hidden' ? lenis.stop() : lenis.start());
       observer = new MutationObserver(sync);
       observer.observe(document.body, { attributes: true, attributeFilter: ['style', 'class'] });
@@ -85,8 +86,15 @@ export function useSmoothScroll() {
       cancelled = true;
       observer?.disconnect();
       lenis?.destroy();
+      if (window.__lenis === lenis) window.__lenis = undefined;
     };
   }, []);
+}
+
+/** Scrolls the page to y, through Lenis when it is running so the two never fight. */
+export function scrollPageTo(y, immediate = false) {
+  if (window.__lenis) window.__lenis.scrollTo(y, { immediate, duration: 0.9 });
+  else window.scrollTo({ top: y, behavior: immediate ? 'auto' : 'smooth' });
 }
 
 /** Project screenshots drift a little slower than the page while scrolling. */
