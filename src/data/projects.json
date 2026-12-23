@@ -32,7 +32,8 @@
       "Added coupon codes and a public order-tracking page",
       "Developed an admin panel with a sales dashboard and 7-day revenue chart, products, categories, banners, orders, customers, reviews and data export, secured with JWT",
       "Deployed the Spring Boot API with MySQL on Railway and the frontend on Vercel, connected to the client's own domain vaigaisnacks.in"
-    ]
+    ],
+    "sound": "sweets"
   },
   {
     "slug": "anish-crackers",
@@ -65,7 +66,8 @@
       "Created an admin panel covering dashboard, products, categories, banners, orders, customers, payments, estimates, purchases, expenses, taxes, reports and user accounts",
       "Secured the admin area with JWT authentication and added Cloudinary image uploads and a PDF generation service built on OpenPDF",
       "Wrote a startup catalog seeder that loads 219 products and 17 categories into an empty database, then deployed the backend with MySQL on Railway"
-    ]
+    ],
+    "sound": "crackers"
   },
   {
     "slug": "lenotech-cargo",
@@ -101,7 +103,8 @@
       "Developed an accounts module with payments and outstanding balances, expenses, a daily cash book and monthly profit, along with invoices, CSV export and reports",
       "Secured the Spring Boot API with JWT and request rate limiting, covered key flows with tests, and deployed it with MySQL on Railway",
       "Built to be white-labelled: each parcel company gets its own name, logo, hubs and phone numbers"
-    ]
+    ],
+    "sound": "vehicle"
   },
   {
     "slug": "gayathiri-pyrotech",
@@ -133,7 +136,8 @@
       "Developed a Spring Boot REST API with MySQL that serves the catalog, banners, orders and estimates to the storefront and admin panel",
       "Created an admin panel covering dashboard, products, categories, banners, orders, customers, payments, estimates, purchases, expenses, taxes, reports and user accounts",
       "Secured the admin area with JWT authentication and added Cloudinary image uploads and PDF estimate generation using OpenPDF"
-    ]
+    ],
+    "sound": "crackers"
   },
   {
     "slug": "wedding-invitation",
@@ -162,6 +166,7 @@
       "Added a live countdown, couple and family sections, venue details with a map and a bus route guide",
       "Built a photo gallery, falling petal effects, a scroll progress bar and tap sound effects made with the Web Audio API (no audio files)",
       "Kept it fast on mobile data and deployed it on Netlify for sharing as a single WhatsApp link"
-    ]
+    ],
+    "sound": "kettimelam"
   }
 ]

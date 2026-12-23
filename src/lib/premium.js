@@ -182,6 +182,7 @@ export function usePinnedScroll(pinRef, trackRef, deps = []) {
       const p = distance ? Math.min(1, Math.max(0, (nav - top) / distance)) : 0;
       track.style.transform = `translate3d(${(-p * distance).toFixed(1)}px, 0, 0)`;
       pin.style.setProperty('--pin', p.toFixed(3));
+      pin.closest('section')?.style.setProperty('--pin', p.toFixed(3));
     };
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
 

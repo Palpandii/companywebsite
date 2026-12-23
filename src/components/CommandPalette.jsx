@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { SITE } from '../config.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import Icon from './Icon.jsx';
+import { COPY, PRICES } from '../data/extras.js';
 
 /** Ctrl/Cmd + K quick navigation: jump to any section or run a contact action from the keyboard. */
 export default function CommandPalette({ onToast }) {
@@ -44,12 +45,91 @@ export default function CommandPalette({ onToast }) {
       { icon: 'up', label: t('cmd.top'), run: () => window.scrollTo({ top: 0, behavior: 'smooth' }) }
     ].map((a) => ({ ...a, group: 'actions' }));
 
-    return [...sections, ...actions];
-  }, [content.NAV, lang, onToast, setLang, t]);
+    // Everything else on the page is searchable too: projects, services, packages, questions, tech.
+    const SYN = {
+      crackers: 'crackers fireworks pattasu pyro sivakasi deepavali diwali',
+      sweets: 'snacks sweets murukku food shop',
+      vehicle: 'transport parcel cargo lorry truck logistics courier lr',
+      kettimelam: 'wedding marriage invitation kalyanam event'
+    };
+    const openProject = (slug) => () => window.dispatchEvent(new CustomEvent('open-project', { detail: slug }));
+    const projects = content.PROJECTS.map((p) => ({
+      group: 'projects',
+      icon: 'layers',
+      label: p.title,
+      sub: p.category,
+      keys: [p.slug, p.badge, p.category, p.tagline, p.cardText, SYN[p.sound] || '', ...(p.tech || []), p.liveUrl || ''].join(' '),
+      run: openProject(p.slug)
+    }));
+    const liveSites = content.PROJECTS.filter((p) => p.liveUrl).map((p) => ({
+      group: 'projects',
+      icon: 'external',
+      label: `${p.liveUrl.replace(/^https?:\/\/(www\.)?/, '')}`,
+      sub: t('projects.live'),
+      keys: `${p.title} ${p.slug} live site website`,
+      run: () => window.open(p.liveUrl, '_blank', 'noopener,noreferrer')
+    }));
+    const services = content.SERVICES.map((sv) => ({
+      group: 'services',
+      icon: sv.icon || 'code',
+      label: sv.title,
+      sub: sv.desc,
+      keys: (sv.features || []).join(' '),
+      run: go('services')
+    }));
+    const copy = COPY[lang] || COPY.en;
+    const packages = (copy.pricing?.plans || []).map((pl, i) => ({
+      group: 'packages',
+      icon: 'zap',
+      label: `${pl.name}${PRICES[i] ? ` · ${PRICES[i]}` : ''}`,
+      sub: pl.text,
+      keys: `price cost package plan rate amount விலை கட்டணம் பேக்கேஜ் ${(pl.features || []).join(' ')}`,
+      run: go('pricing')
+    }));
+    const faqs = (copy.faq?.items || []).map((f) => ({
+      group: 'faq',
+      icon: 'chat',
+      label: f.title,
+      sub: f.body,
+      keys: 'faq question',
+      run: go('faq')
+    }));
+    const tech = (content.STACK || []).flatMap((g) => (g.items || []).map((it) => ({
+      group: 'tech',
+      icon: g.icon || 'code',
+      label: it.name,
+      sub: `${g.title} · ${it.note}`,
+      keys: 'stack technology tech skill',
+      run: go('stack')
+    })));
+    const contact = [
+      { icon: 'pin', label: t('map.directions'), sub: SITE.location, keys: 'map location address office directions visit studio', run: () => window.open(SITE.mapLink, '_blank', 'noopener,noreferrer') },
+      { icon: 'mail', label: t('cmd.contactForm'), sub: SITE.email, keys: 'contact form message enquiry quote start project', run: go('contact') }
+    ].map((a) => ({ ...a, group: 'actions' }));
+
+    return [...sections, ...projects, ...liveSites, ...services, ...packages, ...faqs, ...tech, ...actions, ...contact];
+  }, [content, lang, onToast, setLang, t]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return q ? items.filter((i) => `${i.label} ${i.keys || ''}`.toLowerCase().includes(q)) : items;
+    if (!q) return items.filter((i) => i.group === 'sections' || i.group === 'actions');
+    const words = q.split(/\s+/);
+    const order = ['sections', 'projects', 'services', 'packages', 'faq', 'tech', 'actions'];
+    const scored = items
+      .map((i) => {
+        const label = i.label.toLowerCase();
+        const hay = `${label} ${(i.sub || '').toLowerCase()} ${(i.keys || '').toLowerCase()}`;
+        if (!words.every((w) => hay.includes(w))) return null;
+        const score = label.startsWith(q) ? 0 : label.includes(q) ? 1 : 2;
+        return { i, score };
+      })
+      .filter(Boolean);
+    // Group results in a fixed order, best matches first inside each group, max 6 per group
+    const out = [];
+    order.forEach((g) => {
+      scored.filter((x) => x.i.group === g).sort((a, b) => a.score - b.score).slice(0, 6).forEach((x) => out.push(x.i));
+    });
+    return out;
   }, [items, query]);
 
   useEffect(() => {
@@ -131,7 +211,10 @@ export default function CommandPalette({ onToast }) {
                 onClick={() => run(item)}
               >
                 <span className="cmd-item-icon"><Icon name={item.icon} size={16} /></span>
-                <span className="cmd-item-label">{item.label}</span>
+                <span className="cmd-item-text">
+                  <span className="cmd-item-label">{item.label}</span>
+                  {item.sub && <span className="cmd-item-sub">{item.sub}</span>}
+                </span>
                 <Icon name="enter" size={14} className="cmd-item-enter" />
               </li>
             ];

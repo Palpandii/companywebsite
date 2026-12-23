@@ -1609,3 +1609,374 @@ html {
     opacity: 1;
   }
 }
+
+/* ==========================================================================
+   PROJECTS: dark showroom stage
+   Deep black, a Giallo spotlight that tracks the horizontal scroll,
+   film grain, a giant "WORK" ghost word and a lit floor line.
+   ========================================================================== */
+.work-section {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  color: #fff;
+  background: #0b0b0b;
+}
+
+/* Seamless hand-off from the Stack band above */
+.capabilities-section::after {
+  background: linear-gradient(180deg, var(--carbon), #0b0b0b);
+}
+
+.work-stage {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(1100px 520px at 50% -10%, rgba(255, 255, 255, 0.06), transparent 70%),
+    linear-gradient(180deg, #121212 0%, #0b0b0b 22%, #0b0b0b 78%, #111 100%);
+}
+
+/* Film grain */
+.work-stage::before {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  opacity: 0.08;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1.2s steps(6) infinite;
+}
+
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); }
+  80% { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* Fine engineering grid, fading out toward the edges */
+.work-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 30%, transparent 80%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 30%, transparent 80%);
+}
+
+.work-stage-spot {
+  position: absolute;
+  top: 18%;
+  left: 0;
+  width: 900px;
+  height: 900px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 192, 0, 0.24), rgba(255, 192, 0, 0.08) 55%, transparent);
+  transform: translateX(calc(-20% + var(--pin, 0.5) * 70vw));
+  filter: blur(10px);
+  animation: spotBreath 7s ease-in-out infinite;
+}
+
+@keyframes spotBreath {
+
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+.work-stage-floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 192, 0, 0.45), rgba(255, 255, 255, 0.25), rgba(255, 192, 0, 0.45), transparent);
+  box-shadow: 0 0 30px 6px rgba(255, 192, 0, 0.08);
+}
+
+/* The pin progress lives on .work-pin; let the stage read it */
+.work-section:has(.work-pin.is-pinned) .work-stage-spot {
+  transition: transform 0.2s linear;
+}
+
+/* Giant ghost word behind the cards, sliding against the scroll */
+.work-pin-sticky {
+  position: relative;
+}
+
+.work-stage-word {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 0;
+  font-size: clamp(9rem, 26vw, 26rem);
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.12);
+  transform: translate(calc(-50% + (0.5 - var(--pin, 0.5)) * 30vw), -50%);
+  pointer-events: none;
+  user-select: none;
+}
+
+.work-pin-sticky>.work-grid,
+.work-pin-sticky>.work-pin-hud {
+  position: relative;
+  z-index: 1;
+}
+
+/* Text on the stage */
+.work-section .section-title {
+  color: #fff;
+}
+
+.work-section .section-desc {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.work-section .section-eyebrow {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.work-section .filter-btn {
+  color: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.work-section .filter-btn:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.work-section .filter-btn.active {
+  color: var(--carbon);
+  background: #fff;
+  border-color: #fff;
+}
+
+/* Cards: glass-edged panels lit by the stage */
+.work-section .work-card {
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+@media (hover: hover) {
+  .work-section .work-card:hover {
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 192, 0, 0.35), 0 0 60px rgba(255, 192, 0, 0.08);
+  }
+}
+
+.work-section .work-pin-hud {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.work-section .work-pin-bar {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.work-section .work-pin-bar i {
+  background: var(--giallo);
+}
+
+.work-section .work-pin-hint {
+  color: #fff;
+}
+
+/* Cursor ring inverts against black too */
+@media (max-width: 860px) {
+  .work-stage-spot {
+    width: 520px;
+    height: 520px;
+    transform: translateX(-10%);
+  }
+
+  .work-stage-word {
+    top: 30%;
+    font-size: 8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .work-stage::before,
+  .work-stage-spot {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   PROJECTS: sound row + themed card glows
+   ========================================================================== */
+.work-sound-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: -6px 0 10px;
+}
+
+.work-sound-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.work-sound-hint svg {
+  color: var(--giallo);
+}
+
+.work-sound-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 14px;
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.work-sound-toggle.is-on {
+  color: var(--carbon);
+  background: var(--giallo);
+  border-color: var(--giallo);
+}
+
+.work-sound-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.work-sound-bars i {
+  width: 2px;
+  height: 4px;
+  background: currentColor;
+  border-radius: 1px;
+}
+
+.work-sound-toggle.is-on .work-sound-bars i {
+  animation: eq 0.9s ease-in-out infinite;
+}
+
+.work-sound-toggle.is-on .work-sound-bars i:nth-child(2) { animation-delay: -0.3s; }
+.work-sound-toggle.is-on .work-sound-bars i:nth-child(3) { animation-delay: -0.6s; }
+.work-sound-toggle.is-on .work-sound-bars i:nth-child(4) { animation-delay: -0.15s; }
+
+@keyframes eq {
+
+  0%,
+  100% {
+    height: 3px;
+  }
+
+  50% {
+    height: 12px;
+  }
+}
+
+/* Each project glows in its own colour on hover */
+.work-card {
+  --glow: rgba(255, 192, 0, 0.35);
+  cursor: pointer;
+}
+
+.work-card--crackers {
+  --glow: rgba(255, 70, 120, 0.45);
+}
+
+.work-card--sweets {
+  --glow: rgba(232, 163, 61, 0.5);
+}
+
+.work-card--vehicle {
+  --glow: rgba(255, 192, 0, 0.5);
+}
+
+.work-card--kettimelam {
+  --glow: rgba(255, 140, 30, 0.5);
+}
+
+@media (hover: hover) {
+  .work-section .work-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px var(--glow), 0 0 70px var(--glow);
+  }
+}
+
+/* A tap ripples the card like a speaker cone */
+.work-card:active {
+  transform: translateY(-4px) scale(0.985);
+}
+
+html[lang="ta"] .work-sound-hint {
+  font-size: 0.78rem;
+}
+
+/* Command palette: two-line results */
+.cmd-item-text {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 1px;
+}
+
+.cmd-item-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cmd-item-sub {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.cmd-panel {
+  width: min(680px, 100%);
+}
+
+/* Shared fade used by the search palette backdrop and a few small elements.
+   (It was lost when the old preloader styles were removed, which left the palette invisible.) */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
