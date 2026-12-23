@@ -2830,3 +2830,262 @@ html[lang="ta"] .work-sound-hint {
 #contact .form-success {
   color: #34d97b;
 }
+
+/* =====================================================================
+   MORE SIGNATURE SECTIONS
+   Process: ocean teal timeline · Packages: black and gold ·
+   Why LenoTech: sunrise coral · FAQ: sky blue
+   ===================================================================== */
+
+/* ---------- How we work together: ocean teal ---------- */
+#process.xsec {
+  background:
+    radial-gradient(50% 55% at 0% 0%, rgba(20, 184, 166, 0.16), transparent 70%),
+    radial-gradient(45% 50% at 100% 100%, rgba(14, 116, 144, 0.14), transparent 70%),
+    linear-gradient(180deg, #f0fbf9 0%, #e4f5f2 100%);
+}
+
+#process .section-title {
+  color: #083b3a;
+  background-image: linear-gradient(90deg, #14b8a6, #0e7490);
+}
+
+#process .section-desc {
+  color: #3f6461;
+}
+
+#process .acc {
+  position: relative;
+}
+
+/* A timeline line runs through the step numbers */
+#process .acc::before {
+  content: "";
+  position: absolute;
+  top: 40px;
+  bottom: 40px;
+  left: 40px;
+  width: 2px;
+  background: linear-gradient(180deg, #14b8a6, rgba(14, 116, 144, 0.15));
+  z-index: 0;
+}
+
+#process .acc-item {
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(20, 184, 166, 0.2);
+  backdrop-filter: blur(6px);
+}
+
+#process .acc-item:hover {
+  border-color: rgba(20, 184, 166, 0.5);
+}
+
+#process .acc-item.open {
+  border-color: #14b8a6;
+  box-shadow: 0 24px 50px rgba(13, 110, 100, 0.14);
+}
+
+#process .acc-num {
+  color: #0f766e;
+  background: #ccf3ec;
+}
+
+#process .acc-item.open .acc-num {
+  color: #fff;
+  background: linear-gradient(135deg, #2dd4bf, #0e7490);
+  box-shadow: 0 8px 20px rgba(14, 116, 144, 0.35);
+}
+
+#process .acc-chev {
+  border-color: #0f766e;
+}
+
+/* ---------- Packages: black and gold ---------- */
+#pricing.xsec {
+  color: #fff;
+  background:
+    radial-gradient(45% 55% at 50% 0%, rgba(255, 192, 0, 0.2), transparent 70%),
+    radial-gradient(40% 50% at 0% 100%, rgba(205, 127, 50, 0.14), transparent 70%),
+    linear-gradient(180deg, #0e0c08 0%, #12100b 100%);
+}
+
+#pricing .section-title {
+  color: #fff;
+  background-image: linear-gradient(90deg, #ffd54d, #cd7f32);
+}
+
+#pricing .section-desc {
+  color: rgba(255, 245, 220, 0.62);
+}
+
+#pricing .price-card {
+  --acc: #c9d1dc;
+  color: #fff;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
+  border: 1px solid color-mix(in srgb, var(--acc) 30%, transparent);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+}
+
+#pricing .price-card:nth-child(3) {
+  --acc: #e0a070;
+}
+
+#pricing .price-card:hover,
+#pricing .price-card.picked {
+  border-color: color-mix(in srgb, var(--acc) 70%, transparent);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 0 0 50px color-mix(in srgb, var(--acc) 18%, transparent);
+}
+
+#pricing .price-card :is(.price-name, .price-amount strong) {
+  color: #fff;
+}
+
+#pricing .price-card :is(.price-text, .price-amount small, .price-list li) {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+#pricing .price-card .price-list svg {
+  color: var(--acc);
+}
+
+#pricing .price-card .price-name {
+  color: var(--acc);
+}
+
+#pricing .price-card .btn-secondary {
+  color: #fff;
+  background: transparent;
+  border-color: color-mix(in srgb, var(--acc) 50%, transparent);
+}
+
+#pricing .price-card .btn-secondary:hover {
+  color: #141414;
+  background: var(--acc);
+  border-color: var(--acc);
+}
+
+/* Business: the gold card */
+#pricing .price-card.popular {
+  --acc: #ffc000;
+  background:
+    radial-gradient(80% 60% at 100% 0%, rgba(255, 192, 0, 0.28), transparent 70%),
+    linear-gradient(160deg, #2a2210 0%, #16120a 100%);
+  border: 1px solid rgba(255, 192, 0, 0.6);
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.55), 0 0 70px rgba(255, 192, 0, 0.16);
+}
+
+#pricing .price-card.popular .price-amount strong {
+  background: linear-gradient(90deg, #fff3c4, #ffc000);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+#pricing .price-badge {
+  color: #141414;
+  background: linear-gradient(90deg, #ffd54d, #ffb000);
+  box-shadow: 0 8px 24px rgba(255, 192, 0, 0.4);
+}
+
+/* ---------- Why work with LenoTech: sunrise coral ---------- */
+#why.advantage-section {
+  background:
+    radial-gradient(50% 55% at 100% 0%, rgba(251, 113, 133, 0.16), transparent 70%),
+    radial-gradient(45% 55% at 0% 100%, rgba(249, 115, 22, 0.14), transparent 70%),
+    linear-gradient(180deg, #fff7f3 0%, #ffeee7 100%);
+}
+
+#why .section-title {
+  color: #3b1209;
+  background-image: linear-gradient(90deg, #f97316, #e11d48);
+}
+
+#why .section-desc {
+  color: #6b4a42;
+}
+
+#why .adv-card {
+  --acc: #f97316;
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.85);
+  border-color: color-mix(in srgb, var(--acc) 22%, transparent);
+  box-shadow: 0 20px 44px color-mix(in srgb, var(--acc) 10%, transparent);
+}
+
+#why .adv-card:nth-child(2) {
+  --acc: #e11d48;
+}
+
+#why .adv-card:nth-child(3) {
+  --acc: #d97706;
+}
+
+#why .adv-card::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--acc), color-mix(in srgb, var(--acc) 30%, #fff));
+}
+
+#why .adv-card:hover {
+  border-color: var(--acc);
+  box-shadow: 0 30px 60px color-mix(in srgb, var(--acc) 20%, transparent);
+}
+
+#why .adv-card-icon {
+  color: #fff;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--acc) 70%, #fff), var(--acc));
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--acc) 35%, transparent);
+}
+
+#why .adv-card-title {
+  color: #2a0f08;
+}
+
+/* ---------- Common questions: sky blue ---------- */
+#faq.xsec {
+  background:
+    radial-gradient(50% 55% at 100% 0%, rgba(59, 130, 246, 0.14), transparent 70%),
+    radial-gradient(45% 50% at 0% 100%, rgba(14, 165, 233, 0.12), transparent 70%),
+    linear-gradient(180deg, #f3f8ff 0%, #e8f1ff 100%);
+}
+
+#faq .section-title {
+  color: #0b2447;
+  background-image: linear-gradient(90deg, #0ea5e9, #2563eb);
+}
+
+#faq .section-desc {
+  color: #445a78;
+}
+
+#faq .acc-item {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(37, 99, 235, 0.14);
+}
+
+#faq .acc-item:hover {
+  border-color: rgba(37, 99, 235, 0.4);
+}
+
+#faq .acc-item.open {
+  border-color: #2563eb;
+  border-left: 4px solid #2563eb;
+  box-shadow: 0 24px 50px rgba(30, 64, 175, 0.12);
+}
+
+#faq .acc-btn {
+  color: #0b2447;
+}
+
+#faq .acc-item.open .acc-btn {
+  color: #1d4ed8;
+}
+
+#faq .acc-chev {
+  border-color: #2563eb;
+}
