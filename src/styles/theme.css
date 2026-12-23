@@ -2272,15 +2272,15 @@ html[lang="ta"] .work-sound-hint {
   inset: 0;
   pointer-events: none;
   background: linear-gradient(180deg,
-      transparent 22%,
-      color-mix(in srgb, var(--brand, #111) 82%, transparent) 60%,
-      var(--brand, #111) 86%);
+      transparent 72%,
+      color-mix(in srgb, var(--brand, #111) 70%, transparent) 90%,
+      var(--brand, #111) 100%);
 }
 
 .work-layout--poster .work-info-body {
   position: relative;
   z-index: 1;
-  margin-top: 36%;
+  margin-top: 50%;
   border-top: 0 !important;
   pointer-events: none;
 }
