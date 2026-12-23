@@ -5,57 +5,31 @@ const finePointer = () =>
   window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
   !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const TILT_SELECTOR = '.service-card, .work-card, .cap-card, .adv-card, .price-card';
 const MAGNET_SELECTOR = '.btn, .back-to-top-ring, .cmd-trigger';
 
 /**
- * 3D tilt with a moving light glare on cards, and "magnetic" buttons that lean toward the cursor.
- * One delegated listener for the whole page, so cards added later (project filter) just work.
+ * "Magnetic" buttons that lean slightly toward the cursor. One delegated listener for the page.
  * Desktop mouse only, and off for reduced-motion users.
  */
 export function useTiltAndMagnet() {
   useEffect(() => {
     if (!finePointer()) return undefined;
-    let tiltEl = null;
     let magnetEl = null;
     let frame = 0;
     let last = null;
-
-    const resetTilt = (el) => {
-      el.style.transform = '';
-      el.classList.remove('is-tilting');
-    };
-    const resetMagnet = (el) => {
-      el.style.translate = '';
-    };
 
     const apply = () => {
       frame = 0;
       const e = last;
       if (!e) return;
-
-      const card = e.target.closest?.(TILT_SELECTOR);
-      if (tiltEl && tiltEl !== card) resetTilt(tiltEl);
-      tiltEl = card;
-      if (card) {
-        const r = card.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width;
-        const py = (e.clientY - r.top) / r.height;
-        const strength = card.classList.contains('work-card') ? 5 : 7;
-        card.classList.add('is-tilting');
-        card.style.transform = `perspective(900px) rotateX(${(0.5 - py) * strength}deg) rotateY(${(px - 0.5) * strength}deg) translateY(-6px)`;
-        card.style.setProperty('--gx', `${px * 100}%`);
-        card.style.setProperty('--gy', `${py * 100}%`);
-      }
-
       const btn = e.target.closest?.(MAGNET_SELECTOR);
-      if (magnetEl && magnetEl !== btn) resetMagnet(magnetEl);
+      if (magnetEl && magnetEl !== btn) magnetEl.style.translate = '';
       magnetEl = btn;
       if (btn) {
         const r = btn.getBoundingClientRect();
         const dx = e.clientX - (r.left + r.width / 2);
         const dy = e.clientY - (r.top + r.height / 2);
-        btn.style.translate = `${dx * 0.18}px ${dy * 0.28}px`;
+        btn.style.translate = `${dx * 0.14}px ${dy * 0.22}px`;
       }
     };
 
@@ -64,9 +38,8 @@ export function useTiltAndMagnet() {
       if (!frame) frame = requestAnimationFrame(apply);
     };
     const onLeave = () => {
-      if (tiltEl) resetTilt(tiltEl);
-      if (magnetEl) resetMagnet(magnetEl);
-      tiltEl = magnetEl = null;
+      if (magnetEl) magnetEl.style.translate = '';
+      magnetEl = null;
     };
 
     document.addEventListener('pointermove', onMove, { passive: true });
@@ -78,6 +51,157 @@ export function useTiltAndMagnet() {
       onLeave();
     };
   }, []);
+}
+
+/**
+ * Smooth "butter" scrolling with Lenis on desktop wheels and trackpads.
+ * Phones keep their native touch scrolling. Pauses while a modal locks the body,
+ * and leaves scrollable panels (command palette, project modal, menus) alone.
+ */
+export function useSmoothScroll() {
+  useEffect(() => {
+    if (!finePointer()) return undefined;
+    let lenis;
+    let observer;
+    let cancelled = false;
+
+    import('lenis').then(({ default: Lenis }) => {
+      if (cancelled) return;
+      lenis = new Lenis({
+        duration: 1.15,
+        easing: (t) => 1 - Math.pow(1 - t, 4),
+        smoothWheel: true,
+        anchors: true,
+        autoRaf: true,
+        prevent: (node) => !!node.closest?.('.cmd-panel, .modal-window, [role="dialog"], .nav-menu, [data-lenis-prevent]')
+      });
+      const sync = () => (document.body.style.overflow === 'hidden' ? lenis.stop() : lenis.start());
+      observer = new MutationObserver(sync);
+      observer.observe(document.body, { attributes: true, attributeFilter: ['style', 'class'] });
+      sync();
+    });
+
+    return () => {
+      cancelled = true;
+      observer?.disconnect();
+      lenis?.destroy();
+    };
+  }, []);
+}
+
+/** Project screenshots drift a little slower than the page while scrolling. */
+export function useParallax(selector = '.work-media-wrap img', strength = 26) {
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const vh = window.innerHeight;
+      document.querySelectorAll(selector).forEach((img) => {
+        const r = img.parentElement.getBoundingClientRect();
+        if (r.bottom < -100 || r.top > vh + 100) return;
+        const p = (r.top + r.height / 2 - vh / 2) / vh; // -1 … 1 around the centre
+        img.style.setProperty('--par', `${(-p * strength).toFixed(1)}px`);
+      });
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [selector, strength]);
+}
+
+/**
+ * Cinematic hero exit: as the hero scrolls away the copy lifts and fades while the
+ * product mockup pushes toward the camera. Drives a single --hp (0 → 1) variable.
+ */
+export function useHeroScroll() {
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const hero = document.getElementById('hero');
+    if (!hero) return undefined;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const h = hero.offsetHeight || 1;
+      const p = Math.min(1, Math.max(0, window.scrollY / h));
+      hero.style.setProperty('--hp', p.toFixed(3));
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, []);
+}
+
+/**
+ * Pins a row of cards and slides it sideways while the page scrolls down (desktop only).
+ * `pinRef` is the tall outer box, `trackRef` the row. Returns whether pinning is on.
+ */
+export function usePinnedScroll(pinRef, trackRef, deps = []) {
+  const [on, setOn] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1100px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+    const sync = () => setOn(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+
+  useEffect(() => {
+    const pin = pinRef.current;
+    const track = trackRef.current;
+    if (!pin || !track) return undefined;
+    if (!on) {
+      pin.style.height = '';
+      track.style.transform = '';
+      pin.style.removeProperty('--pin');
+      return undefined;
+    }
+    let distance = 0;
+    let frame = 0;
+
+    const measure = () => {
+      distance = Math.max(0, track.scrollWidth - track.parentElement.clientWidth);
+      pin.style.height = `${track.parentElement.offsetHeight + distance}px`;
+      update();
+    };
+    const update = () => {
+      frame = 0;
+      const top = pin.getBoundingClientRect().top;
+      const nav = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-height')) || 76;
+      const p = distance ? Math.min(1, Math.max(0, (nav - top) / distance)) : 0;
+      track.style.transform = `translate3d(${(-p * distance).toFixed(1)}px, 0, 0)`;
+      pin.style.setProperty('--pin', p.toFixed(3));
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(track);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', measure);
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      ro.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', measure);
+      pin.style.height = '';
+      track.style.transform = '';
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [on, ...deps]);
+
+  return on;
 }
 
 /** Runs once when the element first scrolls into view. Returns [ref, seen]. */

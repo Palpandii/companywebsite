@@ -1171,3 +1171,441 @@ html {
   border-radius: 12px;
   box-shadow: none;
 }
+
+/* ==========================================================================
+   SHOWROOM REFINED
+   Fewer, slower, intentional effects. Giallo only where an action lives.
+   ========================================================================== */
+:root {
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+}
+
+.btn {
+  border-radius: 10px;
+}
+
+/* Calm the noise: no shimmer, no spinning icons, no blinking chips */
+.btn-primary::before {
+  display: none;
+}
+
+.section-eyebrow svg,
+.vcard-tap,
+.vcard-shine {
+  animation: none !important;
+}
+
+.vcard-shine {
+  display: none;
+}
+
+/* Static gold headline instead of a shimmering gradient */
+.gradient-text--animated .split-word>span {
+  background: none;
+  -webkit-text-fill-color: var(--giallo);
+  color: var(--giallo);
+  animation: wordRise 0.9s var(--ease) calc(0.15s + var(--w) * 0.06s) backwards !important;
+}
+
+/* Header: the hero owns the Giallo button, the bar stays monochrome */
+.site-header .nav-actions .btn-primary {
+  color: #fff;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.site-header .nav-actions .btn-primary::after {
+  background: var(--giallo);
+}
+
+@media (hover: hover) {
+  .site-header .nav-actions .btn-primary:hover {
+    color: var(--carbon);
+    border-color: var(--giallo);
+  }
+}
+
+.lang-switch button.is-active {
+  color: var(--carbon);
+  background: #fff;
+}
+
+/* Rotating words: underlined, not boxed */
+.rotating-track {
+  padding: 0 2px;
+  color: var(--giallo);
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: inset 0 -2px 0 rgba(255, 192, 0, 0.6);
+}
+
+.hero-meta-item svg {
+  color: var(--giallo);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(255, 192, 0, 0.35);
+}
+
+/* Engineered labels */
+.section-eyebrow,
+.map-eyebrow,
+.process-step,
+.stat-label {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.section-eyebrow {
+  font-size: 0.72rem;
+  border-radius: 4px;
+}
+
+/* ---- Section openers rise out of a mask, line by line ---- */
+.js-reveal .section-header>* {
+  clip-path: inset(0 0 100% 0);
+  transform: translateY(38px);
+  transition: clip-path 1s var(--ease-cine), transform 1s var(--ease-cine);
+}
+
+.js-reveal .section-header.in>* {
+  clip-path: inset(-10% -5% -20% -5%);
+  transform: none;
+}
+
+.js-reveal .section-header.in>*:nth-child(2) {
+  transition-delay: 0.12s;
+}
+
+.js-reveal .section-header.in>*:nth-child(3) {
+  transition-delay: 0.24s;
+}
+
+/* The header block itself no longer fades; its lines do the work */
+.js-reveal .section-header.reveal,
+.js-reveal .section-header.reveal.in {
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
+}
+
+.js-reveal .section-header.in .section-title {
+  transition: clip-path 1s var(--ease-cine) 0.06s, transform 1s var(--ease-cine) 0.06s, background-size 0.9s var(--ease-cine) 0.7s;
+}
+
+/* ---- Project images: slow parallax inside their frame ---- */
+.work-media-wrap img {
+  translate: 0 var(--par, 0px);
+  scale: 1.08;
+  will-change: translate;
+}
+
+/* ---- Dark Stack band fades in and out of the light page ---- */
+.capabilities-section {
+  position: relative;
+}
+
+.capabilities-section::before,
+.capabilities-section::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 120px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.capabilities-section::before {
+  top: -120px;
+  background: linear-gradient(180deg, rgba(32, 32, 32, 0), var(--carbon));
+}
+
+.capabilities-section::after {
+  bottom: -120px;
+  background: linear-gradient(180deg, var(--carbon), rgba(32, 32, 32, 0));
+}
+
+.capabilities-section>* {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- Big outlined words ---- */
+.big-marquee {
+  position: relative;
+  overflow: hidden;
+  padding: 36px 0 28px;
+  border-block: 1px solid var(--line);
+  background: #fff;
+}
+
+.big-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.big-marquee-track>span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding-right: 0.35em;
+  font-size: clamp(3.2rem, 9vw, 8.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--carbon);
+  transition: color 0.4s ease;
+}
+
+.big-marquee-track>span.is-filled {
+  color: var(--carbon);
+  -webkit-text-stroke: 0;
+}
+
+.big-marquee-star {
+  font-style: normal;
+  font-size: 0.42em;
+  color: var(--giallo);
+  -webkit-text-stroke: 0;
+}
+
+@media (hover: hover) {
+  .big-marquee-track>span:hover {
+    color: var(--giallo);
+    -webkit-text-stroke: 0;
+  }
+}
+
+@media (max-width: 860px) {
+  .big-marquee {
+    padding: 22px 0 18px;
+  }
+
+  .big-marquee-track>span {
+    -webkit-text-stroke-width: 1px;
+  }
+
+  .capabilities-section::before,
+  .capabilities-section::after {
+    height: 70px;
+  }
+
+  .capabilities-section::before {
+    top: -70px;
+  }
+
+  .capabilities-section::after {
+    bottom: -70px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-reveal .section-header>* {
+    clip-path: none;
+    transform: none;
+  }
+
+  .work-media-wrap img {
+    translate: none;
+  }
+}
+
+/* ==========================================================================
+   BIG MOVES: cinematic hero exit, pinned horizontal projects,
+   rolling nav labels, inverting cursor
+   ========================================================================== */
+
+/* ---- Hero: copy lifts away, mockup pushes toward the camera ---- */
+.hero-section {
+  --hp: 0;
+}
+
+.hero-content-wrapper {
+  transform: translate3d(0, calc(var(--hp) * -90px), 0);
+  opacity: calc(1 - var(--hp) * 1.35);
+  will-change: transform, opacity;
+}
+
+.hero-visual-frame {
+  transform: translate3d(calc(var(--hp) * -6%), calc(var(--hp) * -40px), 0) scale(calc(1 + var(--hp) * 0.22));
+  transform-origin: 60% 50%;
+  will-change: transform;
+}
+
+.hero-section::before,
+.hero-section::after {
+  opacity: calc(1 - var(--hp));
+}
+
+/* ---- Projects: pinned row that slides sideways while you scroll ---- */
+.work-pin.is-pinned {
+  position: relative;
+}
+
+.work-pin.is-pinned .work-pin-sticky {
+  position: sticky;
+  top: var(--nav-height);
+  height: calc(100vh - var(--nav-height));
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 26px;
+  overflow: hidden;
+}
+
+.work-grid.is-hscroll {
+  display: flex;
+  gap: 28px;
+  width: max-content;
+  padding-inline: max(var(--gutter), calc((100vw - var(--max-width)) / 2 + var(--gutter)));
+  will-change: transform;
+}
+
+.work-grid.is-hscroll>.work-card {
+  flex: 0 0 clamp(380px, 31vw, 460px);
+}
+
+/* Cards come in with a stagger as they cross into view */
+.work-grid.is-hscroll>.work-card:nth-child(odd) {
+  margin-top: 26px;
+}
+
+.work-pin-hud {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.work-pin-bar {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  background: var(--line-strong);
+  overflow: hidden;
+}
+
+.work-pin-bar i {
+  position: absolute;
+  inset: 0;
+  background: var(--carbon);
+  transform-origin: left;
+  transform: scaleX(var(--pin, 0));
+}
+
+.work-pin-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--carbon);
+  opacity: calc(1 - var(--pin, 0) * 1.4);
+}
+
+.work-pin-hint svg {
+  animation: hintNudge 1.6s ease-in-out infinite;
+}
+
+@keyframes hintNudge {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(6px);
+  }
+}
+
+/* ---- Nav labels roll up on hover ---- */
+.nav-roll {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  line-height: 1.25;
+}
+
+.nav-roll>span {
+  display: inline-block;
+  transition: transform 0.45s var(--ease-cine);
+}
+
+.nav-roll::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 100%;
+  color: var(--giallo);
+  transition: transform 0.45s var(--ease-cine);
+}
+
+@media (hover: hover) {
+
+  .nav-link:hover .nav-roll>span,
+  .nav-link:hover .nav-roll::after {
+    transform: translateY(-100%);
+  }
+}
+
+/* ---- Cursor: a solid dot that inverts whatever it passes over ---- */
+.cursor-ring {
+  mix-blend-mode: difference;
+}
+
+.cursor-ring::before {
+  left: -9px;
+  top: -9px;
+  width: 18px;
+  height: 18px;
+  border: 0 !important;
+  background: #fff !important;
+  transition: transform 0.45s var(--ease-cine);
+}
+
+.cursor-ring.is-hover::before {
+  transform: scale(3.2);
+}
+
+.cursor-ring.is-down::before {
+  transform: scale(0.6);
+}
+
+.cursor-ring.is-media {
+  mix-blend-mode: normal;
+}
+
+.cursor-ring.is-media::before {
+  transform: scale(5);
+  background: var(--giallo) !important;
+}
+
+.cursor-dot {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hero-content-wrapper,
+  .hero-visual-frame {
+    transform: none;
+    opacity: 1;
+  }
+}

@@ -49,7 +49,7 @@ export default function Header() {
                   aria-current={active === item.id ? 'true' : undefined}
                   onClick={() => setOpen(false)}
                 >
-                  {item.label}
+                  <span className="nav-roll" data-text={item.label}><span>{item.label}</span></span>
                 </a>
               </li>
             ))}

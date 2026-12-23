@@ -2,7 +2,6 @@ import { SITE } from '../config.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { Fragment, useMemo } from 'react';
 import Icon from './Icon.jsx';
-import ParticleField from './ParticleField.jsx';
 import RotatingWords from './RotatingWords.jsx';
 
 /** Splits a line into words that rise in one after another. */
@@ -19,7 +18,7 @@ function SplitWords({ text, start = 0 }) {
 const SHOTS = [
   '/assets/images/vaigai_snacks.webp',
   '/assets/images/anish_crackers.webp',
-  '/assets/images/velavan_transport.webp'
+  '/assets/images/lenotech_cargo.webp'
 ];
 
 export default function Hero() {
@@ -40,7 +39,6 @@ export default function Hero() {
 
   return (
     <section className="hero-section" id="hero" aria-labelledby="hero-title" onPointerMove={trackPointer}>
-      <ParticleField />
       <div className="hero-spotlight" aria-hidden="true" />
       <div className="container hero-layout">
         <div className="hero-content-wrapper">

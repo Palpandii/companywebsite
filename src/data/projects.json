@@ -68,17 +68,17 @@
     ]
   },
   {
-    "slug": "velavan-transport",
-    "title": "Velavan Transport Parcel Management System",
+    "slug": "lenotech-cargo",
+    "title": "LenoTech Cargo: Parcel Management System",
     "filterGroup": "Client Work",
-    "badge": "Client Project",
-    "category": "Logistics Software (Client Project)",
-    "tagline": "Booking, LR, tracking and accounts platform for a Sivakasi parcel service that runs across many hubs.",
+    "badge": "LenoTech Product",
+    "category": "Logistics Software (LenoTech Product)",
+    "tagline": "LenoTech's own booking, LR, tracking and accounts platform for parcel services that run across many hubs.",
     "cardText": "Public parcel-tracking website plus a staff app for bookings, LR numbers, invoices, hubs, staff activity, accounts and reports, with WhatsApp updates to the sender and the receiver.",
-    "summary": "Built the complete parcel management system for Velavan Transport, a parcel service based in Sivakasi with routes to Vellore, Chennai, Bengaluru and more. Customers track parcels on the public website in Tamil or English. Staff at each hub create bookings, print LRs and invoices and update parcel status, while the admin controls hubs, staff logins, reports and accounts from one place.",
-    "role": "Full stack design and engineering for the client by Palpandi M",
-    "imageUrl": "/assets/images/velavan_transport.webp",
-    "imageAlt": "Velavan Transport home page with the headline Where's my parcel, a tracking number search box and a branded truck",
+    "summary": "LenoTech Cargo is a complete parcel management system for transport and parcel services, first built for a parcel company in Sivakasi with routes to Vellore, Chennai, Bengaluru and more. Customers track parcels on the public website in Tamil or English. Staff at each hub create bookings, print LRs and invoices and update parcel status, while the admin controls hubs, staff logins, reports and accounts from one place. The same system can be set up under any parcel company's own name and logo.",
+    "role": "Product design and full stack engineering by Palpandi M",
+    "imageUrl": "/assets/images/lenotech_cargo.webp",
+    "imageAlt": "LenoTech Cargo home page with the headline Where's my parcel, a tracking number search box and a LenoTech Cargo branded truck",
     "liveUrl": "",
     "repoUrl": "",
     "sortOrder": 3,
@@ -99,7 +99,8 @@
       "Sent booking updates on WhatsApp to both the sender and the receiver",
       "Added admin and staff roles, unlimited staff logins and a daily staff activity view, with delete and cancel actions limited to the admin",
       "Developed an accounts module with payments and outstanding balances, expenses, a daily cash book and monthly profit, along with invoices, CSV export and reports",
-      "Secured the Spring Boot API with JWT and request rate limiting, covered key flows with tests, and deployed it with MySQL on Railway"
+      "Secured the Spring Boot API with JWT and request rate limiting, covered key flows with tests, and deployed it with MySQL on Railway",
+      "Built to be white-labelled: each parcel company gets its own name, logo, hubs and phone numbers"
     ]
   },
   {

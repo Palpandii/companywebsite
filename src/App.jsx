@@ -23,13 +23,17 @@ import { useLanguage } from './context/LanguageContext.jsx';
 import CursorFollower from './components/CursorFollower.jsx';
 import BackToTop from './components/BackToTop.jsx';
 import CommandPalette from './components/CommandPalette.jsx';
-import { burstConfetti, useKonami, useTiltAndMagnet } from './lib/premium.js';
+import BigMarquee from './components/BigMarquee.jsx';
+import { burstConfetti, useKonami, useHeroScroll, useParallax, useSmoothScroll, useTiltAndMagnet } from './lib/premium.js';
 
 export default function App() {
   const { t } = useLanguage();
   useScrollReveal();
   useClickEffects();
   useTiltAndMagnet();
+  useSmoothScroll();
+  useParallax();
+  useHeroScroll();
   const [toast, showToast] = useToast();
   useKonami(useCallback(() => {
     burstConfetti();
@@ -68,6 +72,7 @@ export default function App() {
         <About onToast={showToast} />
         <Stack />
         <Projects />
+        <BigMarquee />
         <Testimonials />
         <Estimator onApply={applyScope} />
         <Pricing onApply={applyScope} />

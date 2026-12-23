@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
+import { usePinnedScroll } from '../lib/premium.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import Icon from './Icon.jsx';
 import ProjectModal from './ProjectModal.jsx';
@@ -20,6 +21,9 @@ export default function Projects() {
 
   const visible = filter === ALL ? projects : projects.filter((p) => p.groupKey === filter);
   const selected = selectedSlug ? projects.find((p) => p.slug === selectedSlug) : null;
+  const pinRef = useRef(null);
+  const trackRef = useRef(null);
+  const pinned = usePinnedScroll(pinRef, trackRef, [filter, visible.length]);
 
   return (
     <section className="work-section" id="work" aria-labelledby="work-title">
@@ -43,7 +47,9 @@ export default function Projects() {
           ))}
         </div>
 
-        <div className="work-grid">
+        <div className={`work-pin${pinned ? ' is-pinned' : ''}`} ref={pinRef}>
+        <div className="work-pin-sticky">
+        <div className={`work-grid${pinned ? ' is-hscroll' : ''}`} ref={trackRef}>
           {visible.map((p) => (
             <article className="work-card" key={`${filter}-${p.slug}`}>
               {p.liveUrl ? (
@@ -82,6 +88,15 @@ export default function Projects() {
               </div>
             </article>
           ))}
+        </div>
+        {pinned && (
+          <div className="work-pin-hud" aria-hidden="true">
+            <span className="work-pin-count">{String(visible.length).padStart(2, '0')} · {t('projects.title')}</span>
+            <span className="work-pin-bar"><i /></span>
+            <span className="work-pin-hint">Scroll <Icon name="arrow" size={14} /></span>
+          </div>
+        )}
+        </div>
         </div>
       </div>
 
