@@ -1,12 +1,13 @@
 /**
  * A short themed particle burst drawn on a temporary full-screen canvas, matched to the
- * project's sound: fireworks, sweet sprinkles, road speed-lines or wedding petals.
+ * project's sound: fireworks, sweet sprinkles, road speed-lines, wedding petals or gold coins.
  */
 const PALETTES = {
   crackers: ['#ffc000', '#ff5a36', '#ff2d95', '#7c5cff', '#2ee6a6', '#ffffff'],
   sweets: ['#f7c873', '#e8a33d', '#ff9eb5', '#ffffff', '#c96b2c'],
   vehicle: ['#ffc000', '#ffffff', '#ffd54d'],
-  kettimelam: ['#ff9f1c', '#ffc000', '#ff4d6d', '#ffffff', '#e63946']
+  kettimelam: ['#ff9f1c', '#ffc000', '#ff4d6d', '#ffffff', '#e63946'],
+  money: ['#f5c542', '#e0a92e', '#ffd86b', '#c8901f']
 };
 
 export function playProjectFx(type, x = window.innerWidth / 2, y = window.innerHeight / 2) {
@@ -51,6 +52,13 @@ export function playProjectFx(type, x = window.innerWidth / 2, y = window.innerH
     duration = 3000;
     for (let i = 0; i < 90; i++) {
       parts.push({ kind: 'petal', x: Math.random() * W, y: -10 - Math.random() * H * 0.25, vx: (Math.random() - 0.5) * 1.2, vy: 2.6 + Math.random() * 2.6, r: 5 + Math.random() * 6, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.15, sway: Math.random() * 6, life: 1, decay: 0.004, color: pick() });
+    }
+  } else if (type === 'money') {
+    duration = 2200;
+    for (let i = 0; i < 40; i++) {
+      const a = -Math.PI / 2 + (Math.random() - 0.5) * 2.2;
+      const sp = 5 + Math.random() * 8;
+      parts.push({ kind: 'coin', x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: 7 + Math.random() * 6, flip: Math.random() * 6, vf: 0.15 + Math.random() * 0.2, life: 1, decay: 0.008 + Math.random() * 0.005, color: pick(), delay: Math.random() * 180 });
     }
   }
 
@@ -112,6 +120,24 @@ export function playProjectFx(type, x = window.innerWidth / 2, y = window.innerH
         c.moveTo(p.x - p.len, p.y);
         c.lineTo(p.x, p.y);
         c.stroke();
+      } else if (p.kind === 'coin') {
+        p.vy += 0.32;
+        p.vx *= 0.99;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.flip += p.vf;
+        const w = Math.max(0.15, Math.abs(Math.cos(p.flip)));
+        c.save();
+        c.translate(p.x, p.y);
+        c.beginPath();
+        c.ellipse(0, 0, p.r * w, p.r, 0, 0, Math.PI * 2);
+        c.fill();
+        c.globalAlpha *= 0.55;
+        c.fillStyle = '#fff3c4';
+        c.beginPath();
+        c.ellipse(-p.r * w * 0.25, -p.r * 0.25, p.r * w * 0.35, p.r * 0.35, 0, 0, Math.PI * 2);
+        c.fill();
+        c.restore();
       } else if (p.kind === 'petal') {
         p.sway += 0.05;
         p.x += p.vx + Math.sin(p.sway) * 0.8;

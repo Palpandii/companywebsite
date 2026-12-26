@@ -146,6 +146,46 @@
     "accent": "#ff9f1c"
   },
   {
+    "slug": "saravanan-finance",
+    "title": "Saravanan Finance: Lending and Collection System",
+    "filterGroup": "Client Work",
+    "badge": "Client Project",
+    "category": "Finance Management (Client Project)",
+    "tagline": "A premium finance back-office for a lending business: customers, loans, daily, weekly or monthly collections, staff, reminders and receipts in one place.",
+    "cardText": "Finance system with daily, weekly and monthly collections, a today's collection list, staff logins, WhatsApp and SMS reminders, late fees, PDF receipts, Excel reports and Tamil, backed by Spring Boot and MySQL.",
+    "summary": "Built the complete management system for Saravanan Finance, a lending business. The owner adds customers, gives loans with flat interest collected daily, weekly or monthly, and his staff collect payments from their own logins. Every morning the dashboard shows today's collection list with overdue counts and late fees, with one-tap call, WhatsApp and SMS reminders. All amounts and late fees are calculated on the server, and the whole app works in Tamil and English.",
+    "role": "Full stack design and engineering for the client by Palpandi M",
+    "imageUrl": "/assets/images/saravanan_finance.webp",
+    "imageAlt": "Saravanan Finance dashboard with a welcome banner and today's collection list showing customers, amounts due, overdue counts, late fees, call, WhatsApp and SMS buttons and a Collect button",
+    "liveUrl": "",
+    "repoUrl": "",
+    "tech": [
+      "React.js",
+      "Vite",
+      "Spring Boot",
+      "Spring Security",
+      "JWT",
+      "MySQL",
+      "Recharts",
+      "jsPDF",
+      "ExcelJS"
+    ],
+    "highlights": [
+      "Built lending with flat interest (percentage or fixed amount) collected daily, weekly or monthly, worked out from the number of instalments or the instalment amount",
+      "Designed a dashboard with today's collection list, overdue counts and late fees for every loan, plus tomorrow's reminders and a staff collection summary",
+      "Added staff logins with roles: staff collect payments and send reminders, while customers, loans, reports and settings stay admin only",
+      "Added one-tap call, WhatsApp and SMS reminders with the message ready to send",
+      "Made late fees configurable and calculated on the server in a ledger, so payments settle fees first, then the oldest instalment, and a fee is never charged twice",
+      "Allowed loan edit and delete only while no payment is active, and cancelling only the latest payment with a reason kept in the history",
+      "Generated PDF receipts and Excel reports, and translated the whole app into Tamil",
+      "Built a Spring Boot 3.5 REST API with JWT sign-in and MySQL, ready for Railway and Vercel"
+    ],
+    "sound": "money",
+    "color": "#14213d",
+    "accent": "#d4a24c",
+    "sortOrder": 5
+  },
+  {
     "slug": "gayathiri-pyrotech",
     "title": "Gayathiri Pyrotech Storefront and Admin Panel",
     "filterGroup": "Client Work",
@@ -159,7 +199,7 @@
     "imageAlt": "Gayathiri Pyrotech admin dashboard with sales, order and pending order totals and a recent orders table (sample data)",
     "liveUrl": "",
     "repoUrl": "",
-    "sortOrder": 5,
+    "sortOrder": 6,
     "tech": [
       "React.js",
       "React Router",
@@ -194,7 +234,7 @@
     "imageAlt": "Wedding invitation website cover showing an invitation card with an Open Invitation button on a deep maroon background",
     "liveUrl": "",
     "repoUrl": "",
-    "sortOrder": 6,
+    "sortOrder": 7,
     "tech": [
       "React.js",
       "Vite",

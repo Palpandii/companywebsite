@@ -4,6 +4,7 @@
  *   sweets     → a crunchy murukku bite and a sugar-sparkle chime
  *   vehicle    → a diesel engine rumble and a two-tone truck horn
  *   kettimelam → thavil drum roll, thalam cymbals and a rising nadaswaram run
+ *   money      → cash drawer slide, a cash-register "cha-ching" and coins dropping on a counter
  */
 
 let ctx = null;
@@ -215,7 +216,31 @@ function kettimelam() {
   });
 }
 
-const PLAYERS = { crackers, sweets, vehicle, kettimelam };
+function money() {
+  const t = ctx.currentTime + 0.02;
+  // Keys pressed on the register
+  [0, 0.08].forEach((d) => noiseHit(t + d, { dur: 0.03, type: 'bandpass', freq: 3200, q: 3, gain: 0.3 }));
+  // Drawer slides out and clunks
+  noiseHit(t + 0.16, { dur: 0.18, type: 'bandpass', freq: 700, q: 0.8, gain: 0.25, attack: 0.04 });
+  tone(t + 0.34, { type: 'sine', freq: [180, 90], dur: 0.12, gain: 0.35, attack: 0.002 });
+  // "Cha-ching": the bell, two bright metallic strikes with inharmonic partials
+  const bell = (at, base, g) => {
+    [1, 2.76, 5.4, 8.93].forEach((m, i) => tone(at, { type: 'sine', freq: base * m, dur: 1.1 - i * 0.2, gain: g / (i + 1), attack: 0.002 }));
+    noiseHit(at, { dur: 0.05, type: 'highpass', freq: 6000, gain: 0.12 });
+  };
+  bell(t + 0.36, 1568, 0.22);
+  bell(t + 0.5, 2093, 0.26);
+  // Coins tumbling onto the counter: quick metallic clinks that bounce and settle
+  for (let i = 0; i < 9; i++) {
+    const at = t + 0.75 + i * 0.07 + (i > 5 ? (i - 5) * 0.05 : 0);
+    const f = 3200 + ((i * 677) % 1400);
+    const g = 0.14 * (1 - i / 12);
+    tone(at, { type: 'sine', freq: f, dur: 0.18, gain: g, attack: 0.001 });
+    tone(at, { type: 'sine', freq: f * 1.51, dur: 0.12, gain: g * 0.5, attack: 0.001 });
+  }
+}
+
+const PLAYERS = { crackers, sweets, vehicle, kettimelam, money };
 
 const KEY = 'lenotech_project_sound';
 export function soundsEnabled() {

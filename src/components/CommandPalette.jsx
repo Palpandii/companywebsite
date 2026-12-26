@@ -50,7 +50,8 @@ export default function CommandPalette({ onToast }) {
       crackers: 'crackers fireworks pattasu pyro sivakasi deepavali diwali',
       sweets: 'snacks sweets murukku food shop',
       vehicle: 'transport parcel cargo lorry truck logistics courier lr',
-      kettimelam: 'wedding marriage invitation kalyanam event'
+      kettimelam: 'wedding marriage invitation kalyanam event',
+      money: 'finance loan lending collection money emi interest vatti'
     };
     const openProject = (slug) => () => window.dispatchEvent(new CustomEvent('open-project', { detail: slug }));
     const projects = content.PROJECTS.map((p) => ({

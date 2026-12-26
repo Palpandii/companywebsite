@@ -1926,6 +1926,10 @@ html {
   --glow: rgba(255, 140, 30, 0.5);
 }
 
+.work-card--money {
+  --glow: rgba(212, 162, 76, 0.5);
+}
+
 @media (hover: hover) {
   .work-section .work-card:hover {
     transform: translateY(-8px);
