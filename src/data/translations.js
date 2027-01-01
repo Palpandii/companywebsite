@@ -4,7 +4,7 @@
 
 export const ui = {
   en: {
-    'meta.title': 'LenoTech | Websites and web apps by Palpandi M, Full Stack Developer',
+    'meta.title': 'LenoTech | Innovating the Future',
     'meta.description':
       'LenoTech is run by Palpandi M, a Full Stack Developer building premium websites, web applications, e-commerce platforms and custom tools with React, Spring Boot and MySQL.',
 
@@ -222,7 +222,7 @@ export const ui = {
   },
 
   ta: {
-    'meta.title': 'LenoTech | Palpandi M உருவாக்கும் வெப்சைட்டுகளும் வெப் ஆப்களும் (ஃபுல் ஸ்டாக் டெவலப்பர்)',
+    'meta.title': 'LenoTech | Innovating the Future',
     'meta.description':
       'LenoTech-ஐ நடத்தும் ஃபுல் ஸ்டாக் டெவலப்பர் Palpandi M, React, Spring Boot மற்றும் MySQL கொண்டு பிரீமியம் வெப்சைட்டுகள், வெப் அப்ளிகேஷன்கள், இ-காமர்ஸ் தளங்கள் மற்றும் தனிப்பயன் கருவிகளை உருவாக்குகிறார்.',
 
