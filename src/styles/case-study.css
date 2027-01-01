@@ -205,15 +205,6 @@ html[lang="ta"] .cs-title {
   padding: 16px 18px 18px;
 }
 
-.work-card-title a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.work-card-title a:hover {
-  text-decoration: underline;
-}
-
 @media (max-width: 960px) {
   .cs-hero {
     padding-top: calc(var(--nav-height) + 20px);
@@ -250,8 +241,4 @@ html[lang="ta"] .cs-title {
   .cs-card {
     transition: none;
   }
-}
-
-.work-view-btn {
-  text-decoration: none;
 }

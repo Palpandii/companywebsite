@@ -47,10 +47,10 @@ export function useToast(duration = 4000) {
 }
 
 const REVEAL_SELECTOR = [
-  '.section-header', '.service-card', '.work-card', '.cap-card', '.adv-card', '.pillar-item',
+  '.section-header', '.service-card', '.cap-card', '.adv-card', '.pillar-item',
   '.about-narrative > *', '.vcard-aside', '.estimator-card', '.direct-connect-card',
   '.contact-form-card', '.footer-top-grid > *', '.footer-cta-band', '.map-card',
-  '.services-grid', '.work-grid', '.pricing-grid', '.acc', '.quotes-grid', '.stats-strip', '.marquee', '.capabilities-grid', '.advantage-cards-grid'
+  '.services-grid', '.reel', '.pricing-grid', '.acc', '.quotes-grid', '.stats-strip', '.marquee', '.capabilities-grid', '.advantage-cards-grid'
 ].join(',');
 
 /**
@@ -118,9 +118,9 @@ export function useMediaQuery(query) {
 }
 
 const RIPPLE_SELECTOR = [
-  '.btn', '.filter-btn', '.estimator-option-btn', '.feature-toggle', '.select-pill', '.work-view-btn',
-  '.work-live-btn', '.copy-email-btn', '.back-to-top-btn', '.dock-btn', '.connect-item', '.lang-switch button',
-  '.mobile-toggle', '.modal-close-btn', '.service-card', '.cap-card', '.adv-card', '.work-card',
+  '.btn', '.estimator-option-btn', '.feature-toggle', '.select-pill',
+  '.slat-btn', '.copy-email-btn', '.back-to-top-btn', '.dock-btn', '.connect-item', '.lang-switch button',
+  '.mobile-toggle', '.service-card', '.cap-card', '.adv-card',
   '.pillar-item', '.nav-link', '.social-links a'
 ].join(',');
 

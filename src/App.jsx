@@ -25,7 +25,7 @@ import CursorFollower from './components/CursorFollower.jsx';
 import BackToTop from './components/BackToTop.jsx';
 import CommandPalette from './components/CommandPalette.jsx';
 import BigMarquee from './components/BigMarquee.jsx';
-import { burstConfetti, useKonami, useHeroScroll, useParallax, useSmoothScroll, useTiltAndMagnet } from './lib/premium.js';
+import { burstConfetti, useKonami, useHeroScroll, useSmoothScroll, useTiltAndMagnet } from './lib/premium.js';
 
 export default function App() {
   const { t, content } = useLanguage();
@@ -34,7 +34,6 @@ export default function App() {
   useClickEffects();
   useTiltAndMagnet();
   useSmoothScroll();
-  useParallax();
   useHeroScroll();
   const [toast, showToast] = useToast();
   useKonami(useCallback(() => {

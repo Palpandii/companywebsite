@@ -36,7 +36,7 @@ export default function CursorFollower() {
       dot.classList.add('is-visible');
       const target = e.target.closest?.(HOVER);
       ring.classList.toggle('is-hover', !!target);
-      ring.classList.toggle('is-media', !!e.target.closest?.('.work-media-wrap:not(.is-live)'));
+      ring.classList.toggle('is-media', !!e.target.closest?.('.slat-shot'));
     };
     const onDown = () => ring.classList.add('is-down');
     const onUp = () => ring.classList.remove('is-down');

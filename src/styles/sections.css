@@ -520,16 +520,6 @@
 }
 
 /* ---- Case study in the project modal ---- */
-.modal-hero {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1280 / 714;
-    object-fit: cover;
-    border-radius: var(--radius-md);
-    margin-bottom: 18px;
-    background: var(--blue-50);
-}
 
 .case-grid {
     display: grid;
@@ -687,15 +677,6 @@
 }
 
 /* ---- Project card buttons: never wrap the text, wrap the buttons instead ---- */
-.work-actions-row {
-    flex-wrap: wrap;
-}
-
-.work-view-btn,
-.work-live-btn {
-    white-space: nowrap;
-    padding: 10px 16px;
-}
 
 /* ---- Profile card social links ---- */
 .profile-socials {

@@ -1,5 +1,6 @@
 {
   "vaigai-snacks": {
+    "shortTitle": "வைகை ஸ்னாக்ஸ்",
     "title": "வைகை ஸ்னாக்ஸ் ஆன்லைன் ஸ்டோர்",
     "filterGroup": "கிளையன்ட் பணிகள்",
     "badge": "நேரலை கிளையன்ட் திட்டம்",
@@ -18,6 +19,7 @@
     ]
   },
   "anish-crackers": {
+    "shortTitle": "Anish Crackers",
     "title": "Anish Crackers ஸ்டோர்ஃப்ரன்ட் மற்றும் அட்மின் பேனல்",
     "filterGroup": "கிளையன்ட் பணிகள்",
     "badge": "கிளையன்ட் திட்டம்",
@@ -36,6 +38,7 @@
     ]
   },
   "as-crackers": {
+    "shortTitle": "AS Crackers",
     "title": "AS Crackers ஆன்லைன் பட்டாசு ஸ்டோர்",
     "filterGroup": "கிளையன்ட் பணிகள்",
     "badge": "நேரடி கிளையன்ட் திட்டம்",
@@ -54,6 +57,7 @@
     ]
   },
   "lenotech-cargo": {
+    "shortTitle": "லெனோடெக் கார்கோ",
     "title": "லெனோடெக் கார்கோ: பார்சல் மேலாண்மை அமைப்பு",
     "filterGroup": "கிளையன்ட் பணிகள்",
     "badge": "லெனோடெக் தயாரிப்பு",
@@ -74,6 +78,7 @@
     ]
   },
   "saravanan-finance": {
+    "shortTitle": "சரவணன் ஃபைனான்ஸ்",
     "title": "சரவணன் ஃபைனான்ஸ்: கடன் மற்றும் வசூல் அமைப்பு",
     "filterGroup": "கிளையன்ட் பணிகள்",
     "badge": "கிளையன்ட் திட்டம்",
@@ -95,6 +100,7 @@
     ]
   },
   "gayathiri-pyrotech": {
+    "shortTitle": "Gayathiri Pyrotech",
     "title": "Gayathiri Pyrotech ஸ்டோர்ஃப்ரன்ட் மற்றும் அட்மின் பேனல்",
     "filterGroup": "கிளையன்ட் பணிகள்",
     "badge": "கிளையன்ட் திட்டம்",
@@ -113,6 +119,7 @@
     ]
   },
   "wedding-invitation": {
+    "shortTitle": "திருமண அழைப்பிதழ்",
     "title": "டிஜிட்டல் திருமண அழைப்பிதழ் வெப்சைட்",
     "filterGroup": "கிளையன்ட் பணிகள்",
     "badge": "கிளையன்ட் திட்டம்",

@@ -1,6 +1,7 @@
 [
   {
     "slug": "vaigai-snacks",
+    "shortTitle": "Vaigai Snacks",
     "title": "Vaigai Snacks Online Store",
     "filterGroup": "Client Work",
     "badge": "Live Client Project",
@@ -41,6 +42,7 @@
   },
   {
     "slug": "anish-crackers",
+    "shortTitle": "Anish Crackers",
     "title": "Anish Crackers Storefront and Admin Panel",
     "filterGroup": "Client Work",
     "badge": "Client Project",
@@ -79,6 +81,7 @@
   },
   {
     "slug": "as-crackers",
+    "shortTitle": "AS Crackers",
     "title": "AS Crackers Online Fireworks Store",
     "filterGroup": "Client Work",
     "badge": "Live Client Project",
@@ -114,6 +117,7 @@
   },
   {
     "slug": "lenotech-cargo",
+    "shortTitle": "LenoTech Cargo",
     "title": "LenoTech Cargo: Parcel Management System",
     "filterGroup": "Client Work",
     "badge": "LenoTech Product",
@@ -155,6 +159,7 @@
   },
   {
     "slug": "saravanan-finance",
+    "shortTitle": "Saravanan Finance",
     "title": "Saravanan Finance: Lending and Collection System",
     "filterGroup": "Client Work",
     "badge": "Client Project",
@@ -197,6 +202,7 @@
   },
   {
     "slug": "gayathiri-pyrotech",
+    "shortTitle": "Gayathiri Pyrotech",
     "title": "Gayathiri Pyrotech Storefront and Admin Panel",
     "filterGroup": "Client Work",
     "badge": "Client Project",
@@ -234,6 +240,7 @@
   },
   {
     "slug": "wedding-invitation",
+    "shortTitle": "Wedding Invitation",
     "title": "Digital Wedding Invitation Website",
     "filterGroup": "Client Work",
     "badge": "Client Project",

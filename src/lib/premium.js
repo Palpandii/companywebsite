@@ -91,39 +91,6 @@ export function useSmoothScroll() {
   }, []);
 }
 
-/** Scrolls the page to y, through Lenis when it is running so the two never fight. */
-export function scrollPageTo(y, immediate = false) {
-  if (window.__lenis) window.__lenis.scrollTo(y, { immediate, duration: 0.9 });
-  else window.scrollTo({ top: y, behavior: immediate ? 'auto' : 'smooth' });
-}
-
-/** Project screenshots drift a little slower than the page while scrolling. */
-export function useParallax(selector = '.work-media-wrap img', strength = 26) {
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const vh = window.innerHeight;
-      document.querySelectorAll(selector).forEach((img) => {
-        const r = img.parentElement.getBoundingClientRect();
-        if (r.bottom < -100 || r.top > vh + 100) return;
-        const p = (r.top + r.height / 2 - vh / 2) / vh; // -1 … 1 around the centre
-        img.style.setProperty('--par', `${(-p * strength).toFixed(1)}px`);
-      });
-    };
-    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => {
-      if (frame) cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-    };
-  }, [selector, strength]);
-}
-
 /**
  * Cinematic hero exit: as the hero scrolls away the copy lifts and fades while the
  * product mockup pushes toward the camera. Drives a single --hp (0 → 1) variable.
@@ -148,69 +115,6 @@ export function useHeroScroll() {
       window.removeEventListener('scroll', onScroll);
     };
   }, []);
-}
-
-/**
- * Pins a row of cards and slides it sideways while the page scrolls down (desktop only).
- * `pinRef` is the tall outer box, `trackRef` the row. Returns whether pinning is on.
- */
-export function usePinnedScroll(pinRef, trackRef, deps = []) {
-  const [on, setOn] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia('(min-width: 1100px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-    const sync = () => setOn(mq.matches);
-    sync();
-    mq.addEventListener('change', sync);
-    return () => mq.removeEventListener('change', sync);
-  }, []);
-
-  useEffect(() => {
-    const pin = pinRef.current;
-    const track = trackRef.current;
-    if (!pin || !track) return undefined;
-    if (!on) {
-      pin.style.height = '';
-      track.style.transform = '';
-      pin.style.removeProperty('--pin');
-      return undefined;
-    }
-    let distance = 0;
-    let frame = 0;
-
-    const measure = () => {
-      distance = Math.max(0, track.scrollWidth - track.parentElement.clientWidth);
-      pin.style.height = `${track.parentElement.offsetHeight + distance}px`;
-      update();
-    };
-    const update = () => {
-      frame = 0;
-      const top = pin.getBoundingClientRect().top;
-      const nav = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-height')) || 76;
-      const p = distance ? Math.min(1, Math.max(0, (nav - top) / distance)) : 0;
-      track.style.transform = `translate3d(${(-p * distance).toFixed(1)}px, 0, 0)`;
-      pin.style.setProperty('--pin', p.toFixed(3));
-      pin.closest('section')?.style.setProperty('--pin', p.toFixed(3));
-    };
-    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
-
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(track);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', measure);
-    return () => {
-      if (frame) cancelAnimationFrame(frame);
-      ro.disconnect();
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', measure);
-      pin.style.height = '';
-      track.style.transform = '';
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [on, ...deps]);
-
-  return on;
 }
 
 /** Runs once when the element first scrolls into view. Returns [ref, seen]. */

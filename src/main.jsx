@@ -11,6 +11,7 @@ import './styles/extra.css';
 import './styles/sections.css';
 import './styles/premium.css';
 import './styles/theme.css';
+import './styles/projects.css';
 import './styles/case-study.css';
 import './styles/transitions.css';
 

@@ -1,0 +1,336 @@
+/* Projects: a row of expanding panels, each in its client's colour (--brand, --brand-accent from projects.json) */
+.reel {
+  --spine: 62px;
+  --gap: 8px;
+  --move: 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  container-type: inline-size;
+  display: flex;
+  gap: var(--gap);
+  height: clamp(430px, calc(100vh - 330px), 580px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.slat {
+  position: relative;
+  scroll-margin-top: 92px;
+  flex: 0 0 var(--spine);
+  min-width: 0;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--brand) 76%, #fff), var(--brand) 55%);
+  border: 1px solid color-mix(in srgb, var(--brand-accent) 30%, transparent);
+  border-radius: 16px;
+  transition: flex-grow var(--move), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.slat.is-open {
+  flex-grow: 1;
+  border-color: color-mix(in srgb, var(--brand-accent) 65%, transparent);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+}
+
+/* Spine: number at the top, name running up the panel */
+.slat-tab {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: calc(var(--spine) - 2px);
+  padding: 20px 0 22px;
+  font: inherit;
+  color: #fff;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: opacity 0.25s ease 0.15s;
+}
+
+.slat.is-open .slat-tab {
+  opacity: 0;
+  pointer-events: none;
+  transition-delay: 0s;
+}
+
+.slat-tab:focus-visible {
+  outline: 3px solid var(--brand-accent);
+  outline-offset: -6px;
+  opacity: 1;
+}
+
+.slat-num {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--brand-accent);
+}
+
+.slat-name {
+  overflow: hidden;
+  max-height: calc(100% - 50px);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+/* Open panel. Its width never changes, so nothing reflows while the panel grows around it. */
+.slat-panel {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(100cqi - (var(--n) - 1) * (var(--spine) + var(--gap)) - 2px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+}
+
+.slat.is-open .slat-panel {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.4s ease 0.12s, visibility 0s;
+}
+
+.slat-inner {
+  height: 100%;
+}
+
+.slat-shot {
+  display: block;
+  overflow: hidden;
+  height: 74%;
+  -webkit-mask-image: linear-gradient(#000 62%, transparent);
+  mask-image: linear-gradient(#000 62%, transparent);
+}
+
+.slat-shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transform: scale(1.06);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.slat.is-open .slat-shot img {
+  transform: none;
+}
+
+.slat-info {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 72px 28px 24px;
+  pointer-events: none; /* the screenshot behind stays clickable */
+  background: linear-gradient(transparent, color-mix(in srgb, var(--brand) 88%, transparent) 42%, var(--brand) 70%);
+}
+
+.slat-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #15161a;
+  background: var(--brand-accent);
+  border-radius: 999px;
+}
+
+.slat-title {
+  margin: 10px 0 6px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.slat-title a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.slat-text {
+  display: -webkit-box;
+  overflow: hidden;
+  max-width: 62ch;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.84);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.slat-info a {
+  pointer-events: auto;
+}
+
+.slat-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.slat-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #15161a;
+  text-decoration: none;
+  background: var(--brand-accent);
+  border: 1px solid var(--brand-accent);
+  border-radius: 10px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.slat-btn--live {
+  color: #fff;
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+@media (hover: hover) {
+  .slat:not(.is-open):hover {
+    border-color: var(--brand-accent);
+  }
+
+  .slat-btn:hover {
+    color: #15161a;
+    background: #fff;
+    border-color: #fff;
+  }
+}
+
+#work.work-section {
+  padding-block: 56px 44px;
+}
+
+.work-section .section-header {
+  margin-bottom: 28px;
+}
+
+.work-section .work-sound-row {
+  margin: 18px 0 0;
+}
+
+@media (max-width: 860px) {
+  .reel {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .slat {
+    flex: none;
+    border-radius: 14px;
+  }
+
+  .slat-tab,
+  .slat.is-open .slat-tab {
+    position: static;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 14px;
+    width: 100%;
+    min-height: 50px;
+    padding: 8px 16px;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .slat-name {
+    flex: 1;
+    white-space: normal;
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+
+  /* Plus sign that turns into a minus */
+  .slat-tab::after {
+    content: '';
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    background:
+      linear-gradient(var(--brand-accent), var(--brand-accent)) center / 14px 2px no-repeat,
+      linear-gradient(var(--brand-accent), var(--brand-accent)) center / 2px 14px no-repeat;
+    transition: background-size 0.3s ease;
+  }
+
+  .slat.is-open .slat-tab::after {
+    background-size: 14px 2px, 2px 0;
+  }
+
+  .slat-panel,
+  .slat.is-open .slat-panel {
+    position: static;
+    display: grid;
+    grid-template-rows: 0fr;
+    width: auto;
+    transition: grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, visibility 0s linear 0.4s;
+  }
+
+  .slat.is-open .slat-panel {
+    grid-template-rows: 1fr;
+    transition-delay: 0s;
+  }
+
+  .slat-inner {
+    overflow: hidden;
+    height: auto;
+    min-height: 0;
+  }
+
+  .slat-shot {
+    height: auto;
+    aspect-ratio: 1280 / 714;
+  }
+
+  .slat-info {
+    position: static;
+    padding: 4px 16px 16px;
+    background: none;
+  }
+
+  /* The tab above already shows the name */
+  .slat-title,
+  .slat-badge,
+  .work-sound-hint {
+    display: none;
+  }
+
+  .slat-text {
+    margin-top: 10px;
+    -webkit-line-clamp: 2;
+  }
+
+  .slat-actions {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .slat-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 10px;
+    font-size: 0.84rem;
+    line-height: 1.3;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slat,
+  .slat-panel,
+  .slat-shot img {
+    transition: none !important;
+  }
+}

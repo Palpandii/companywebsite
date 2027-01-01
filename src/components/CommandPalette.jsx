@@ -58,10 +58,7 @@ export default function CommandPalette({ onToast }) {
       kettimelam: 'wedding marriage invitation kalyanam event',
       money: 'finance loan lending collection money emi interest vatti'
     };
-    const openProject = (slug) => () => {
-      if (currentSlug) openProjectPage(content.PROJECTS.find((p) => p.slug === slug));
-      else window.dispatchEvent(new CustomEvent('open-project', { detail: slug }));
-    };
+    const openProject = (slug) => () => openProjectPage(content.PROJECTS.find((p) => p.slug === slug));
     const projects = content.PROJECTS.map((p) => ({
       group: 'projects',
       icon: 'layers',
