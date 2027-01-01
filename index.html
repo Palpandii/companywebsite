@@ -35,7 +35,7 @@
     try {
       var pt = JSON.parse(sessionStorage.getItem('pt'));
       sessionStorage.removeItem('pt');
-      if (pt && location.pathname.replace(/\/$/, '') === '/projects/' + pt.slug) {
+      if (pt && location.pathname.replace(/(.)\/$/, '$1') === pt.path) {
         window.__pt = pt;
         document.documentElement.style.setProperty('--pt-bg', pt.color);
         document.documentElement.style.setProperty('--pt-accent', pt.accent);

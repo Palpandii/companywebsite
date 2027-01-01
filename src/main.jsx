@@ -37,7 +37,7 @@ const hide = () => {
     setTimeout(() => pre.remove(), 600);
   }
 };
-const delay = window.__pt ? 50 : 300;
+const delay = !window.__pt ? 300 : currentSlug ? 50 : 200; // home first jumps to the section behind the cover
 if (document.readyState === 'complete') setTimeout(hide, delay);
 else window.addEventListener('load', () => setTimeout(hide, delay), { once: true });
 setTimeout(hide, window.__pt ? 1200 : 4000); // never block the page if a resource hangs

@@ -2,11 +2,12 @@ import { useEffect } from 'react';
 import { currentSlug, projectHref } from './routes.js';
 
 /*
- * Page transitions between the site and the case study pages. Each project names one in projects.json
- * ("transition"): curve, tear, blocks, label, panels or soft. The old page is covered in the project's
- * colour, the browser navigates, and the new page starts covered (see index.html) and is uncovered here.
+ * Page transitions: curve, tear, blocks, label, panels or soft.
+ * Case studies: each project names one in projects.json ("transition") and uses its own colour. The old page
+ * is covered, the browser navigates, and the new page starts covered (see index.html) and is uncovered here.
+ * Menu topics: torn paper and curved wipe take turns, in black and yellow.
  */
-const PIECES = { curve: 1, label: 1, soft: 1, tear: 2, panels: 6, blocks: 40 };
+const PIECES = { curve: 2, label: 1, soft: 1, tear: 2, panels: 6, blocks: 40 };
 const COVER_MS = 620;
 const REVEAL_MS = 700;
 const STORE = 'pt';
@@ -53,15 +54,14 @@ function buildOverlay({ type, color, accent, title }, phase) {
   return el;
 }
 
-/** Covers the page in the project's transition, then opens its case study. */
-export function openProjectPage(project) {
-  const href = projectHref(project.slug);
+/** Covers this page, then opens another one that starts covered in the same look. */
+function leavePage(href, look) {
   if (document.querySelector('.pt')) return;
-  if (reducedMotion() || !PIECES[project.transition]) {
+  if (reducedMotion() || !PIECES[look.type]) {
     window.location.href = href;
     return;
   }
-  const look = { slug: project.slug, type: project.transition, color: project.color, accent: project.accent, title: project.title };
+  look.path = href.split('#')[0];
   try {
     sessionStorage.setItem(STORE, JSON.stringify(look));
   } catch {
@@ -71,7 +71,32 @@ export function openProjectPage(project) {
   setTimeout(() => { window.location.href = href; }, COVER_MS);
 }
 
-/** Uncovers a page that was opened through openProjectPage. Returns false for a normal page load. */
+/** Opens a case study through its project's own transition. */
+export function openProjectPage(project) {
+  leavePage(projectHref(project.slug), {
+    type: project.transition, color: project.color, accent: project.accent, title: project.title
+  });
+}
+
+/** Look of a menu topic. Topics take turns: torn paper, curved wipe, torn paper... */
+function topicLook(id, nav) {
+  const index = nav.findIndex((n) => n.id === id) + 1; // 0 is the home section
+  return { type: index % 2 ? 'curve' : 'tear', color: '#181818', accent: '#ffc000', title: index ? nav[index - 1].label : 'LenoTech' };
+}
+
+/** Covers the page, jumps to a section behind the cover, then uncovers it there. */
+function jumpToSection(target, look) {
+  if (document.querySelector('.pt')) return;
+  const el = buildOverlay(look, 'cover');
+  setTimeout(() => {
+    window.history.pushState(null, '', `#${target.id}`);
+    target.scrollIntoView({ behavior: 'instant' });
+    el.dataset.phase = 'reveal';
+    setTimeout(() => el.remove(), REVEAL_MS);
+  }, COVER_MS);
+}
+
+/** Uncovers a page that was opened through leavePage. Returns false for a normal page load. */
 export function revealPage() {
   const look = window.__pt;
   if (!look || !PIECES[look.type]) return false;
@@ -80,11 +105,28 @@ export function revealPage() {
   return true;
 }
 
-/** Sends every normal click on a case study link through its transition. */
-export function useProjectTransitions(projects) {
+const TOPIC_LINKS = ':is(.site-header, .site-footer, .mobile-dock) a[href^="#"], a[href^="/#"]';
+
+/** Sends normal clicks on case study links and menu topics through their transition. */
+export function usePageTransitions({ PROJECTS: projects, NAV: nav }) {
   useEffect(() => {
     const onClick = (e) => {
       if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+
+      const topic = e.target.closest?.(TOPIC_LINKS);
+      if (topic) {
+        if (reducedMotion()) return;
+        const href = topic.getAttribute('href');
+        const id = href.split('#')[1];
+        const target = currentSlug ? null : document.getElementById(id);
+        if (!currentSlug && !target) return;
+        e.preventDefault();
+        e.stopPropagation(); // the smooth scroller listens on window and would scroll as well
+        if (target) jumpToSection(target, topicLook(id, nav));
+        else leavePage(href, topicLook(id, nav));
+        return;
+      }
+
       const slug = e.target.closest?.('a[href^="/projects/"]')?.getAttribute('href').split('/')[2];
       const project = slug && slug !== currentSlug && projects.find((p) => p.slug === slug);
       if (!project) return;
@@ -99,5 +141,5 @@ export function useProjectTransitions(projects) {
       document.removeEventListener('click', onClick);
       window.removeEventListener('pageshow', onShow);
     };
-  }, [projects]);
+  }, [projects, nav]);
 }

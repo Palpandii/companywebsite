@@ -20,7 +20,7 @@ import StatsStrip from './components/StatsStrip.jsx';
 import TechMarquee from './components/TechMarquee.jsx';
 import WhatsAppFloat from './components/WhatsAppFloat.jsx';
 import { useLanguage } from './context/LanguageContext.jsx';
-import { useProjectTransitions } from './lib/transitions.js';
+import { usePageTransitions } from './lib/transitions.js';
 import CursorFollower from './components/CursorFollower.jsx';
 import BackToTop from './components/BackToTop.jsx';
 import CommandPalette from './components/CommandPalette.jsx';
@@ -29,7 +29,7 @@ import { burstConfetti, useKonami, useHeroScroll, useParallax, useSmoothScroll, 
 
 export default function App() {
   const { t, content } = useLanguage();
-  useProjectTransitions(content.PROJECTS);
+  usePageTransitions(content);
   useScrollReveal();
   useClickEffects();
   useTiltAndMagnet();
@@ -48,7 +48,7 @@ export default function App() {
     const target = document.getElementById(window.location.hash.slice(1));
     if (!target || performance.getEntriesByType('navigation')[0]?.type !== 'navigate') return undefined;
     let timer;
-    const jump = () => { timer = setTimeout(() => target.scrollIntoView({ behavior: 'instant' }), 250); };
+    const jump = () => { timer = setTimeout(() => target.scrollIntoView({ behavior: 'instant' }), window.__pt ? 100 : 250); };
     if (document.readyState === 'complete') jump();
     else window.addEventListener('load', jump, { once: true });
     return () => {

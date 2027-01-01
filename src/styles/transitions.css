@@ -1,4 +1,4 @@
-/* Page transitions, one per project. Markup and timing: src/lib/transitions.js */
+/* Page transitions for menu topics and projects. Markup and timing: src/lib/transitions.js */
 .pt {
   --pt-ease: cubic-bezier(0.76, 0, 0.24, 1);
   position: fixed;
@@ -60,7 +60,11 @@
   to { opacity: 0; transform: translateY(-18px); }
 }
 
-/* 1. Curved wipe */
+/* 1. Curved wipe: an accent-coloured curve runs just ahead of the main one */
+.pt[data-type="curve"] > i { animation-duration: 0.5s; }
+.pt[data-type="curve"] > i:first-child { background: var(--pt-accent); }
+.pt[data-type="curve"][data-phase="cover"] > i:nth-child(2),
+.pt[data-type="curve"][data-phase="reveal"] > i:first-child { animation-delay: 0.09s; }
 .pt[data-type="curve"][data-phase="cover"] > i { animation-name: pt-curve-in; }
 .pt[data-type="curve"][data-phase="reveal"] > i { animation-name: pt-curve-out; }
 
@@ -81,7 +85,7 @@
 }
 
 .pt[data-type="tear"] > i:first-child {
-  inset: -9% 0;
+  inset: -9.5% 0; /* both sheets move the same distance, so this margin stays visible all the way */
   background: #f6ecd9;
 }
 
@@ -89,11 +93,11 @@
 .pt[data-type="tear"][data-phase="reveal"] > i { animation-name: pt-tear-out; }
 
 @keyframes pt-tear-in {
-  from { transform: translateY(104%); }
+  from { transform: translateY(113vh); }
 }
 
 @keyframes pt-tear-out {
-  to { transform: translateY(-104%); }
+  to { transform: translateY(-113vh); }
 }
 
 /* 3. Block wipe */
