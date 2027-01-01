@@ -384,10 +384,8 @@ section[id] {
 }
 
 .brand-icon-wrapper img {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  box-shadow: 0 6px 16px rgba(32, 32, 32, 0.3);
+  width: 46px;
+  height: 46px;
 }
 
 .brand-text-block {

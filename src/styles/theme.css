@@ -3121,3 +3121,9 @@ html[lang="ta"] .work-sound-hint {
     min-height: 44px;
   }
 }
+
+@media (max-width: 400px) {
+  .brand-link {
+    gap: 6px;
+  }
+}

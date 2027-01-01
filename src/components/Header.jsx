@@ -32,7 +32,7 @@ export default function Header() {
       <div className="container nav-container">
         <a href={sectionHref('hero')} className="brand-link" aria-label={t('a11y.home')}>
           <div className="brand-icon-wrapper">
-            <img src="/assets/logo.webp" alt="" width="42" height="42" />
+            <img src="/assets/logo.webp" alt="" width="46" height="46" />
           </div>
           <div className="brand-text-block">
             <span className="brand-title">Leno<span>Tech</span></span>

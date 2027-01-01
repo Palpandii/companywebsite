@@ -1,34 +1,25 @@
-// Makes the 4 LenoTech logo files from your big logo image (png, jpg or jpeg).
+// Makes the LenoTech logo files from logo-source.png (the emblem on a transparent background).
 // Usage (inside the lenotech-frontend folder):
-//   1) put your logo image here and name it logo-source.jpeg  (logo-source.jpg / .png also work)
+//   1) replace logo-source.png with the new logo, background removed
 //   2) npm install sharp --no-save
 //   3) node make-logo.mjs
-//   If your file has another name:  node make-logo.mjs "my file name.jpeg"
 import sharp from 'sharp';
-import fs from 'node:fs';
 
-const candidates = ['logo-source.jpeg', 'logo-source.jpg', 'logo-source.png', 'logo-source.JPG', 'logo-source.JPEG', 'logo-source.PNG'];
-const input = process.argv[2] || candidates.find((f) => fs.existsSync(f));
+const input = 'logo-source.png';
 const out = 'public/assets';
+const clear = { r: 0, g: 0, b: 0, alpha: 0 };
 
-if (!input || !fs.existsSync(input)) {
-    console.error('Cannot find your logo image. Put it in this folder and name it logo-source.jpeg');
-    console.error('Files in this folder:', fs.readdirSync('.').join(', '));
-    process.exit(1);
-}
-console.log('Using:', input);
-fs.mkdirSync(out, { recursive: true });
+const emblem = (size) => sharp(input).resize(size, size, { fit: 'contain', background: clear }).png().toBuffer();
 
-// Rounded-corner logo at a given size (corners become transparent).
-const rounded = (size) => {
-    const r = Math.round(size * 0.235);
-    const mask = Buffer.from(`<svg width="${size}" height="${size}"><rect width="${size}" height="${size}" rx="${r}" ry="${r}"/></svg>`);
-    return sharp(input).resize(size, size).ensureAlpha().composite([{ input: mask, blend: 'dest-in' }]);
+/** Emblem on a black tile, so the gold stays visible on light browser tabs and home screens. */
+const tile = async (size, radius, fill) => {
+    const bg = Buffer.from(`<svg width="${size}" height="${size}"><rect width="${size}" height="${size}" rx="${size * radius}" fill="#111"/></svg>`);
+    return sharp(bg).composite([{ input: await emblem(Math.round(size * fill)) }]).png();
 };
 
-await rounded(192).webp({ quality: 92 }).toFile(`${out}/logo.webp`);
-await rounded(192).png().toFile(`${out}/icon-192.png`);
-await rounded(32).png().toFile(`${out}/favicon-32.png`);
-await sharp(input).resize(180, 180).removeAlpha().png().toFile(`${out}/apple-touch-icon.png`);
+await sharp(await emblem(192)).webp({ quality: 92 }).toFile(`${out}/logo.webp`);
+await (await tile(192, 0.22, 0.84)).toFile(`${out}/icon-192.png`);
+await (await tile(64, 0.2, 0.94)).toFile(`${out}/favicon-64.png`);
+await (await tile(180, 0, 0.8)).toFile(`${out}/apple-touch-icon.png`);
 
-console.log('Done. Created in public/assets: logo.webp, icon-192.png, favicon-32.png, apple-touch-icon.png');
+console.log('Done. Created in public/assets: logo.webp, icon-192.png, favicon-64.png, apple-touch-icon.png');
