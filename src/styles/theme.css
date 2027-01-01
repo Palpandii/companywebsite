@@ -2519,92 +2519,77 @@ html[lang="ta"] .work-sound-hint {
 }
 
 /* =====================================================================
-   SIGNATURE SECTION COLOURS
-   About: champagne gold · Stack: midnight with one accent per column ·
-   Planner: royal indigo · Contact: emerald night with gold
+   SECTION COLOURS: brand black, yellow and white
+   About, Planner, FAQ: light grey · Process, Why: white ·
+   Stack, Packages, Contact: black. WhatsApp green only on WhatsApp actions.
    ===================================================================== */
 
-/* ---------- About: champagne gold ---------- */
+/* ---------- About ---------- */
 #about.about-section {
-  background:
-    radial-gradient(60% 55% at 88% 8%, rgba(255, 192, 0, 0.2), transparent 70%),
-    radial-gradient(50% 50% at 0% 100%, rgba(196, 140, 30, 0.14), transparent 70%),
-    linear-gradient(180deg, #fbf7ee 0%, #f4ead4 100%);
+  background: #f5f5f5;
 }
 
 #about .about-headline {
-  background: linear-gradient(100deg, #17120a 45%, #a8740b 80%, #d9a21b);
+  background: linear-gradient(100deg, #181818 45%, #917300);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 #about .about-intro-quote {
-  background: linear-gradient(135deg, #ffffff 0%, #fff8e6 100%);
-  border-color: rgba(201, 146, 30, 0.25);
-  border-left: 4px solid #d4a017;
-  box-shadow: 0 24px 50px rgba(150, 105, 15, 0.14);
+  background: #fff;
+  border-color: rgba(0, 0, 0, 0.1);
+  border-left: 4px solid #ffc000;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.08);
 }
 
 #about .intro-author-tag,
 #about .intro-author-title {
-  color: #9a6b0a;
+  color: #7a6100;
 }
 
 #about .about-body-text {
-  color: #5c5240;
+  color: #4f4f4f;
 }
 
 #about .pillar-item {
   background: rgba(255, 255, 255, 0.75);
-  border-color: rgba(201, 146, 30, 0.25);
+  border-color: rgba(0, 0, 0, 0.1);
   backdrop-filter: blur(6px);
 }
 
 #about .pillar-item:hover {
-  border-color: #d4a017;
-  box-shadow: 0 22px 44px rgba(150, 105, 15, 0.16);
+  border-color: #ffc000;
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.1);
 }
 
 #about .pillar-icon {
-  color: #1a1408;
-  background: linear-gradient(135deg, #ffd54d, #d4a017);
+  color: #181818;
+  background: #ffc000;
   border: 0;
 }
 
-/* ---------- Stack: midnight, one accent per column ---------- */
+/* ---------- Stack ---------- */
 #stack.capabilities-section {
-  background:
-    radial-gradient(45% 60% at 10% 0%, rgba(56, 189, 248, 0.16), transparent 70%),
-    radial-gradient(45% 60% at 92% 100%, rgba(167, 139, 250, 0.18), transparent 70%),
-    radial-gradient(40% 50% at 50% 50%, rgba(248, 152, 32, 0.07), transparent 70%),
-    linear-gradient(180deg, #080d1c 0%, #0b1226 100%);
+  background: radial-gradient(50% 60% at 50% 0%, rgba(255, 192, 0, 0.1), transparent 70%), #111;
 }
 
 #stack .section-title {
   color: #fff;
-  background-image: linear-gradient(90deg, #38bdf8, #f89820, #a78bfa);
+  background-image: linear-gradient(#ffc000, #ffc000);
 }
 
 #stack .section-desc {
-  color: rgba(226, 232, 255, 0.66);
+  color: rgba(255, 255, 255, 0.68);
 }
 
 #stack .cap-card {
-  --acc: #38bdf8;
+  --acc: #ffc000;
   position: relative;
   overflow: hidden;
   background: linear-gradient(180deg, color-mix(in srgb, var(--acc) 9%, transparent), rgba(255, 255, 255, 0.02) 55%);
   border: 1px solid color-mix(in srgb, var(--acc) 26%, transparent);
   box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
-}
-
-#stack .cap-card:nth-child(2) {
-  --acc: #f89820;
-}
-
-#stack .cap-card:nth-child(3) {
-  --acc: #a78bfa;
 }
 
 #stack .cap-card::after {
@@ -2621,7 +2606,7 @@ html[lang="ta"] .work-sound-hint {
 }
 
 #stack .cap-card-icon {
-  color: #0b1226;
+  color: #181818;
   background: linear-gradient(135deg, color-mix(in srgb, var(--acc) 60%, #fff), var(--acc));
   box-shadow: 0 10px 26px color-mix(in srgb, var(--acc) 40%, transparent);
 }
@@ -2645,57 +2630,54 @@ html[lang="ta"] .work-sound-hint {
   padding: 3px 10px;
 }
 
-/* ---------- Planner: royal indigo ---------- */
+/* ---------- Planner ---------- */
 #estimator.estimator-section {
-  background:
-    radial-gradient(50% 50% at 100% 0%, rgba(124, 58, 237, 0.14), transparent 70%),
-    radial-gradient(45% 50% at 0% 100%, rgba(79, 70, 229, 0.12), transparent 70%),
-    linear-gradient(180deg, #f7f5ff 0%, #eef0ff 100%);
+  background: #f5f5f5;
 }
 
 #estimator .section-title {
-  color: #1e1b4b;
-  background-image: linear-gradient(90deg, #4f46e5, #a855f7);
+  color: #181818;
+  background-image: linear-gradient(#ffc000, #ffc000);
 }
 
 #estimator .estimator-card {
-  border-color: rgba(109, 40, 217, 0.14);
-  box-shadow: 0 40px 80px rgba(49, 30, 120, 0.12);
+  border-color: rgba(0, 0, 0, 0.1);
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.08);
 }
 
 #estimator .control-group-title {
-  color: #1e1b4b;
+  color: #181818;
 }
 
 #estimator .estimator-option-btn:hover,
 #estimator .feature-toggle:hover {
-  border-color: #8b5cf6;
+  border-color: #917300;
 }
 
 #estimator .estimator-option-btn.selected {
-  border-color: #6d28d9;
-  background: linear-gradient(135deg, #f5f3ff, #ede9fe);
-  box-shadow: 0 0 0 4px rgba(109, 40, 217, 0.12), 0 14px 30px rgba(109, 40, 217, 0.12);
+  border-color: #ffc000;
+  background: #fff9e5;
+  box-shadow: 0 0 0 4px rgba(255, 192, 0, 0.18), 0 14px 30px rgba(255, 192, 0, 0.18);
 }
 
 #estimator .estimator-option-btn.selected::after,
 #estimator .feature-toggle.active::before {
-  border-color: #6d28d9;
-  background-color: #6d28d9;
+  border-color: #181818;
+  background-color: #181818;
 }
 
 #estimator .feature-toggle.active {
-  color: #4c1d95;
-  border-color: #6d28d9;
-  background: #f5f3ff;
+  color: #181818;
+  border-color: #ffc000;
+  background: #fff9e5;
 }
 
 #estimator .estimator-summary-panel {
   background:
     radial-gradient(70% 60% at 100% 0%, rgba(255, 192, 0, 0.22), transparent 70%),
-    linear-gradient(150deg, #1e1b4b 0%, #3b1d82 60%, #5b21b6 100%);
-  border: 1px solid rgba(196, 181, 253, 0.25);
-  box-shadow: 0 30px 70px rgba(59, 29, 130, 0.35);
+    linear-gradient(150deg, #202020 0%, #111 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.25);
 }
 
 #estimator .summary-metric-box {
@@ -2711,18 +2693,15 @@ html[lang="ta"] .work-sound-hint {
   border-color: rgba(255, 255, 255, 0.12);
 }
 
-/* ---------- Contact: emerald night with gold ---------- */
+/* ---------- Contact ---------- */
 #contact.contact-section {
   color: #fff;
-  background:
-    radial-gradient(45% 55% at 8% 0%, rgba(37, 211, 102, 0.16), transparent 70%),
-    radial-gradient(45% 55% at 100% 100%, rgba(255, 192, 0, 0.14), transparent 70%),
-    linear-gradient(180deg, #08140f 0%, #0a100d 100%);
+  background: radial-gradient(45% 55% at 100% 100%, rgba(255, 192, 0, 0.12), transparent 70%), #111;
 }
 
 #contact .section-title {
   color: #fff;
-  background-image: linear-gradient(90deg, #25d366, #ffc000);
+  background-image: linear-gradient(#ffc000, #ffc000);
 }
 
 #contact .direct-connect-card h3,
@@ -2836,26 +2815,21 @@ html[lang="ta"] .work-sound-hint {
 }
 
 /* =====================================================================
-   MORE SIGNATURE SECTIONS
-   Process: ocean teal timeline · Packages: black and gold ·
-   Why LenoTech: sunrise coral · FAQ: sky blue
+   MORE SECTIONS
    ===================================================================== */
 
-/* ---------- How we work together: ocean teal ---------- */
+/* ---------- How we work together ---------- */
 #process.xsec {
-  background:
-    radial-gradient(50% 55% at 0% 0%, rgba(20, 184, 166, 0.16), transparent 70%),
-    radial-gradient(45% 50% at 100% 100%, rgba(14, 116, 144, 0.14), transparent 70%),
-    linear-gradient(180deg, #f0fbf9 0%, #e4f5f2 100%);
+  background: #fff;
 }
 
 #process .section-title {
-  color: #083b3a;
-  background-image: linear-gradient(90deg, #14b8a6, #0e7490);
+  color: #181818;
+  background-image: linear-gradient(#ffc000, #ffc000);
 }
 
 #process .section-desc {
-  color: #3f6461;
+  color: #4f4f4f;
 }
 
 #process .acc {
@@ -2870,7 +2844,7 @@ html[lang="ta"] .work-sound-hint {
   bottom: 40px;
   left: 40px;
   width: 2px;
-  background: linear-gradient(180deg, #14b8a6, rgba(14, 116, 144, 0.15));
+  background: linear-gradient(180deg, #ffc000, rgba(255, 192, 0, 0.2));
   z-index: 0;
 }
 
@@ -2878,62 +2852,55 @@ html[lang="ta"] .work-sound-hint {
   position: relative;
   z-index: 1;
   background: rgba(255, 255, 255, 0.85);
-  border-color: rgba(20, 184, 166, 0.2);
+  border-color: rgba(0, 0, 0, 0.1);
   backdrop-filter: blur(6px);
 }
 
 #process .acc-item:hover {
-  border-color: rgba(20, 184, 166, 0.5);
+  border-color: #917300;
 }
 
 #process .acc-item.open {
-  border-color: #14b8a6;
-  box-shadow: 0 24px 50px rgba(13, 110, 100, 0.14);
+  border-color: #ffc000;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.08);
 }
 
 #process .acc-num {
-  color: #0f766e;
-  background: #ccf3ec;
+  color: #181818;
+  background: #fff0c2;
 }
 
 #process .acc-item.open .acc-num {
-  color: #fff;
-  background: linear-gradient(135deg, #2dd4bf, #0e7490);
-  box-shadow: 0 8px 20px rgba(14, 116, 144, 0.35);
+  color: #181818;
+  background: #ffc000;
+  box-shadow: 0 8px 20px rgba(255, 192, 0, 0.35);
 }
 
 #process .acc-chev {
-  border-color: #0f766e;
+  border-color: #181818;
 }
 
-/* ---------- Packages: black and gold ---------- */
+/* ---------- Packages ---------- */
 #pricing.xsec {
   color: #fff;
-  background:
-    radial-gradient(45% 55% at 50% 0%, rgba(255, 192, 0, 0.2), transparent 70%),
-    radial-gradient(40% 50% at 0% 100%, rgba(205, 127, 50, 0.14), transparent 70%),
-    linear-gradient(180deg, #0e0c08 0%, #12100b 100%);
+  background: radial-gradient(45% 55% at 50% 0%, rgba(255, 192, 0, 0.16), transparent 70%), #111;
 }
 
 #pricing .section-title {
   color: #fff;
-  background-image: linear-gradient(90deg, #ffd54d, #cd7f32);
+  background-image: linear-gradient(#ffc000, #ffc000);
 }
 
 #pricing .section-desc {
-  color: rgba(255, 245, 220, 0.62);
+  color: rgba(255, 255, 255, 0.68);
 }
 
 #pricing .price-card {
-  --acc: #c9d1dc;
+  --acc: #d6d6d6;
   color: #fff;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
   border: 1px solid color-mix(in srgb, var(--acc) 30%, transparent);
   box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
-}
-
-#pricing .price-card:nth-child(3) {
-  --acc: #e0a070;
 }
 
 #pricing .price-card:hover,
@@ -2975,7 +2942,7 @@ html[lang="ta"] .work-sound-hint {
   --acc: #ffc000;
   background:
     radial-gradient(80% 60% at 100% 0%, rgba(255, 192, 0, 0.28), transparent 70%),
-    linear-gradient(160deg, #2a2210 0%, #16120a 100%);
+    linear-gradient(160deg, #262210 0%, #151515 100%);
   border: 1px solid rgba(255, 192, 0, 0.6);
   box-shadow: 0 40px 80px rgba(0, 0, 0, 0.55), 0 0 70px rgba(255, 192, 0, 0.16);
 }
@@ -2993,38 +2960,27 @@ html[lang="ta"] .work-sound-hint {
   box-shadow: 0 8px 24px rgba(255, 192, 0, 0.4);
 }
 
-/* ---------- Why work with LenoTech: sunrise coral ---------- */
+/* ---------- Why work with LenoTech ---------- */
 #why.advantage-section {
-  background:
-    radial-gradient(50% 55% at 100% 0%, rgba(251, 113, 133, 0.16), transparent 70%),
-    radial-gradient(45% 55% at 0% 100%, rgba(249, 115, 22, 0.14), transparent 70%),
-    linear-gradient(180deg, #fff7f3 0%, #ffeee7 100%);
+  background: #fff;
 }
 
 #why .section-title {
-  color: #3b1209;
-  background-image: linear-gradient(90deg, #f97316, #e11d48);
+  color: #181818;
+  background-image: linear-gradient(#ffc000, #ffc000);
 }
 
 #why .section-desc {
-  color: #6b4a42;
+  color: #4f4f4f;
 }
 
 #why .adv-card {
-  --acc: #f97316;
+  --acc: #ffc000;
   position: relative;
   overflow: hidden;
   background: rgba(255, 255, 255, 0.85);
-  border-color: color-mix(in srgb, var(--acc) 22%, transparent);
-  box-shadow: 0 20px 44px color-mix(in srgb, var(--acc) 10%, transparent);
-}
-
-#why .adv-card:nth-child(2) {
-  --acc: #e11d48;
-}
-
-#why .adv-card:nth-child(3) {
-  --acc: #d97706;
+  border-color: rgba(0, 0, 0, 0.1);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.06);
 }
 
 #why .adv-card::after {
@@ -3041,57 +2997,54 @@ html[lang="ta"] .work-sound-hint {
 }
 
 #why .adv-card-icon {
-  color: #fff;
+  color: #181818;
   background: linear-gradient(135deg, color-mix(in srgb, var(--acc) 70%, #fff), var(--acc));
   box-shadow: 0 10px 24px color-mix(in srgb, var(--acc) 35%, transparent);
 }
 
 #why .adv-card-title {
-  color: #2a0f08;
+  color: #181818;
 }
 
-/* ---------- Common questions: sky blue ---------- */
+/* ---------- Common questions ---------- */
 #faq.xsec {
-  background:
-    radial-gradient(50% 55% at 100% 0%, rgba(59, 130, 246, 0.14), transparent 70%),
-    radial-gradient(45% 50% at 0% 100%, rgba(14, 165, 233, 0.12), transparent 70%),
-    linear-gradient(180deg, #f3f8ff 0%, #e8f1ff 100%);
+  background: #f5f5f5;
 }
 
 #faq .section-title {
-  color: #0b2447;
-  background-image: linear-gradient(90deg, #0ea5e9, #2563eb);
+  color: #181818;
+  background-image: linear-gradient(#ffc000, #ffc000);
 }
 
 #faq .section-desc {
-  color: #445a78;
+  color: #4f4f4f;
 }
 
 #faq .acc-item {
   background: rgba(255, 255, 255, 0.9);
-  border-color: rgba(37, 99, 235, 0.14);
+  border-color: rgba(0, 0, 0, 0.1);
 }
 
 #faq .acc-item:hover {
-  border-color: rgba(37, 99, 235, 0.4);
+  border-color: #917300;
 }
 
 #faq .acc-item.open {
-  border-color: #2563eb;
-  border-left: 4px solid #2563eb;
-  box-shadow: 0 24px 50px rgba(30, 64, 175, 0.12);
+  border-color: #ffc000;
+  border-left: 4px solid #ffc000;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.08);
 }
 
 #faq .acc-btn {
-  color: #0b2447;
+  color: #181818;
 }
 
 #faq .acc-item.open .acc-btn {
-  color: #1d4ed8;
+  color: #181818;
 }
 
 #faq .acc-chev {
-  border-color: #2563eb;
+  border-color: #181818;
 }
 
 
@@ -3099,12 +3052,26 @@ html[lang="ta"] .work-sound-hint {
    Header fit: Tamil labels on desktop, and very small phones
    ========================================================================== */
 @media (min-width: 861px) {
-  html[lang="ta"] .nav-container {
+  .nav-container {
     gap: 16px;
   }
 
-  html[lang="ta"] .nav-menu {
+  .nav-menu {
     gap: 2px;
+  }
+
+  .nav-link {
+    padding-inline: 10px;
+  }
+
+  .nav-link::after {
+    left: 10px;
+    right: 10px;
+  }
+
+  .brand-tag,
+  .site-header .nav-actions > .btn {
+    white-space: nowrap;
   }
 
   html[lang="ta"] .nav-link {
@@ -3127,6 +3094,15 @@ html[lang="ta"] .work-sound-hint {
 }
 
 @media (min-width: 861px) and (max-width: 1080px) {
+  .brand-tag {
+    display: none;
+  }
+
+  .nav-link {
+    padding-inline: 7px;
+    font-size: 0.84rem;
+  }
+
   html[lang="ta"] .nav-link {
     padding-inline: 5px;
     font-size: 0.74rem;
@@ -3136,5 +3112,12 @@ html[lang="ta"] .work-sound-hint {
 @media (max-width: 350px), (min-width: 861px) and (max-width: 960px) {
   .brand-text-block {
     display: none;
+  }
+}
+
+/* Comfortable touch targets on phones and tablets */
+@media (max-width: 860px) {
+  :is(.work-view-btn, .work-live-btn, .work-sound-toggle, .select-pill, .vcard-cta, .map-actions .btn, .copy-email-btn) {
+    min-height: 44px;
   }
 }

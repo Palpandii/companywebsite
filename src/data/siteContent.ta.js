@@ -4,9 +4,9 @@
 export const NAV = [
   { id: 'services', label: 'சேவைகள்' },
   { id: 'about', label: 'என்னைப் பற்றி' },
-  { id: 'stack', label: 'தொழில்நுட்பங்கள்' },
   { id: 'work', label: 'திட்டங்கள்' },
   { id: 'estimator', label: 'திட்டமிடல்' },
+  { id: 'pricing', label: 'தொகுப்புகள்', keys: 'pricing price packages cost plans' },
   { id: 'contact', label: 'தொடர்புக்கு' }
 ];
 

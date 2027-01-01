@@ -3,9 +3,9 @@
 export const NAV = [
   { id: 'services', label: 'Services' },
   { id: 'about', label: 'About' },
-  { id: 'stack', label: 'Stack' },
   { id: 'work', label: 'Projects' },
   { id: 'estimator', label: 'Planner' },
+  { id: 'pricing', label: 'Packages', keys: 'pricing price packages cost plans' },
   { id: 'contact', label: 'Contact' }
 ];
 

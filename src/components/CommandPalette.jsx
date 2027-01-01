@@ -25,7 +25,7 @@ export default function CommandPalette({ onToast }) {
       ...content.NAV.slice(0, 1),
       { id: 'process', label: t('process.eyebrow'), keys: 'process steps workflow' },
       ...content.NAV.slice(1, 5),
-      { id: 'pricing', label: ta ? 'பேக்கேஜ்கள்' : 'Packages', keys: 'pricing price packages cost plans' },
+      { id: 'stack', label: ta ? 'தொழில்நுட்பங்கள்' : 'Stack', keys: 'stack technology tools' },
       { id: 'faq', label: t('faq.title'), keys: 'faq questions help' },
       ...content.NAV.slice(5)
     ].map((s) => ({ group: 'sections', icon: 'arrow', label: s.label, keys: `${s.id} ${s.keys || ''}`, run: go(s.id) }));
