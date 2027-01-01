@@ -17,7 +17,7 @@ const tile = async (size, radius, fill) => {
     return sharp(bg).composite([{ input: await emblem(Math.round(size * fill)) }]).png();
 };
 
-await sharp(await emblem(192)).webp({ quality: 92 }).toFile(`${out}/logo.webp`);
+await sharp(await emblem(144)).webp({ quality: 92 }).toFile(`${out}/logo.webp`);
 await (await tile(192, 0.22, 0.84)).toFile(`${out}/icon-192.png`);
 await (await tile(64, 0.2, 0.94)).toFile(`${out}/favicon-64.png`);
 await (await tile(180, 0, 0.8)).toFile(`${out}/apple-touch-icon.png`);

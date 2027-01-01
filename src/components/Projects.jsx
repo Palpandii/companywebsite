@@ -188,7 +188,7 @@ export default function Projects() {
                 <a className="work-media-wrap is-live" href={p.liveUrl} target="_blank" rel="noopener noreferrer"
                   aria-label={`${t('projects.live')}: ${p.title}`}>
                   <span className="work-browser-dots" aria-hidden="true"><i /><i /><i /></span>
-                  <img src={p.imageUrl} alt={p.imageAlt || p.title} width="1280" height="714" loading="lazy" />
+                  <img src={p.imageUrl} srcSet={p.imageSmall && `${p.imageSmall} 640w, ${p.imageUrl} 1280w`} sizes="(max-width: 860px) 82vw, 420px" alt={p.imageAlt || p.title} width="1280" height="714" loading="lazy" />
                   <span className="work-media-shade" aria-hidden="true" />
                   <span className="work-category-badge">{p.badge || p.filterGroup}</span>
                   <span className="work-live-pill"><i aria-hidden="true" />{p.liveUrl.replace(/^https?:\/\/(www\.)?/, '')}</span>
@@ -199,7 +199,7 @@ export default function Projects() {
               ) : (
                 <div className="work-media-wrap">
                   <span className="work-browser-dots" aria-hidden="true"><i /><i /><i /></span>
-                  <img src={p.imageUrl} alt={p.imageAlt || p.title} width="1280" height="714" loading="lazy" />
+                  <img src={p.imageUrl} srcSet={p.imageSmall && `${p.imageSmall} 640w, ${p.imageUrl} 1280w`} sizes="(max-width: 860px) 82vw, 420px" alt={p.imageAlt || p.title} width="1280" height="714" loading="lazy" />
                   <span className="work-media-shade" aria-hidden="true" />
                   <span className="work-category-badge">{p.badge || p.filterGroup}</span>
                 </div>

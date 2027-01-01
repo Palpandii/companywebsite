@@ -49,7 +49,7 @@ export default function App() {
     if (!target || performance.getEntriesByType('navigation')[0]?.type !== 'navigate') return undefined;
     let timer;
     const jump = () => { timer = setTimeout(() => target.scrollIntoView({ behavior: 'instant' }), window.__pt ? 100 : 250); };
-    if (document.readyState === 'complete') jump();
+    if (window.__pt || document.readyState === 'complete') jump();
     else window.addEventListener('load', jump, { once: true });
     return () => {
       clearTimeout(timer);

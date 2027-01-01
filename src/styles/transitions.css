@@ -11,7 +11,7 @@
   position: absolute;
   inset: 0;
   background: var(--pt-bg);
-  animation: 0.6s var(--pt-ease) both;
+  animation: 0.45s var(--pt-ease) both;
 }
 
 /* Logo and project name, in the same spot on both pages */
@@ -45,11 +45,11 @@
 }
 
 .pt[data-phase="cover"] .pt-label {
-  animation: pt-label-in 0.3s ease-out 0.2s both;
+  animation: pt-label-in 0.22s ease-out 0.14s both;
 }
 
 .pt[data-phase="reveal"] .pt-label {
-  animation: pt-label-out 0.25s ease-in both;
+  animation: pt-label-out 0.18s ease-in both;
 }
 
 @keyframes pt-label-in {
@@ -61,10 +61,10 @@
 }
 
 /* 1. Curved wipe: an accent-coloured curve runs just ahead of the main one */
-.pt[data-type="curve"] > i { animation-duration: 0.5s; }
+.pt[data-type="curve"] > i { animation-duration: 0.38s; }
 .pt[data-type="curve"] > i:first-child { background: var(--pt-accent); }
 .pt[data-type="curve"][data-phase="cover"] > i:nth-child(2),
-.pt[data-type="curve"][data-phase="reveal"] > i:first-child { animation-delay: 0.09s; }
+.pt[data-type="curve"][data-phase="reveal"] > i:first-child { animation-delay: 0.07s; }
 .pt[data-type="curve"][data-phase="cover"] > i { animation-name: pt-curve-in; }
 .pt[data-type="curve"][data-phase="reveal"] > i { animation-name: pt-curve-out; }
 
@@ -107,8 +107,8 @@
   left: calc(var(--col) * 12.5%);
   width: calc(12.5% + 2px);
   height: calc(20% + 2px);
-  animation-duration: 0.28s;
-  animation-delay: calc(var(--r) * 8ms);
+  animation-duration: 0.22s;
+  animation-delay: calc(var(--r) * 6ms);
 }
 
 .pt[data-type="blocks"][data-phase="cover"] > i { animation-name: pt-block-in; }
@@ -142,8 +142,8 @@
 .pt[data-type="panels"] > i {
   inset: 0 auto 0 calc(var(--i) * 100% / 6);
   width: calc(100% / 6 + 1px);
-  animation-duration: 0.45s;
-  animation-delay: calc(var(--i) * 30ms);
+  animation-duration: 0.34s;
+  animation-delay: calc(var(--i) * 22ms);
 }
 
 .pt[data-type="panels"][data-phase="cover"] > i { animation-name: pt-panel-in; }

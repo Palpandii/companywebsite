@@ -254,7 +254,6 @@ html {
   height: 160%;
   pointer-events: none;
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.07) 45%, rgba(255, 220, 120, 0.09) 50%, transparent);
-  filter: blur(18px);
   transform: rotate(18deg) translateX(-140%);
   animation: beamSweep 9s var(--ease-cine) 1.2s infinite;
 }
@@ -1639,16 +1638,6 @@ html {
   inset: -50%;
   opacity: 0.08;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: grain 1.2s steps(6) infinite;
-}
-
-@keyframes grain {
-  0% { transform: translate(0, 0); }
-  20% { transform: translate(-3%, 2%); }
-  40% { transform: translate(2%, -3%); }
-  60% { transform: translate(-2%, -1%); }
-  80% { transform: translate(3%, 3%); }
-  100% { transform: translate(0, 0); }
 }
 
 /* Fine engineering grid, fading out toward the edges */
@@ -1673,7 +1662,6 @@ html {
   border-radius: 50%;
   background: radial-gradient(closest-side, rgba(255, 192, 0, 0.24), rgba(255, 192, 0, 0.08) 55%, transparent);
   transform: translateX(calc(-20% + var(--pin, 0.5) * 70vw));
-  filter: blur(10px);
   animation: spotBreath 7s ease-in-out infinite;
 }
 
@@ -1872,9 +1860,11 @@ html {
 
 .work-sound-bars i {
   width: 2px;
-  height: 4px;
+  height: 12px;
   background: currentColor;
   border-radius: 1px;
+  transform: scaleY(0.33);
+  transform-origin: bottom;
 }
 
 .work-sound-toggle.is-on .work-sound-bars i {
@@ -1889,11 +1879,11 @@ html {
 
   0%,
   100% {
-    height: 3px;
+    transform: scaleY(0.25);
   }
 
   50% {
-    height: 12px;
+    transform: none;
   }
 }
 
@@ -2548,7 +2538,6 @@ html[lang="ta"] .work-sound-hint {
 #about .pillar-item {
   background: rgba(255, 255, 255, 0.75);
   border-color: rgba(0, 0, 0, 0.1);
-  backdrop-filter: blur(6px);
 }
 
 #about .pillar-item:hover {
@@ -2719,7 +2708,6 @@ html[lang="ta"] .work-sound-hint {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(10px);
 }
 
 #contact :is(.connect-brand-header, .map-title, .connect-val) {
@@ -2846,7 +2834,6 @@ html[lang="ta"] .work-sound-hint {
   z-index: 1;
   background: rgba(255, 255, 255, 0.85);
   border-color: rgba(0, 0, 0, 0.1);
-  backdrop-filter: blur(6px);
 }
 
 #process .acc-item:hover {
@@ -3118,5 +3105,42 @@ html[lang="ta"] .work-sound-hint {
 @media (max-width: 400px) {
   .brand-link {
     gap: 6px;
+  }
+}
+
+/* ==========================================================================
+   Speed on phones and tablets
+   ========================================================================== */
+@media (max-width: 860px) {
+  /* Sections that are off screen are not laid out, painted or animated until they come near */
+  main > section:not(#hero),
+  .site-footer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 1000px;
+  }
+
+  /* Blurring what is behind a bar is redrawn on every scroll step */
+  .site-header,
+  .mobile-dock,
+  .floating-metric,
+  .work-live-pill {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .mobile-dock {
+    background: rgba(255, 255, 255, 0.97);
+  }
+
+  /* The headline is there at once instead of rising word by word */
+  .split-word > span {
+    animation: none !important;
+  }
+
+  .hero-section::before,
+  .hero-section::after,
+  .ambient-glow-wrapper,
+  .work-stage::before {
+    display: none;
   }
 }

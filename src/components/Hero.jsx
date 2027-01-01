@@ -16,9 +16,9 @@ function SplitWords({ text, start = 0 }) {
 
 // Real project screenshots that fade into each other inside the laptop mockup.
 const SHOTS = [
-  '/assets/images/vaigai_snacks.webp',
-  '/assets/images/anish_crackers.webp',
-  '/assets/images/lenotech_cargo.webp'
+  '/assets/images/vaigai_snacks-640.webp',
+  '/assets/images/anish_crackers-640.webp',
+  '/assets/images/lenotech_cargo-640.webp'
 ];
 
 export default function Hero() {
@@ -106,7 +106,7 @@ export default function Hero() {
 
             <div className="mockup-media-container mockup-media--shots">
               {SHOTS.map((src, i) => (
-                <img key={src} className="mockup-shot" src={src} alt="" width="1280" height="714"
+                <img key={src} className="mockup-shot" src={src} alt="" width="640" height="357"
                   loading={i ? 'lazy' : 'eager'} style={{ '--i': i }} />
               ))}
             </div>

@@ -74,7 +74,7 @@ export default function ProjectPage({ slug }) {
                 )}
               </div>
             </div>
-            <img className="cs-shot" src={project.imageUrl} alt={project.imageAlt || project.title} width="1280" height="714" />
+            <img className="cs-shot" src={project.imageUrl} srcSet={project.imageSmall && `${project.imageSmall} 640w, ${project.imageUrl} 1280w`} sizes="(max-width: 960px) 92vw, 600px" alt={project.imageAlt || project.title} width="1280" height="714" />
           </div>
         </div>
 
@@ -133,7 +133,7 @@ export default function ProjectPage({ slug }) {
           <div className="cs-more-grid">
             {others.map((p) => (
               <a className="cs-card" href={projectHref(p.slug)} key={p.slug}>
-                <img src={p.imageUrl} alt="" width="1280" height="714" loading="lazy" />
+                <img src={p.imageSmall || p.imageUrl} alt="" width="1280" height="714" loading="lazy" />
                 <span>{p.title}</span>
               </a>
             ))}

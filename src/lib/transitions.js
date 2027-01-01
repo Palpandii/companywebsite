@@ -8,8 +8,8 @@ import { currentSlug, projectHref } from './routes.js';
  * Menu topics: torn paper and curved wipe take turns, in black and yellow.
  */
 const PIECES = { curve: 2, label: 1, soft: 1, tear: 2, panels: 6, blocks: 40 };
-const COVER_MS = 620;
-const REVEAL_MS = 700;
+const COVER_MS = 460;
+const REVEAL_MS = 520;
 const STORE = 'pt';
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -67,6 +67,11 @@ function leavePage(href, look) {
   } catch {
     /* storage blocked: the next page just opens with the normal loader */
   }
+  // Fetch the next page while the cover animation plays
+  const next = document.createElement('link');
+  next.rel = 'prefetch';
+  next.href = look.path;
+  document.head.append(next);
   buildOverlay(look, 'cover');
   setTimeout(() => { window.location.href = href; }, COVER_MS);
 }
@@ -91,8 +96,12 @@ function jumpToSection(target, look) {
   setTimeout(() => {
     window.history.pushState(null, '', `#${target.id}`);
     target.scrollIntoView({ behavior: 'instant' });
-    el.dataset.phase = 'reveal';
-    setTimeout(() => el.remove(), REVEAL_MS);
+    // Sections near the target get their real height only now, which can move it: settle before uncovering
+    setTimeout(() => {
+      target.scrollIntoView({ behavior: 'instant' });
+      el.dataset.phase = 'reveal';
+      setTimeout(() => el.remove(), REVEAL_MS);
+    }, 40);
   }, COVER_MS);
 }
 

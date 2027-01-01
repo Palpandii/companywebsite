@@ -22,7 +22,7 @@ createRoot(document.getElementById('root')).render(
   </React.StrictMode>
 );
 
-// Fade out the static preloader from index.html once the page has loaded,
+// Fade out the static preloader from index.html once the page is drawn,
 // then start the hero entrance animations (index.html holds them with .is-loading).
 const pre = document.getElementById('preloader');
 let hidden = false;
@@ -37,7 +37,6 @@ const hide = () => {
     setTimeout(() => pre.remove(), 600);
   }
 };
-const delay = !window.__pt ? 300 : currentSlug ? 50 : 200; // home first jumps to the section behind the cover
-if (document.readyState === 'complete') setTimeout(hide, delay);
-else window.addEventListener('load', () => setTimeout(hide, delay), { once: true });
-setTimeout(hide, window.__pt ? 1200 : 4000); // never block the page if a resource hangs
+// The page is drawn as soon as React has rendered; images can follow. Transitions to a home section wait
+// a little longer, because App.jsx first jumps to that section behind the cover.
+setTimeout(hide, window.__pt && !currentSlug ? 260 : 60);

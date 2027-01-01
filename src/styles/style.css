@@ -4,7 +4,6 @@
    Interaction layer (ripples, press, reveal, modal motion) lives in extra.css.
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap');
 
 :root {
   /* Surfaces */
@@ -177,7 +176,6 @@ section[id] {
 .glow-orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(90px);
   opacity: 0.55;
 }
 
