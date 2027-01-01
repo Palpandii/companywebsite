@@ -334,9 +334,6 @@
     overflow: hidden;
     padding: 20px 0;
     border-block: 1px solid var(--line);
-    background: rgba(255, 255, 255, .6);
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
 
 .marquee-label {
@@ -648,7 +645,7 @@
     position: relative;
     min-height: 0;
     aspect-ratio: 1280 / 714;
-    background: #141414;
+    background: #171e25;
 }
 
 .mockup-shot {

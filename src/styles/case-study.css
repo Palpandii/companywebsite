@@ -1,7 +1,7 @@
 /* Case study pages: /projects/<slug>. --brand and --brand-accent come from projects.json. */
 .cs-page {
-  --brand: #181818;
-  --brand-accent: #ffc000;
+  --brand: #1c242c;
+  --brand-accent: #ff5a1f;
 }
 
 .cs-hero {
@@ -135,7 +135,7 @@ html[lang="ta"] .cs-title {
   position: sticky;
   top: calc(var(--nav-height) + 24px);
   padding: 24px;
-  background: #fff;
+  background: #f1f3f5;
   border: 1px solid var(--line);
   border-top: 4px solid var(--brand-accent);
   border-radius: 14px;
@@ -183,7 +183,7 @@ html[lang="ta"] .cs-title {
   line-height: 1.45;
   color: var(--ink);
   text-decoration: none;
-  background: #fff;
+  background: #f1f3f5;
   border: 1px solid var(--line);
   border-radius: 14px;
   transition: transform 0.25s ease, box-shadow 0.25s ease;

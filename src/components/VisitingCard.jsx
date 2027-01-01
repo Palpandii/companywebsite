@@ -4,9 +4,9 @@ import { useLanguage } from '../context/LanguageContext.jsx';
 import Icon from './Icon.jsx';
 
 // Brand palette for the card: Deep Midnight Teal, Soft Pearl, Vibrant Neon Lime.
-const TEAL = '#181818';
+const TEAL = '#1c242c';
 const PEARL = '#FFFFFF';
-const LIME = '#FFC000';
+const LIME = '#ff5a1f';
 
 const PHOTO = '/assets/images/palpandi.webp';
 const LOGO = '/assets/logo.webp';
@@ -60,8 +60,8 @@ async function drawCardPng() {
   ctx.fillStyle = TEAL;
   ctx.fillRect(0, 0, W, H);
   const glow = ctx.createRadialGradient(W, 0, 0, W, 0, 520);
-  glow.addColorStop(0, 'rgba(255, 192, 0, 0.22)');
-  glow.addColorStop(1, 'rgba(255, 192, 0, 0)');
+  glow.addColorStop(0, 'rgba(255, 90, 31, 0.22)');
+  glow.addColorStop(1, 'rgba(255, 90, 31, 0)');
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, W, H);
   ctx.fillStyle = 'rgba(255, 255, 255, 0.07)';
@@ -106,7 +106,7 @@ async function drawCardPng() {
   ctx.clip();
   if (photo) ctx.drawImage(photo, cx - r, cy - r, r * 2, r * 2);
   else {
-    ctx.fillStyle = '#2a2a2a';
+    ctx.fillStyle = '#2a343e';
     ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
   }
   ctx.restore();

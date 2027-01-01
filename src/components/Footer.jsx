@@ -75,7 +75,7 @@ export default function Footer() {
             <ul className="footer-links-list">
               <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
               <li><a href={SITE.phoneHref}>{SITE.phone}</a></li>
-              <li><span style={{ color: 'var(--text-secondary)', fontSize: '0.92rem' }}>{t('site.location')}</span></li>
+              <li><span style={{ color: 'rgba(255, 255, 255, 0.6)', fontSize: '0.92rem' }}>{t('site.location')}</span></li>
             </ul>
           </div>
         </div>

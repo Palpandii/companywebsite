@@ -13,7 +13,7 @@ export const TECH = [
     { name: 'React', mark: 'react', color: '#0ea5e9' },
     { name: 'Spring Boot', mark: 'Sb', color: '#16a34a' },
     { name: 'MySQL', mark: 'My', color: '#1d4ed8' },
-    { name: 'Vercel', mark: 'vercel', color: '#0b1a44' },
+    { name: 'Vercel', mark: 'vercel', color: '#ffffff' },
     { name: 'Railway', mark: 'Ry', color: '#7c3aed' }
 ];
 
