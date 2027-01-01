@@ -79,6 +79,13 @@ export default function Projects() {
     playProjectSound(p.sound);
     playProjectFx(p.sound, e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2);
   };
+  // Leaving the page cuts the sound off, so let it play for a moment first. New-tab clicks are left alone.
+  const openPage = (e) => {
+    if (!soundOn || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    const { href } = e.currentTarget;
+    setTimeout(() => { window.location.href = href; }, 500);
+  };
   const pinRef = useRef(null);
   const trackRef = useRef(null);
   const pinned = usePinnedScroll(pinRef, trackRef, [filter, visible.length]);
@@ -208,16 +215,16 @@ export default function Projects() {
                 <span className="work-card-index" aria-hidden="true">
                   {String(i + 1).padStart(2, '0')}<em>/{String(visible.length).padStart(2, '0')}</em>
                 </span>
-                <h3 className="work-card-title"><a href={projectHref(p.slug)}>{p.title}</a></h3>
+                <h3 className="work-card-title"><a href={projectHref(p.slug)} onClick={openPage}>{p.title}</a></h3>
                 <p className="work-card-desc">{p.cardText}</p>
                 <div className="work-tech-chips">
                   {p.tech.map((tag) => <span className="tech-tag-sm" key={tag}>{tag}</span>)}
                 </div>
                 <div className="work-actions-row">
-                  <button type="button" className="work-view-btn" onClick={() => setSelectedSlug(p.slug)}>
+                  <a className="work-view-btn" href={projectHref(p.slug)} onClick={openPage}>
                     <span>{t('projects.view')}</span>
                     <Icon name="arrow" size={14} strokeWidth={2.5} />
-                  </button>
+                  </a>
                   {p.liveUrl && (
                     <a className="work-live-btn is-primary" href={p.liveUrl} target="_blank" rel="noopener noreferrer">
                       {t('projects.live')} <Icon name="external" size={14} />

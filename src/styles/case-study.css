@@ -251,3 +251,7 @@ html[lang="ta"] .cs-title {
     transition: none;
   }
 }
+
+.work-view-btn {
+  text-decoration: none;
+}
