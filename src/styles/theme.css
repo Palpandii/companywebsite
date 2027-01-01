@@ -6,6 +6,8 @@
 
 :root {
   --giallo: #ffc000;
+  /* Sampled from the metal lettering of the logo */
+  --logo-gold: linear-gradient(180deg, #f7dfb5 0%, #d9bd8c 50%, #b08d57 100%);
   --giallo-hover: #ffcf33;
   --giallo-ombra: #917300;
   --carbon: #202020;
@@ -130,12 +132,14 @@ html {
   box-shadow: none;
 }
 
-.brand-title {
-  color: #fff;
-}
-
-.brand-title span {
-  color: var(--giallo);
+/* The company name always wears the logo's gold */
+.brand-title,
+.footer-brand-title,
+.vcard-wordmark {
+  background: var(--logo-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .brand-tag {
@@ -728,14 +732,9 @@ html {
   box-shadow: none;
 }
 
-.footer-brand-title,
 .footer-links-col h4,
 .footer-owner-badge strong {
   color: #fff;
-}
-
-.footer-brand-title span {
-  color: var(--giallo);
 }
 
 .footer-run-by,
@@ -769,13 +768,7 @@ html {
 }
 
 .footer-giant-word {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0) 85%);
-  -webkit-background-clip: text;
-  background-clip: text;
-}
-
-.footer-giant-word span {
-  background: linear-gradient(180deg, rgba(255, 192, 0, 0.45) 0%, rgba(255, 192, 0, 0) 85%);
+  background: linear-gradient(180deg, rgba(217, 189, 140, 0.38) 0%, rgba(217, 189, 140, 0) 85%);
   -webkit-background-clip: text;
   background-clip: text;
 }
@@ -842,8 +835,8 @@ html {
   background: var(--giallo);
 }
 
-.cmd-brand b {
-  color: var(--giallo-ombra);
+.cmd-brand {
+  color: #7b5c38;
 }
 
 @media (prefers-reduced-motion: reduce) {

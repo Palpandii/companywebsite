@@ -40,7 +40,7 @@ export default function Footer() {
 
         <div className="footer-top-grid">
           <div className="footer-brand-col">
-            <div className="footer-brand-title">Leno<span>Tech</span></div>
+            <div className="footer-brand-title">LenoTech</div>
             <div className="footer-owner-badge">
               <span className="footer-run-by">{t('footer.runBy', { owner: <strong>{SITE.owner}</strong> })}</span>
               <span className="footer-dev-title">{t('site.role')}</span>
@@ -80,7 +80,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="footer-giant-word" aria-hidden="true">Leno<span>Tech</span></div>
+        <div className="footer-giant-word" aria-hidden="true">LenoTech</div>
 
         <div className="footer-bottom-row">
           <div className="footer-copy-text">

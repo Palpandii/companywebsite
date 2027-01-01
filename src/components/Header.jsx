@@ -35,7 +35,7 @@ export default function Header() {
             <img src="/assets/logo.webp" alt="" width="46" height="46" />
           </div>
           <div className="brand-text-block">
-            <span className="brand-title">Leno<span>Tech</span></span>
+            <span className="brand-title">LenoTech</span>
             <span className="brand-tag">Build · Innovate · Grow</span>
           </div>
         </a>

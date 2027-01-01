@@ -756,10 +756,6 @@ kbd {
   color: var(--ink);
 }
 
-.cmd-brand b {
-  color: var(--blue-600);
-}
-
 .cmd-trigger-label {
   font-size: 0.88rem;
   font-weight: 600;
@@ -993,12 +989,6 @@ kbd {
   -webkit-text-fill-color: transparent;
 }
 
-.footer-giant-word span {
-  background: linear-gradient(180deg, rgba(255, 192, 0, 0.3) 0%, rgba(255, 192, 0, 0) 85%);
-  -webkit-background-clip: text;
-  background-clip: text;
-}
-
 /* ---- Confetti layer ---- */
 .confetti-canvas {
   position: fixed;
@@ -1185,10 +1175,6 @@ kbd {
   width: 30px;
   height: 30px;
   border-radius: 8px;
-}
-
-.vcard-brand b {
-  color: var(--vc-lime);
 }
 
 .vcard-tap {

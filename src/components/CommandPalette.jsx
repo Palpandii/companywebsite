@@ -231,7 +231,7 @@ export default function CommandPalette({ onToast }) {
         <div className="cmd-footer">
           <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
           <span><kbd>↵</kbd> select</span>
-          <span className="cmd-brand">Leno<b>Tech</b></span>
+          <span className="cmd-brand">LenoTech</span>
         </div>
       </div>
     </div>

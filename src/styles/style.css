@@ -402,10 +402,6 @@ section[id] {
   color: var(--ink);
 }
 
-.brand-title span {
-  color: var(--blue-600);
-}
-
 .brand-tag {
   margin-top: 3px;
   font-size: 0.64rem;
@@ -1993,10 +1989,6 @@ textarea.form-control {
   font-weight: 800;
   letter-spacing: -0.03em;
   color: var(--ink);
-}
-
-.footer-brand-title span {
-  color: var(--blue-600);
 }
 
 .footer-owner-badge {

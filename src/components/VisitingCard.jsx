@@ -81,11 +81,13 @@ async function drawCardPng() {
   if (logo) ctx.drawImage(logo, 60, 48, 56, 56);
   ctx.textBaseline = 'middle';
   ctx.font = `800 34px ${font}`;
-  ctx.fillStyle = PEARL;
-  ctx.fillText('Leno', 132, 76);
-  const lw = ctx.measureText('Leno').width;
-  ctx.fillStyle = LIME;
-  ctx.fillText('Tech', 132 + lw, 76);
+  // Same gold as --logo-gold in theme.css
+  const gold = ctx.createLinearGradient(0, 62, 0, 90);
+  gold.addColorStop(0, '#f7dfb5');
+  gold.addColorStop(0.5, '#d9bd8c');
+  gold.addColorStop(1, '#b08d57');
+  ctx.fillStyle = gold;
+  ctx.fillText('LenoTech', 132, 76);
   ctx.font = `600 16px ${font}`;
   ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
   ctx.fillText('SOFTWARE & WEBSITE DEVELOPMENT', 134, 106);
@@ -217,7 +219,7 @@ export default function VisitingCard({ onToast }) {
         <span className="vcard-top">
           <span className="vcard-brand">
             <img src={LOGO} alt="" width="30" height="30" />
-            <span>Leno<b>Tech</b></span>
+            <span className="vcard-wordmark">LenoTech</span>
           </span>
           <span className="vcard-tap"><Icon name="download" size={13} strokeWidth={2.5} />{t('vc.tap')}</span>
         </span>
