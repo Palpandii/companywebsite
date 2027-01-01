@@ -4,7 +4,7 @@ import { useLanguage } from '../context/LanguageContext.jsx';
 import Icon from './Icon.jsx';
 
 // Brand palette for the card: Deep Midnight Teal, Soft Pearl, Vibrant Neon Lime.
-const TEAL = '#1c242c';
+const TEAL = '#191b1f';
 const PEARL = '#FFFFFF';
 const LIME = '#ff5a1f';
 
@@ -106,7 +106,7 @@ async function drawCardPng() {
   ctx.clip();
   if (photo) ctx.drawImage(photo, cx - r, cy - r, r * 2, r * 2);
   else {
-    ctx.fillStyle = '#2a343e';
+    ctx.fillStyle = '#2a2d33';
     ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
   }
   ctx.restore();

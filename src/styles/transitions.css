@@ -86,7 +86,7 @@
 
 .pt[data-type="tear"] > i:first-child {
   inset: -9.5% 0; /* both sheets move the same distance, so this margin stays visible all the way */
-  background: #d5dadf;
+  background: #e3e4e8;
 }
 
 .pt[data-type="tear"][data-phase="cover"] > i { animation-name: pt-tear-in; }

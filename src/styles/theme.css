@@ -10,17 +10,17 @@
   --logo-gold: linear-gradient(180deg, #f7dfb5 0%, #d9bd8c 50%, #b08d57 100%);
   --giallo-hover: #ff7540;
   --giallo-ombra: #a33508;
-  --carbon: #232c35;
-  --carbon-deep: #1c242c;
-  --carbon-black: #1c242c;
-  --anvil: #34404b;
-  --graphite: #4a5763;
-  --steel: #75828e;
-  --marble: #d5dadf;
+  --carbon: #212328;
+  --carbon-deep: #191b1f;
+  --carbon-black: #191b1f;
+  --anvil: #33363d;
+  --graphite: #50535b;
+  --steel: #7d8089;
+  --marble: #e3e4e8;
 
   --bg: var(--marble);
   --grad-primary: linear-gradient(var(--giallo), var(--giallo));
-  --grad-text: linear-gradient(100deg, #1c242c 0%, #1c242c 55%, #a33508 100%);
+  --grad-text: linear-gradient(100deg, #191b1f 0%, #191b1f 55%, #a33508 100%);
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 14px rgba(0, 0, 0, 0.04);
   --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.04), 0 14px 34px rgba(0, 0, 0, 0.07);
   --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.28);
@@ -127,7 +127,7 @@ html {
    ========================================================================== */
 .site-header,
 .site-header.scrolled {
-  background: rgba(28, 36, 44, 0.94);
+  background: rgba(25, 27, 31, 0.94);
   border-bottom-color: rgba(255, 255, 255, 0.06);
   box-shadow: none;
 }
@@ -239,7 +239,7 @@ html {
   color: #fff;
   background:
     radial-gradient(900px 520px at 78% 40%, rgba(255, 90, 31, 0.10), transparent 70%),
-    linear-gradient(180deg, #1c242c 0%, #232c35 70%, #1c242c 100%);
+    linear-gradient(180deg, #191b1f 0%, #212328 70%, #191b1f 100%);
   isolation: isolate;
 }
 
@@ -366,7 +366,7 @@ html {
 }
 
 .visual-mockup-card {
-  background: #161d23;
+  background: #131417;
   box-shadow: 0 40px 90px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.06);
 }
 
@@ -377,7 +377,7 @@ html {
 
 .floating-metric {
   color: #fff;
-  background: rgba(28, 36, 44, 0.88);
+  background: rgba(25, 27, 31, 0.88);
   border-color: rgba(255, 255, 255, 0.12);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
   backdrop-filter: blur(10px);
@@ -397,7 +397,7 @@ html {
 }
 
 .phone-mock {
-  background: #161d23;
+  background: #131417;
 }
 
 .phone-mock-btn {
@@ -454,7 +454,7 @@ html {
 .stats-strip {
   position: relative;
   z-index: 1;
-  background: #1c242c;
+  background: #191b1f;
 }
 
 .stat-item strong {
@@ -686,7 +686,7 @@ html {
 }
 
 .capabilities-section .cap-card {
-  background-color: #1c242c;
+  background-color: #191b1f;
   border-color: rgba(255, 255, 255, 0.08);
 }
 
@@ -722,7 +722,7 @@ html {
 .footer-cta-band {
   background:
     radial-gradient(600px 300px at 100% 0%, rgba(255, 90, 31, 0.18), transparent 60%),
-    #232c35;
+    #212328;
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
@@ -803,7 +803,7 @@ html {
 }
 
 .cursor-ring::before {
-  border-color: rgba(28, 36, 44, 0.45);
+  border-color: rgba(25, 27, 31, 0.45);
 }
 
 .cursor-ring.is-hover::before {
@@ -932,7 +932,7 @@ html {
 .map-frame {
   position: relative;
   min-height: 380px;
-  background: #2a343e;
+  background: #2a2d33;
 }
 
 .map-frame iframe {
@@ -1091,7 +1091,7 @@ html {
   font-size: 0.72rem;
   font-weight: 800;
   color: #fff;
-  background: rgba(28, 36, 44, 0.82);
+  background: rgba(25, 27, 31, 0.82);
   border-radius: 999px;
   backdrop-filter: blur(6px);
 }
@@ -1110,7 +1110,7 @@ html {
   z-index: 2;
   display: grid;
   place-items: center;
-  background: rgba(28, 36, 44, 0.55);
+  background: rgba(25, 27, 31, 0.55);
   opacity: 0;
   transition: opacity 0.35s ease;
 }
@@ -1322,12 +1322,12 @@ html {
 
 .capabilities-section::before {
   top: -120px;
-  background: linear-gradient(180deg, rgba(28, 36, 44, 0), var(--carbon));
+  background: linear-gradient(180deg, rgba(25, 27, 31, 0), var(--carbon));
 }
 
 .capabilities-section::after {
   bottom: -120px;
-  background: linear-gradient(180deg, var(--carbon), rgba(28, 36, 44, 0));
+  background: linear-gradient(180deg, var(--carbon), rgba(25, 27, 31, 0));
 }
 
 .capabilities-section>* {
@@ -1373,13 +1373,13 @@ html {
 .big-marquee-star {
   font-style: normal;
   font-size: 0.42em;
-  color: #f1f3f5;
+  color: #f8f8fa;
   -webkit-text-stroke: 0;
 }
 
 @media (hover: hover) {
   .big-marquee-track>span:hover {
-    color: #f1f3f5;
+    color: #f8f8fa;
     -webkit-text-stroke: 0;
   }
 }
@@ -1621,12 +1621,12 @@ html {
   isolation: isolate;
   overflow-x: clip;
   color: #fff;
-  background: #161d23;
+  background: #131417;
 }
 
 /* Seamless hand-off from the Stack band above */
 .capabilities-section::after {
-  background: linear-gradient(180deg, var(--carbon), #161d23);
+  background: linear-gradient(180deg, var(--carbon), #131417);
 }
 
 .work-stage {
@@ -1637,7 +1637,7 @@ html {
   overflow: hidden;
   background:
     radial-gradient(1100px 520px at 50% -10%, rgba(255, 255, 255, 0.06), transparent 70%),
-    linear-gradient(180deg, #1c242c 0%, #161d23 22%, #161d23 78%, #1c242c 100%);
+    linear-gradient(180deg, #191b1f 0%, #131417 22%, #131417 78%, #191b1f 100%);
 }
 
 /* Film grain */
@@ -2012,13 +2012,13 @@ html[lang="ta"] .work-sound-hint {
 }
 
 .work-card.has-brand .work-category-badge {
-  color: #171e25;
+  color: #15161a;
   background: var(--brand-accent);
   border-color: transparent;
 }
 
 .work-card.has-brand .work-view-btn {
-  color: #171e25;
+  color: #15161a;
   background: var(--brand-accent);
   border-color: var(--brand-accent);
 }
@@ -2035,7 +2035,7 @@ html[lang="ta"] .work-sound-hint {
 }
 
 .work-card.has-brand .work-live-btn.is-primary:hover {
-  color: #171e25;
+  color: #15161a;
   background: var(--brand-accent);
 }
 
@@ -2108,7 +2108,7 @@ html[lang="ta"] .work-sound-hint {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--muted, #4d5863);
+  color: var(--muted, #565961);
 }
 
 .modal-window[data-brand] .modal-heading {
@@ -2147,13 +2147,13 @@ html[lang="ta"] .work-sound-hint {
 
 .modal-similar-btn {
   color: #fff;
-  background: var(--brand, #1c242c);
-  border: 1px solid var(--brand, #1c242c);
+  background: var(--brand, #191b1f);
+  border: 1px solid var(--brand, #191b1f);
 }
 
 .modal-similar-btn:hover {
   transform: translateY(-2px);
-  color: #171e25;
+  color: #15161a;
   background: var(--brand-accent, #ff5a1f);
   border-color: var(--brand-accent, #ff5a1f);
 }
@@ -2203,13 +2203,13 @@ html[lang="ta"] .work-sound-hint {
 
 .modal-nav-btn:hover {
   color: #fff;
-  background: var(--brand, #1c242c);
-  border-color: var(--brand, #1c242c);
+  background: var(--brand, #191b1f);
+  border-color: var(--brand, #191b1f);
 }
 
 .modal-nav-hint {
   font-size: 0.75rem;
-  color: var(--muted, #4d5863);
+  color: var(--muted, #565961);
   text-align: center;
 }
 
@@ -2269,8 +2269,8 @@ html[lang="ta"] .work-sound-hint {
   pointer-events: none;
   background: linear-gradient(180deg,
       transparent 72%,
-      color-mix(in srgb, var(--brand, #1c242c) 70%, transparent) 90%,
-      var(--brand, #1c242c) 100%);
+      color-mix(in srgb, var(--brand, #191b1f) 70%, transparent) 90%,
+      var(--brand, #191b1f) 100%);
 }
 
 .work-layout--poster .work-info-body {
@@ -2300,7 +2300,7 @@ html[lang="ta"] .work-sound-hint {
   padding-top: 26px;
   border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.16);
-  background: color-mix(in srgb, var(--brand, #1c242c) 55%, #000);
+  background: color-mix(in srgb, var(--brand, #191b1f) 55%, #000);
   box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
   transform: perspective(900px) rotateX(4deg);
   transform-origin: 50% 100%;
@@ -2416,7 +2416,7 @@ html[lang="ta"] .work-sound-hint {
 }
 
 .work-scroller-btn:hover:not(:disabled) {
-  color: #171e25;
+  color: #15161a;
   background: var(--giallo, #ff5a1f);
   border-color: var(--giallo, #ff5a1f);
   transform: scale(1.06);
@@ -2466,7 +2466,7 @@ html[lang="ta"] .work-sound-hint {
   margin-top: -8px;
   border-radius: 50%;
   background: var(--giallo, #ff5a1f);
-  border: 4px solid #171e25;
+  border: 4px solid #15161a;
   box-shadow: 0 0 0 1px var(--giallo, #ff5a1f), 0 0 18px rgba(255, 90, 31, 0.6);
 }
 
@@ -2475,7 +2475,7 @@ html[lang="ta"] .work-sound-hint {
   height: 14px;
   border-radius: 50%;
   background: var(--giallo, #ff5a1f);
-  border: 4px solid #171e25;
+  border: 4px solid #15161a;
 }
 
 .work-scroller-range:focus-visible {
@@ -2511,7 +2511,7 @@ html[lang="ta"] .work-sound-hint {
 }
 
 /* =====================================================================
-   SECTION COLOURS: 60% gunmetal night #1c242c, 30% fog silver #d5dadf, 10% molten orange #ff5a1f
+   SECTION COLOURS: 60% gunmetal night #191b1f, 30% fog silver #e3e4e8, 10% molten orange #ff5a1f
    Gunmetal: Hero, Process, Stack, Projects, Packages, Contact, Footer
    Fog: Services, About, Planner, Why, FAQ. Orange: buttons and highlights.
    WhatsApp green stays on WhatsApp actions, and each project card keeps its client's colours.
@@ -2519,18 +2519,18 @@ html[lang="ta"] .work-sound-hint {
 
 /* ---------- About ---------- */
 #about.about-section {
-  background: #d5dadf;
+  background: #e3e4e8;
 }
 
 #about .about-headline {
-  background: linear-gradient(100deg, #1c242c 45%, #a33508);
+  background: linear-gradient(100deg, #191b1f 45%, #a33508);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 #about .about-intro-quote {
-  background: #f1f3f5;
+  background: #f8f8fa;
   border-color: rgba(0, 0, 0, 0.1);
   border-left: 4px solid #ff5a1f;
   box-shadow: 0 24px 50px rgba(0, 0, 0, 0.08);
@@ -2542,11 +2542,11 @@ html[lang="ta"] .work-sound-hint {
 }
 
 #about .about-body-text {
-  color: #3f4a54;
+  color: #45484f;
 }
 
 #about .pillar-item {
-  background: #f1f3f5;
+  background: #f8f8fa;
   border-color: rgba(0, 0, 0, 0.1);
 }
 
@@ -2556,14 +2556,14 @@ html[lang="ta"] .work-sound-hint {
 }
 
 #about .pillar-icon {
-  color: #1c242c;
+  color: #191b1f;
   background: #ff5a1f;
   border: 0;
 }
 
 /* ---------- Stack ---------- */
 #stack.capabilities-section {
-  background: radial-gradient(50% 60% at 50% 0%, rgba(255, 90, 31, 0.1), transparent 70%), #1c242c;
+  background: radial-gradient(50% 60% at 50% 0%, rgba(255, 90, 31, 0.1), transparent 70%), #191b1f;
 }
 
 #stack .section-title {
@@ -2598,7 +2598,7 @@ html[lang="ta"] .work-sound-hint {
 }
 
 #stack .cap-card-icon {
-  color: #1c242c;
+  color: #191b1f;
   background: linear-gradient(135deg, color-mix(in srgb, var(--acc) 60%, #fff), var(--acc));
   box-shadow: 0 10px 26px color-mix(in srgb, var(--acc) 40%, transparent);
 }
@@ -2624,11 +2624,11 @@ html[lang="ta"] .work-sound-hint {
 
 /* ---------- Planner ---------- */
 #estimator.estimator-section {
-  background: #d5dadf;
+  background: #e3e4e8;
 }
 
 #estimator .section-title {
-  color: #1c242c;
+  color: #191b1f;
   background-image: linear-gradient(#ff5a1f, #ff5a1f);
 }
 
@@ -2638,7 +2638,7 @@ html[lang="ta"] .work-sound-hint {
 }
 
 #estimator .control-group-title {
-  color: #1c242c;
+  color: #191b1f;
 }
 
 #estimator .estimator-option-btn:hover,
@@ -2654,12 +2654,12 @@ html[lang="ta"] .work-sound-hint {
 
 #estimator .estimator-option-btn.selected::after,
 #estimator .feature-toggle.active::before {
-  border-color: #1c242c;
-  background-color: #1c242c;
+  border-color: #191b1f;
+  background-color: #191b1f;
 }
 
 #estimator .feature-toggle.active {
-  color: #1c242c;
+  color: #191b1f;
   border-color: #ff5a1f;
   background: #fff0ea;
 }
@@ -2667,7 +2667,7 @@ html[lang="ta"] .work-sound-hint {
 #estimator .estimator-summary-panel {
   background:
     radial-gradient(70% 60% at 100% 0%, rgba(255, 90, 31, 0.22), transparent 70%),
-    linear-gradient(150deg, #232c35 0%, #1c242c 100%);
+    linear-gradient(150deg, #212328 0%, #191b1f 100%);
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 30px 70px rgba(0, 0, 0, 0.25);
 }
@@ -2688,7 +2688,7 @@ html[lang="ta"] .work-sound-hint {
 /* ---------- Contact ---------- */
 #contact.contact-section {
   color: #fff;
-  background: radial-gradient(45% 55% at 100% 100%, rgba(255, 90, 31, 0.12), transparent 70%), #1c242c;
+  background: radial-gradient(45% 55% at 100% 100%, rgba(255, 90, 31, 0.12), transparent 70%), #191b1f;
 }
 
 #contact .section-title {
@@ -2784,7 +2784,7 @@ html[lang="ta"] .work-sound-hint {
 }
 
 #contact .select-pill.active {
-  color: #171e25;
+  color: #15161a;
   background: #ff5a1f;
   border-color: #ff5a1f;
 }
@@ -2796,7 +2796,7 @@ html[lang="ta"] .work-sound-hint {
 }
 
 #contact :is(.btn-secondary, .copy-email-btn, .social-links a):hover {
-  color: #171e25;
+  color: #15161a;
   background: #ff5a1f;
   border-color: #ff5a1f;
 }
@@ -2812,7 +2812,7 @@ html[lang="ta"] .work-sound-hint {
 /* ---------- How we work together ---------- */
 #process.xsec {
   color: #fff;
-  background: #1c242c;
+  background: #191b1f;
 }
 
 #process .section-title {
@@ -2844,7 +2844,7 @@ html[lang="ta"] .work-sound-hint {
   position: relative;
   z-index: 1;
   color: #fff;
-  background: #28323c;
+  background: #26292f;
   border-color: rgba(255, 255, 255, 0.1);
 }
 
@@ -2871,7 +2871,7 @@ html[lang="ta"] .work-sound-hint {
 }
 
 #process .acc-item.open .acc-num {
-  color: #1c242c;
+  color: #191b1f;
   background: #ff5a1f;
 }
 
@@ -2882,7 +2882,7 @@ html[lang="ta"] .work-sound-hint {
 /* ---------- Packages ---------- */
 #pricing.xsec {
   color: #fff;
-  background: radial-gradient(45% 55% at 50% 0%, rgba(255, 90, 31, 0.16), transparent 70%), #1c242c;
+  background: radial-gradient(45% 55% at 50% 0%, rgba(255, 90, 31, 0.16), transparent 70%), #191b1f;
 }
 
 #pricing .section-title {
@@ -2895,7 +2895,7 @@ html[lang="ta"] .work-sound-hint {
 }
 
 #pricing .price-card {
-  --acc: #d5dadf;
+  --acc: #e3e4e8;
   color: #fff;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
   border: 1px solid color-mix(in srgb, var(--acc) 30%, transparent);
@@ -2931,7 +2931,7 @@ html[lang="ta"] .work-sound-hint {
 }
 
 #pricing .price-card .btn-secondary:hover {
-  color: #171e25;
+  color: #15161a;
   background: var(--acc);
   border-color: var(--acc);
 }
@@ -2941,7 +2941,7 @@ html[lang="ta"] .work-sound-hint {
   --acc: #ff5a1f;
   background:
     radial-gradient(80% 60% at 100% 0%, rgba(255, 90, 31, 0.28), transparent 70%),
-    linear-gradient(160deg, #3a2a26 0%, #1c242c 100%);
+    linear-gradient(160deg, #3a2a26 0%, #191b1f 100%);
   border: 1px solid rgba(255, 90, 31, 0.6);
   box-shadow: 0 40px 80px rgba(0, 0, 0, 0.55), 0 0 70px rgba(255, 90, 31, 0.16);
 }
@@ -2954,30 +2954,30 @@ html[lang="ta"] .work-sound-hint {
 }
 
 #pricing .price-badge {
-  color: #171e25;
+  color: #15161a;
   background: linear-gradient(90deg, #ff8a5c, #ff4a0d);
   box-shadow: 0 8px 24px rgba(255, 90, 31, 0.4);
 }
 
 /* ---------- Why work with LenoTech ---------- */
 #why.advantage-section {
-  background: #d5dadf;
+  background: #e3e4e8;
 }
 
 #why .section-title {
-  color: #1c242c;
+  color: #191b1f;
   background-image: linear-gradient(#ff5a1f, #ff5a1f);
 }
 
 #why .section-desc {
-  color: #3f4a54;
+  color: #45484f;
 }
 
 #why .adv-card {
   --acc: #ff5a1f;
   position: relative;
   overflow: hidden;
-  background: #f1f3f5;
+  background: #f8f8fa;
   border-color: rgba(0, 0, 0, 0.1);
   box-shadow: 0 20px 44px rgba(0, 0, 0, 0.06);
 }
@@ -2996,31 +2996,31 @@ html[lang="ta"] .work-sound-hint {
 }
 
 #why .adv-card-icon {
-  color: #1c242c;
+  color: #191b1f;
   background: linear-gradient(135deg, color-mix(in srgb, var(--acc) 70%, #fff), var(--acc));
   box-shadow: 0 10px 24px color-mix(in srgb, var(--acc) 35%, transparent);
 }
 
 #why .adv-card-title {
-  color: #1c242c;
+  color: #191b1f;
 }
 
 /* ---------- Common questions ---------- */
 #faq.xsec {
-  background: #d5dadf;
+  background: #e3e4e8;
 }
 
 #faq .section-title {
-  color: #1c242c;
+  color: #191b1f;
   background-image: linear-gradient(#ff5a1f, #ff5a1f);
 }
 
 #faq .section-desc {
-  color: #3f4a54;
+  color: #45484f;
 }
 
 #faq .acc-item {
-  background: #f1f3f5;
+  background: #f8f8fa;
   border-color: rgba(0, 0, 0, 0.1);
 }
 
@@ -3035,15 +3035,15 @@ html[lang="ta"] .work-sound-hint {
 }
 
 #faq .acc-btn {
-  color: #1c242c;
+  color: #191b1f;
 }
 
 #faq .acc-item.open .acc-btn {
-  color: #1c242c;
+  color: #191b1f;
 }
 
 #faq .acc-chev {
-  border-color: #1c242c;
+  border-color: #191b1f;
 }
 
 
@@ -3196,7 +3196,7 @@ html[lang="ta"] .work-sound-hint {
 @media (hover: hover) {
   .footer-cta-band .btn:hover {
     color: var(--carbon-deep);
-    background: #f1f3f5;
-    border-color: #f1f3f5;
+    background: #f8f8fa;
+    border-color: #f8f8fa;
   }
 }

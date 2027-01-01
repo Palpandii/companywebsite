@@ -272,7 +272,7 @@ export function burstConfetti(originX = window.innerWidth / 2, originY = window.
   const ctx = canvas.getContext('2d');
   ctx.scale(dpr, dpr);
 
-  const colors = ['#ff5a1f', '#ff8a5c', '#a33508', '#232c35', '#ffffff'];
+  const colors = ['#ff5a1f', '#ff8a5c', '#a33508', '#212328', '#ffffff'];
   const pieces = Array.from({ length: 120 }, () => {
     const angle = Math.random() * Math.PI * 2;
     const speed = 4 + Math.random() * 9;
