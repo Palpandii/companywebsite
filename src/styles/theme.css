@@ -3093,3 +3093,48 @@ html[lang="ta"] .work-sound-hint {
 #faq .acc-chev {
   border-color: #2563eb;
 }
+
+
+/* ==========================================================================
+   Header fit: Tamil labels on desktop, and very small phones
+   ========================================================================== */
+@media (min-width: 861px) {
+  html[lang="ta"] .nav-container {
+    gap: 16px;
+  }
+
+  html[lang="ta"] .nav-menu {
+    gap: 2px;
+  }
+
+  html[lang="ta"] .nav-link {
+    padding-inline: 8px;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+
+  html[lang="ta"] .nav-link::after {
+    left: 8px;
+    right: 8px;
+  }
+
+  /* The Contact link goes to the same place as this button. */
+  html[lang="ta"] .site-header .nav-actions > .btn,
+  html[lang="ta"] .cmd-trigger-label,
+  html[lang="ta"] .brand-tag {
+    display: none;
+  }
+}
+
+@media (min-width: 861px) and (max-width: 1080px) {
+  html[lang="ta"] .nav-link {
+    padding-inline: 5px;
+    font-size: 0.74rem;
+  }
+}
+
+@media (max-width: 350px), (min-width: 861px) and (max-width: 960px) {
+  .brand-text-block {
+    display: none;
+  }
+}

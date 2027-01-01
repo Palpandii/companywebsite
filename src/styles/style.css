@@ -373,6 +373,7 @@ section[id] {
 }
 
 .brand-icon-wrapper {
+  flex-shrink: 0;
   display: grid;
   place-items: center;
   transition: transform 0.4s var(--spring);
@@ -2258,8 +2259,13 @@ html[lang="ta"] h4 {
   line-height: 1.4;
 }
 
+/* Tamil words are long and never break, so size the title from its own column (cqi). */
+html[lang="ta"] .hero-content-wrapper {
+  container-type: inline-size;
+}
+
 html[lang="ta"] .hero-title {
-  font-size: clamp(1.9rem, 4vw, 3rem);
+  font-size: clamp(1.1rem, 6.9cqi, 3rem);
 }
 
 html[lang="ta"] .section-title,
@@ -2639,6 +2645,15 @@ html[lang="ta"] .filter-btn {
     overflow: hidden;
     clip: rect(0 0 0 0);
     white-space: nowrap;
+  }
+
+  /* The Tamil label is longer, so let it wrap instead of being cut off. */
+  html[lang="ta"] .dock-btn--cta {
+    padding: 4px 12px;
+    font-size: 0.78rem;
+    line-height: 1.35;
+    text-align: center;
+    white-space: normal;
   }
 }
 
