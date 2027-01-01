@@ -1,0 +1,253 @@
+/* Case study pages: /projects/<slug>. --brand and --brand-accent come from projects.json. */
+.cs-page {
+  --brand: #181818;
+  --brand-accent: #ffc000;
+}
+
+.cs-hero {
+  padding: calc(var(--nav-height) + 48px) 0 72px;
+  color: #fff;
+  background:
+    radial-gradient(70% 90% at 90% 10%, color-mix(in srgb, var(--brand-accent) 20%, transparent), transparent 65%),
+    linear-gradient(160deg, var(--brand), color-mix(in srgb, var(--brand) 55%, #000));
+}
+
+.cs-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 48px;
+}
+
+.cs-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+}
+
+.cs-back:hover {
+  color: var(--brand-accent);
+}
+
+.cs-back svg {
+  transform: rotate(180deg);
+}
+
+.cs-category {
+  margin-top: 16px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--brand-accent);
+}
+
+.cs-title {
+  margin: 8px 0 16px;
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: #fff;
+  overflow-wrap: break-word;
+}
+
+html[lang="ta"] .cs-title {
+  font-size: clamp(1.45rem, 3vw, 2.3rem);
+}
+
+.cs-tagline {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.cs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.cs-btn-ghost {
+  color: #fff;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.cs-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+}
+
+.cs-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  align-items: start;
+  gap: 56px;
+  padding-top: 64px;
+}
+
+.cs-heading {
+  margin-bottom: 18px;
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.cs-lead {
+  margin-bottom: 44px;
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.cs-body .case-grid {
+  margin-bottom: 44px;
+}
+
+.cs-list {
+  display: grid;
+  gap: 18px;
+  padding: 0;
+  list-style: none;
+}
+
+.cs-list li {
+  display: flex;
+  gap: 14px;
+  line-height: 1.7;
+}
+
+.cs-list svg {
+  flex-shrink: 0;
+  box-sizing: content-box;
+  padding: 5px;
+  color: #fff;
+  background: var(--brand);
+  border-radius: 50%;
+}
+
+.cs-facts {
+  position: sticky;
+  top: calc(var(--nav-height) + 24px);
+  padding: 24px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--brand-accent);
+  border-radius: 14px;
+}
+
+.cs-facts h2 {
+  margin: 20px 0 8px;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.cs-facts h2:first-child {
+  margin-top: 0;
+}
+
+.cs-facts > a {
+  font-weight: 700;
+  color: var(--brand);
+  overflow-wrap: anywhere;
+}
+
+.cs-facts p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.cs-facts .modal-copy-btn {
+  min-height: 44px;
+  margin-top: 20px;
+}
+
+.cs-more {
+  padding-block: 72px;
+}
+
+.cs-more-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.cs-card {
+  overflow: hidden;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--ink);
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cs-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.cs-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cs-card span {
+  display: block;
+  padding: 16px 18px 18px;
+}
+
+.work-card-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.work-card-title a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 960px) {
+  .cs-hero {
+    padding-top: calc(var(--nav-height) + 20px);
+    padding-bottom: 48px;
+  }
+
+  .cs-hero-grid,
+  .cs-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+
+  .cs-body {
+    padding-top: 44px;
+  }
+
+  .cs-facts {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .cs-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .cs-more-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-card {
+    transition: none;
+  }
+}

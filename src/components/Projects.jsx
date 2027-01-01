@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { usePinnedScroll, scrollPageTo } from '../lib/premium.js';
 import { playProjectSound, setSoundsEnabled, soundsEnabled } from '../lib/projectSounds.js';
 import { playProjectFx } from '../lib/projectFx.js';
+import { projectHref } from '../lib/routes.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import Icon from './Icon.jsx';
 import ProjectModal from './ProjectModal.jsx';
@@ -207,7 +208,7 @@ export default function Projects() {
                 <span className="work-card-index" aria-hidden="true">
                   {String(i + 1).padStart(2, '0')}<em>/{String(visible.length).padStart(2, '0')}</em>
                 </span>
-                <h3 className="work-card-title">{p.title}</h3>
+                <h3 className="work-card-title"><a href={projectHref(p.slug)}>{p.title}</a></h3>
                 <p className="work-card-desc">{p.cardText}</p>
                 <div className="work-tech-chips">
                   {p.tech.map((tag) => <span className="tech-tag-sm" key={tag}>{tag}</span>)}

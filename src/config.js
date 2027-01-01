@@ -1,5 +1,7 @@
 // Site-wide settings. Edit these once; every component reads from here.
 export const SITE = {
+  // Public address, no slash at the end. Used for share previews, robots.txt and sitemap.xml.
+  url: 'https://companywebsite-sooty.vercel.app',
   owner: 'Palpandi M',
   role: 'Full Stack Developer',
   email: 'lenotech.in@gmail.com',

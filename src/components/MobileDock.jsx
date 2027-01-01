@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { SITE } from '../config.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
+import { sectionHref } from '../lib/routes.js';
 import Icon from './Icon.jsx';
 
 /** Bottom action bar for phones: call, WhatsApp, start a project. CSS shows it on small screens only. */
@@ -37,7 +38,7 @@ export default function MobileDock() {
         <Icon name="chat" size={18} />
         <span>WhatsApp</span>
       </a>
-      <a className="dock-btn dock-btn--cta" href="#contact">
+      <a className="dock-btn dock-btn--cta" href={sectionHref('contact')}>
         <span>{t('dock.start')}</span>
         <Icon name="arrow" size={16} />
       </a>

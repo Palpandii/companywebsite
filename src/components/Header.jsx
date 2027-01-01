@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useActiveSection, useScrolled } from '../lib/hooks.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
+import { sectionHref } from '../lib/routes.js';
 import Icon from './Icon.jsx';
 import LanguageToggle from './LanguageToggle.jsx';
 import { CommandTrigger } from './CommandPalette.jsx';
@@ -29,7 +30,7 @@ export default function Header() {
   return (
     <header className={`site-header${scrolled || open ? ' scrolled' : ''}`}>
       <div className="container nav-container">
-        <a href="#hero" className="brand-link" aria-label={t('a11y.home')}>
+        <a href={sectionHref('hero')} className="brand-link" aria-label={t('a11y.home')}>
           <div className="brand-icon-wrapper">
             <img src="/assets/logo.webp" alt="" width="42" height="42" />
           </div>
@@ -44,7 +45,7 @@ export default function Header() {
             {NAV.map((item) => (
               <li key={item.id}>
                 <a
-                  href={`#${item.id}`}
+                  href={sectionHref(item.id)}
                   className={`nav-link${active === item.id ? ' active' : ''}`}
                   aria-current={active === item.id ? 'true' : undefined}
                   onClick={() => setOpen(false)}
@@ -54,7 +55,7 @@ export default function Header() {
               </li>
             ))}
             <li className="nav-menu-cta">
-              <a href="#contact" className="btn btn-primary" onClick={() => setOpen(false)}>
+              <a href={sectionHref('contact')} className="btn btn-primary" onClick={() => setOpen(false)}>
                 <span>{t('header.cta')}</span>
                 <Icon name="arrow" size={16} className="btn-icon-right" />
               </a>
@@ -65,7 +66,7 @@ export default function Header() {
         <div className="nav-actions">
           <CommandTrigger />
           <LanguageToggle />
-          <a href="#contact" className="btn btn-primary btn-sm">
+          <a href={sectionHref('contact')} className="btn btn-primary btn-sm">
             <span>{t('header.cta')}</span>
             <Icon name="arrow" size={16} className="btn-icon-right" />
           </a>

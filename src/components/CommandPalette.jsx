@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { SITE } from '../config.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
+import { currentSlug, projectHref, sectionHref } from '../lib/routes.js';
 import Icon from './Icon.jsx';
 import { COPY, PRICES } from '../data/extras.js';
 
@@ -14,7 +15,10 @@ export default function CommandPalette({ onToast }) {
   const listRef = useRef(null);
 
   const items = useMemo(() => {
-    const go = (id) => () => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    const go = (id) => () => {
+      if (currentSlug) window.location.href = sectionHref(id);
+      else document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    };
     const ta = lang === 'ta';
     const sections = [
       { id: 'hero', label: ta ? 'முகப்பு' : 'Home', keys: 'home top start hero' },
@@ -53,7 +57,10 @@ export default function CommandPalette({ onToast }) {
       kettimelam: 'wedding marriage invitation kalyanam event',
       money: 'finance loan lending collection money emi interest vatti'
     };
-    const openProject = (slug) => () => window.dispatchEvent(new CustomEvent('open-project', { detail: slug }));
+    const openProject = (slug) => () => {
+      if (currentSlug) window.location.href = projectHref(slug);
+      else window.dispatchEvent(new CustomEvent('open-project', { detail: slug }));
+    };
     const projects = content.PROJECTS.map((p) => ({
       group: 'projects',
       icon: 'layers',

@@ -4,6 +4,7 @@ import * as EN from '../data/siteContent.js';
 import * as TA from '../data/siteContent.ta.js';
 import projectsEn from '../data/projects.json';
 import projectsTa from '../data/projects.ta.json';
+import { currentSlug } from '../lib/routes.js';
 
 const STORAGE_KEY = 'lenotech_lang';
 const LANGS = ['en', 'ta'];
@@ -43,8 +44,15 @@ export function LanguageProvider({ children }) {
       /* storage can be blocked; the switch still works for this visit */
     }
     document.documentElement.lang = lang;
-    document.title = ui[lang]['meta.title'];
-    document.querySelector('meta[name="description"]')?.setAttribute('content', ui[lang]['meta.description']);
+    const project = currentSlug && {
+      ...projectsEn.find((p) => p.slug === currentSlug),
+      ...(lang === 'ta' ? projectsTa[currentSlug] : null)
+    };
+    document.title = project
+      ? interpolate(ui[lang]['projects.pageTitle'], { title: project.title })
+      : ui[lang]['meta.title'];
+    document.querySelector('meta[name="description"]')
+      ?.setAttribute('content', project ? project.tagline : ui[lang]['meta.description']);
   }, [lang]);
 
   const t = useCallback(

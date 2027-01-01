@@ -91,6 +91,10 @@ export const ui = {
     'projects.overview': 'Overview',
     'projects.builtWith': 'Built with',
     'projects.built': 'What was built',
+    'projects.role': 'My role',
+    'projects.more': 'More projects',
+    'projects.fullPage': 'Open full page',
+    'projects.pageTitle': '{title} | Case study by LenoTech',
 
     // Estimator
     'est.title': 'Plan your project',
@@ -312,6 +316,10 @@ export const ui = {
     'projects.overview': 'கண்ணோட்டம்',
     'projects.builtWith': 'பயன்படுத்தியவை',
     'projects.built': 'என்ன உருவாக்கப்பட்டது',
+    'projects.role': 'எனது பங்கு',
+    'projects.more': 'மேலும் திட்டங்கள்',
+    'projects.fullPage': 'முழுப் பக்கத்தைத் திற',
+    'projects.pageTitle': '{title} | LenoTech திட்டம்',
 
     'est.title': 'உங்கள் திட்டத்தைத் திட்டமிடுங்கள்',
     'est.desc':

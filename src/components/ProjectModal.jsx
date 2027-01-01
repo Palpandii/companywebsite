@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { SITE } from '../config.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { COPY } from '../data/extras.js';
+import { projectHref } from '../lib/routes.js';
 import Icon from './Icon.jsx';
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -25,7 +26,7 @@ export default function ProjectModal({ project, onClose, onPrev, onNext, positio
   }, [project.slug]);
 
   const copyLink = async () => {
-    const url = `${window.location.origin}${window.location.pathname}#project/${project.slug}`;
+    const url = window.location.origin + projectHref(project.slug);
     try {
       await navigator.clipboard.writeText(url);
     } catch {
@@ -145,6 +146,7 @@ export default function ProjectModal({ project, onClose, onPrev, onNext, positio
             <a className="modal-similar-btn" href={similarHref} target="_blank" rel="noopener noreferrer">
               <Icon name="chat" size={14} /> {t('projects.similar')}
             </a>
+            <a className="modal-copy-btn" href={projectHref(project.slug)}>{t('projects.fullPage')}</a>
             <button type="button" className="modal-copy-btn" onClick={copyLink} aria-live="polite">
               {copied ? t('projects.copied') : t('projects.copy')}
             </button>

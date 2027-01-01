@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import Header from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
 import Services from './components/Services.jsx';
@@ -40,6 +40,20 @@ export default function App() {
     showToast(t('toast.konami'));
   }, [showToast, t]));
   const [prefill, setPrefill] = useState(null);
+
+  // Arriving from a case study page (/#contact): the section only exists once React has rendered it.
+  useEffect(() => {
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (!target || performance.getEntriesByType('navigation')[0]?.type !== 'navigate') return undefined;
+    let timer;
+    const jump = () => { timer = setTimeout(() => target.scrollIntoView({ behavior: 'instant' }), 250); };
+    if (document.readyState === 'complete') jump();
+    else window.addEventListener('load', jump, { once: true });
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('load', jump);
+    };
+  }, []);
 
   const applyScope = useCallback((scope) => {
     setPrefill({ ...scope, nonce: Date.now() });
