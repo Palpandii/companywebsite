@@ -20,6 +20,7 @@ import StatsStrip from './components/StatsStrip.jsx';
 import TechMarquee from './components/TechMarquee.jsx';
 import WhatsAppFloat from './components/WhatsAppFloat.jsx';
 import { useLanguage } from './context/LanguageContext.jsx';
+import { useProjectTransitions } from './lib/transitions.js';
 import CursorFollower from './components/CursorFollower.jsx';
 import BackToTop from './components/BackToTop.jsx';
 import CommandPalette from './components/CommandPalette.jsx';
@@ -27,7 +28,8 @@ import BigMarquee from './components/BigMarquee.jsx';
 import { burstConfetti, useKonami, useHeroScroll, useParallax, useSmoothScroll, useTiltAndMagnet } from './lib/premium.js';
 
 export default function App() {
-  const { t } = useLanguage();
+  const { t, content } = useLanguage();
+  useProjectTransitions(content.PROJECTS);
   useScrollReveal();
   useClickEffects();
   useTiltAndMagnet();

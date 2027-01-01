@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
 import ProjectPage from './components/ProjectPage.jsx';
 import { currentSlug } from './lib/routes.js';
+import { revealPage } from './lib/transitions.js';
 import { LanguageProvider } from './context/LanguageContext.jsx';
 import 'lenis/dist/lenis.css';
 import './styles/style.css';
@@ -11,6 +12,7 @@ import './styles/sections.css';
 import './styles/premium.css';
 import './styles/theme.css';
 import './styles/case-study.css';
+import './styles/transitions.css';
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
@@ -28,11 +30,14 @@ const hide = () => {
   if (hidden) return;
   hidden = true;
   document.documentElement.classList.remove('is-loading');
-  if (pre) {
+  if (revealPage()) {
+    pre?.remove();
+  } else if (pre) {
     pre.classList.add('done');
     setTimeout(() => pre.remove(), 600);
   }
 };
-if (document.readyState === 'complete') setTimeout(hide, 300);
-else window.addEventListener('load', () => setTimeout(hide, 300), { once: true });
-setTimeout(hide, 4000); // never block the page if a resource hangs
+const delay = window.__pt ? 50 : 300;
+if (document.readyState === 'complete') setTimeout(hide, delay);
+else window.addEventListener('load', () => setTimeout(hide, delay), { once: true });
+setTimeout(hide, window.__pt ? 1200 : 4000); // never block the page if a resource hangs

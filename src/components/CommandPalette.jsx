@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { SITE } from '../config.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
-import { currentSlug, projectHref, sectionHref } from '../lib/routes.js';
+import { currentSlug, sectionHref } from '../lib/routes.js';
+import { openProjectPage } from '../lib/transitions.js';
 import Icon from './Icon.jsx';
 import { COPY, PRICES } from '../data/extras.js';
 
@@ -58,7 +59,7 @@ export default function CommandPalette({ onToast }) {
       money: 'finance loan lending collection money emi interest vatti'
     };
     const openProject = (slug) => () => {
-      if (currentSlug) window.location.href = projectHref(slug);
+      if (currentSlug) openProjectPage(content.PROJECTS.find((p) => p.slug === slug));
       else window.dispatchEvent(new CustomEvent('open-project', { detail: slug }));
     };
     const projects = content.PROJECTS.map((p) => ({

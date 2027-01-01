@@ -34,6 +34,7 @@
       "Deployed the Spring Boot API with MySQL on Railway and the frontend on Vercel, connected to the client's own domain vaigaisnacks.in"
     ],
     "sound": "sweets",
+    "transition": "curve",
     "color": "#3a0a12",
     "accent": "#f2b33d"
   },
@@ -70,6 +71,7 @@
       "Wrote a startup catalog seeder that loads 219 products and 17 categories into an empty database, then deployed the backend with MySQL on Railway"
     ],
     "sound": "crackers",
+    "transition": "blocks",
     "color": "#0e1a45",
     "accent": "#ff8a1e"
   },
@@ -103,6 +105,7 @@
       "Deployed the store on its own domain, ascrackersworld.in"
     ],
     "sound": "crackers",
+    "transition": "soft",
     "color": "#1c1238",
     "accent": "#f5a524"
   },
@@ -142,6 +145,7 @@
       "Built to be white-labelled: each parcel company gets its own name, logo, hubs and phone numbers"
     ],
     "sound": "vehicle",
+    "transition": "panels",
     "color": "#0b2a7a",
     "accent": "#ff9f1c"
   },
@@ -181,6 +185,7 @@
       "Built a Spring Boot 3.5 REST API with JWT sign-in and MySQL, ready for Railway and Vercel"
     ],
     "sound": "money",
+    "transition": "label",
     "color": "#14213d",
     "accent": "#d4a24c",
     "sortOrder": 5
@@ -217,6 +222,7 @@
       "Secured the admin area with JWT authentication and added Cloudinary image uploads and PDF estimate generation using OpenPDF"
     ],
     "sound": "crackers",
+    "transition": "blocks",
     "color": "#23104a",
     "accent": "#ff3d8b"
   },
@@ -249,6 +255,7 @@
       "Kept it fast on mobile data and deployed it on Netlify for sharing as a single WhatsApp link"
     ],
     "sound": "kettimelam",
+    "transition": "tear",
     "color": "#3d0d1f",
     "accent": "#e9b649"
   }

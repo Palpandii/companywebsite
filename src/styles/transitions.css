@@ -1,0 +1,172 @@
+/* Page transitions, one per project. Markup and timing: src/lib/transitions.js */
+.pt {
+  --pt-ease: cubic-bezier(0.76, 0, 0.24, 1);
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  overflow: hidden;
+}
+
+.pt > i {
+  position: absolute;
+  inset: 0;
+  background: var(--pt-bg);
+  animation: 0.6s var(--pt-ease) both;
+}
+
+/* Logo and project name, in the same spot on both pages */
+.pt-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Tamil', system-ui, sans-serif;
+  font-size: clamp(1.25rem, 3.4vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  text-align: center;
+  color: #fff;
+}
+
+.pt-label img {
+  width: 72px;
+  height: 72px;
+}
+
+.pt-label span {
+  max-width: 20em;
+  padding-bottom: 14px;
+  border-bottom: 3px solid var(--pt-accent);
+}
+
+.pt[data-phase="cover"] .pt-label {
+  animation: pt-label-in 0.3s ease-out 0.2s both;
+}
+
+.pt[data-phase="reveal"] .pt-label {
+  animation: pt-label-out 0.25s ease-in both;
+}
+
+@keyframes pt-label-in {
+  from { opacity: 0; transform: translateY(18px); }
+}
+
+@keyframes pt-label-out {
+  to { opacity: 0; transform: translateY(-18px); }
+}
+
+/* 1. Curved wipe */
+.pt[data-type="curve"][data-phase="cover"] > i { animation-name: pt-curve-in; }
+.pt[data-type="curve"][data-phase="reveal"] > i { animation-name: pt-curve-out; }
+
+@keyframes pt-curve-in {
+  from { clip-path: ellipse(95% 0% at 50% 100%); }
+  to { clip-path: ellipse(150% 150% at 50% 100%); }
+}
+
+@keyframes pt-curve-out {
+  from { clip-path: ellipse(150% 150% at 50% 0%); }
+  to { clip-path: ellipse(95% 0% at 50% 0%); }
+}
+
+/* 2. Torn paper: a cream sheet shows along the ragged edge of the coloured one */
+.pt[data-type="tear"] > i {
+  inset: -6% 0;
+  clip-path: var(--pt-tear);
+}
+
+.pt[data-type="tear"] > i:first-child {
+  inset: -9% 0;
+  background: #f6ecd9;
+}
+
+.pt[data-type="tear"][data-phase="cover"] > i { animation-name: pt-tear-in; }
+.pt[data-type="tear"][data-phase="reveal"] > i { animation-name: pt-tear-out; }
+
+@keyframes pt-tear-in {
+  from { transform: translateY(104%); }
+}
+
+@keyframes pt-tear-out {
+  to { transform: translateY(-104%); }
+}
+
+/* 3. Block wipe */
+.pt[data-type="blocks"] > i {
+  inset: auto;
+  top: calc(var(--row) * 20%);
+  left: calc(var(--col) * 12.5%);
+  width: calc(12.5% + 2px);
+  height: calc(20% + 2px);
+  animation-duration: 0.28s;
+  animation-delay: calc(var(--r) * 8ms);
+}
+
+.pt[data-type="blocks"][data-phase="cover"] > i { animation-name: pt-block-in; }
+.pt[data-type="blocks"][data-phase="reveal"] > i { animation-name: pt-block-out; }
+
+@keyframes pt-block-in {
+  from { transform: scale(0); }
+}
+
+@keyframes pt-block-out {
+  to { transform: scale(0); }
+}
+
+/* 4. Label curtain */
+.pt[data-type="label"] > i {
+  border-block: 6px solid var(--pt-accent);
+}
+
+.pt[data-type="label"][data-phase="cover"] > i { animation-name: pt-curtain-in; }
+.pt[data-type="label"][data-phase="reveal"] > i { animation-name: pt-curtain-out; }
+
+@keyframes pt-curtain-in {
+  from { transform: translateY(100%); }
+}
+
+@keyframes pt-curtain-out {
+  to { transform: translateY(-100%); }
+}
+
+/* 5. Panel slide: neighbours move in opposite directions */
+.pt[data-type="panels"] > i {
+  inset: 0 auto 0 calc(var(--i) * 100% / 6);
+  width: calc(100% / 6 + 1px);
+  animation-duration: 0.45s;
+  animation-delay: calc(var(--i) * 30ms);
+}
+
+.pt[data-type="panels"][data-phase="cover"] > i { animation-name: pt-panel-in; }
+.pt[data-type="panels"][data-phase="reveal"] > i { animation-name: pt-panel-out; }
+
+@keyframes pt-panel-in {
+  from { transform: translateY(calc(var(--dir) * 101%)); }
+}
+
+@keyframes pt-panel-out {
+  to { transform: translateY(calc(var(--dir) * -101%)); }
+}
+
+/* 6. Soft wipe: a wide feathered edge sweeps across */
+.pt[data-type="soft"] > i {
+  -webkit-mask: linear-gradient(90deg, #000 36%, transparent 64%) 0 0 / 300% 100% no-repeat;
+  mask: linear-gradient(90deg, #000 36%, transparent 64%) 0 0 / 300% 100% no-repeat;
+}
+
+.pt[data-type="soft"][data-phase="reveal"] > i {
+  -webkit-mask-image: linear-gradient(90deg, transparent 36%, #000 64%);
+  mask-image: linear-gradient(90deg, transparent 36%, #000 64%);
+}
+
+.pt[data-type="soft"] > i { animation-name: pt-soft; }
+
+@keyframes pt-soft {
+  from { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+  to { -webkit-mask-position: 0 0; mask-position: 0 0; }
+}

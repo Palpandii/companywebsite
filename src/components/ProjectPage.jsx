@@ -4,6 +4,7 @@ import { useLanguage } from '../context/LanguageContext.jsx';
 import { COPY } from '../data/extras.js';
 import { useClickEffects, useToast } from '../lib/hooks.js';
 import { projectHref } from '../lib/routes.js';
+import { useProjectTransitions } from '../lib/transitions.js';
 import BackToTop from './BackToTop.jsx';
 import CommandPalette from './CommandPalette.jsx';
 import Footer from './Footer.jsx';
@@ -21,6 +22,7 @@ export default function ProjectPage({ slug }) {
   const [toast, showToast] = useToast();
   const [copied, setCopied] = useState(false);
   useClickEffects();
+  useProjectTransitions(content.PROJECTS);
 
   const projects = content.PROJECTS;
   const index = projects.findIndex((p) => p.slug === slug);

@@ -30,6 +30,18 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"ProfessionalService","name":"LenoTech","founder":{"@type":"Person","name":"Palpandi M","jobTitle":"Full Stack Developer"},"description":"Websites, web applications and e-commerce platforms built with React, Spring Boot and MySQL.","email":"lenotech.in@gmail.com","telephone":"+91 9384904114","address":{"@type":"PostalAddress","addressLocality":"Virudhunagar","addressRegion":"Tamil Nadu","addressCountry":"IN"},"areaServed":"IN","sameAs":["https://www.linkedin.com/in/palpandi02","https://github.com/Palpandii"],"knowsAbout":["React","Spring Boot","MySQL","Web development"]}
   </script>
+  <!-- Arriving through a page transition: start covered in that project's colour (src/lib/transitions.js). -->
+  <script>
+    try {
+      var pt = JSON.parse(sessionStorage.getItem('pt'));
+      sessionStorage.removeItem('pt');
+      if (pt && location.pathname.replace(/\/$/, '') === '/projects/' + pt.slug) {
+        window.__pt = pt;
+        document.documentElement.style.setProperty('--pt-bg', pt.color);
+        document.documentElement.style.setProperty('--pt-accent', pt.accent);
+      }
+    } catch (e) { /* storage blocked: normal loader */ }
+  </script>
   <!-- Hold the hero entrance animations until the preloader fades (main.jsx removes this class). -->
   <script>
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -47,7 +59,7 @@
       align-items: center;
       justify-content: center;
       gap: 18px;
-      background: #181818;
+      background: var(--pt-bg, #181818);
       transition: opacity .5s ease, visibility .5s
     }
 
@@ -113,6 +125,13 @@
     <div class="pl-mark">LenoTech</div>
     <div class="pl-bar"><i></i></div>
   </div>
+  <script>
+    if (window.__pt) {
+      var pre = document.getElementById('preloader');
+      pre.innerHTML = '<div class="pt-label"><img src="/assets/logo.webp" alt="" width="72" height="72"><span></span></div>';
+      pre.querySelector('span').textContent = window.__pt.title;
+    }
+  </script>
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>
 </body>
