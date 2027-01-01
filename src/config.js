@@ -7,7 +7,7 @@ export const SITE = {
   email: 'lenotech.in@gmail.com',
   phone: '+91 9384904114',
   phoneHref: 'tel:+919384904114',
-  location: '424/h4 North Street Mettamalai, Virudhunagar, Tamil Nadu, 626203',
+  location: '424/p4 North Street Mettamalai, Virudhunagar, Tamil Nadu, 626203',
   // WhatsApp number for the contact form: country code + number, digits only.
   whatsapp: '919384904114',
   // Paste your real profile URLs. Links with an empty value are hidden automatically.
