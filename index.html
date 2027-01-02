@@ -71,44 +71,37 @@
       visibility: hidden
     }
 
-    #preloader .pl-mark {
-      font: 800 2rem system-ui, -apple-system, 'Segoe UI', sans-serif;
-      color: #d9bd8c;
-      letter-spacing: -.02em
-    }
-
-    #preloader .pl-bar {
-      width: 140px;
-      height: 4px;
-      border-radius: 4px;
-      background: #333333;
-      overflow: hidden
-    }
-
-    #preloader .pl-bar i {
-      display: block;
+    /* The logo video (first open in a tab). Wide screens: full cover. */
+    #preloader video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
       height: 100%;
-      width: 40%;
-      border-radius: 4px;
-      background: #ff5a1f;
-      animation: pl 1s ease-in-out infinite
+      object-fit: cover
     }
 
-    @keyframes pl {
-      0% {
-        transform: translateX(-100%)
-      }
-
-      100% {
-        transform: translateX(350%)
+    /* Tall screens: sized so the whole wordmark fits, with the top and bottom edges faded out. */
+    @media (max-aspect-ratio: 1/1) {
+      #preloader video {
+        inset: 50% auto auto 50%;
+        width: 185vw;
+        height: auto;
+        transform: translate(-50%, -50%);
+        -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+        mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent)
       }
     }
 
-    @media (prefers-reduced-motion:reduce) {
-      #preloader .pl-bar i {
-        animation: none;
-        width: 100%
-      }
+    #preloader .pl-skip {
+      position: absolute;
+      right: 20px;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      padding: 12px 20px;
+      border-radius: 99px;
+      background: rgba(25, 27, 31, .7);
+      color: #e3e4e8;
+      font: 600 .875rem system-ui, -apple-system, 'Segoe UI', sans-serif;
+      cursor: pointer
     }
   </style>
   <noscript>
@@ -125,15 +118,51 @@
 
 <body>
   <div id="preloader" aria-hidden="true">
-    <div class="pl-mark">LenoTech</div>
-    <div class="pl-bar"><i></i></div>
+    <img src="/assets/logo.webp" alt="" width="72" height="72" />
   </div>
   <script>
-    if (window.__pt) {
+    (function () {
       var pre = document.getElementById('preloader');
-      pre.innerHTML = '<div class="pt-label"><img src="/assets/logo.webp" alt="" width="72" height="72"><span></span></div>';
-      pre.querySelector('span').textContent = window.__pt.title;
-    }
+      if (window.__pt) {
+        pre.innerHTML = '<div class="pt-label"><img src="/assets/logo.webp" alt="" width="72" height="72"><span></span></div>';
+        pre.querySelector('span').textContent = window.__pt.title;
+        return;
+      }
+
+      // Logo video: once per tab, and never for visitors who asked for less motion or less data.
+      var seen = false;
+      try {
+        seen = sessionStorage.getItem('intro');
+        sessionStorage.setItem('intro', '1');
+      } catch (e) { /* storage blocked: just play it */ }
+      var saveData = navigator.connection && navigator.connection.saveData;
+      if (seen || saveData || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      // main.jsx waits for this before showing the page.
+      window.__intro = new Promise(function (finish) {
+        var video = document.createElement('video');
+        video.muted = true; // browsers only autoplay silent video
+        video.playsInline = true;
+        video.setAttribute('muted', '');
+        video.setAttribute('playsinline', '');
+        video.src = '/assets/logo-intro.mp4';
+        pre.innerHTML = '<span class="pl-skip">Skip</span>';
+        pre.prepend(video);
+
+        // Slow connection: do not keep the visitor waiting for the video to start, or to recover from a stall.
+        var slow = setTimeout(finish, 2500);
+        video.addEventListener('playing', function () {
+          clearTimeout(slow);
+          slow = setTimeout(finish, 6000);
+        }, { once: true });
+        video.addEventListener('ended', finish);
+        video.addEventListener('error', finish);
+        ['pointerdown', 'wheel', 'keydown'].forEach(function (type) {
+          addEventListener(type, finish, { once: true, passive: true });
+        });
+        video.play().catch(finish);
+      });
+    })();
   </script>
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>
