@@ -40,5 +40,5 @@ const hide = () => {
 };
 // The page is drawn as soon as React has rendered; images can follow. Transitions to a home section wait
 // a little longer, because App.jsx first jumps to that section behind the cover.
-// On the first open, the logo video (index.html) plays to its end before that.
+// On the first open, the logo entrance (index.html) plays to its end before that.
 Promise.resolve(window.__intro).then(() => setTimeout(hide, window.__pt && !currentSlug ? 260 : 60));
