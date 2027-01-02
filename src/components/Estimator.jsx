@@ -30,7 +30,7 @@ export default function Estimator({ onApply }) {
       // The English service name is the stored value; the contact form shows it in the active language.
       service: SERVICE_KEYS[TYPE_IDS.indexOf(type)],
       message: t('est.msgHello', {
-        name: SITE.owner.split(' ')[0],
+        name: SITE.brand,
         type: typeLabel,
         scale: scaleLabel,
         features,

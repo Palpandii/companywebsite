@@ -6,9 +6,9 @@ export const ui = {
   en: {
     'meta.title': 'LenoTech | Innovating the Future',
     'meta.description':
-      'LenoTech is run by Palpandi M, a Full Stack Developer building premium websites, web applications, e-commerce platforms and custom tools with React, Spring Boot and MySQL.',
+      'LenoTech is a software company in Virudhunagar, Tamil Nadu. We build premium websites, web applications, e-commerce platforms and custom business software with React, Spring Boot and MySQL.',
 
-    'site.role': 'Full Stack Developer',
+    'site.role': 'Founder & CEO',
     'site.location': '424/p4 North Street Mettamalai, Virudhunagar, Tamil Nadu. 626203',
 
     'lang.label': 'Language',
@@ -24,18 +24,18 @@ export const ui = {
     'dock.label': 'Quick contact',
     'dock.call': 'Call',
     'dock.start': 'Start a project',
-    'dock.waText': 'Hi Palpandi, I found LenoTech and would like to discuss a project.',
+    'dock.waText': 'Hi LenoTech, I found your website and would like to discuss a project.',
 
     // Hero
-    'hero.pill': 'Open for select client projects',
+    'hero.pill': 'Now taking on new client projects',
     'hero.title1': 'Premium websites and web applications,',
-    'hero.title2': 'built by one developer, start to finish.',
+    'hero.title2': 'designed, built and supported by LenoTech.',
     'hero.subtitle':
-      'LenoTech is {owner}\u2019s full stack studio. React interfaces, Spring Boot APIs and MySQL databases for businesses that want something fast, clean and easy to maintain.',
+      'LenoTech is a software company that turns business ideas into fast, reliable products. We design the interface, build the system behind it and look after it once it is live.',
     'hero.ctaProjects': 'See the projects',
     'hero.ctaPlan': 'Plan your project',
-    'hero.meta1': 'Built directly by {owner}',
-    'hero.meta2': 'No account managers in between',
+    'hero.meta1': 'Led by founder {owner}',
+    'hero.meta2': 'Support after launch',
     'hero.meta3': 'React, Spring Boot and MySQL',
     'hero.urlBar': 'LenoTech project preview',
     'hero.status': 'Accepting projects',
@@ -49,18 +49,18 @@ export const ui = {
       'Four kinds of project, each built on the same stack so the frontend, the API and the database always fit together.',
 
     // About
-    'about.founder': 'Founder, LenoTech',
+    'about.founder': 'Founder & CEO, LenoTech',
     'about.profileLabel': '{owner} profile',
     'about.studio': 'Studio',
     'about.callout':
-      '{brand} is run by {owner}, delivering production-ready web engineering with clear technical guidance and reliable execution.',
+      '{brand}, led by {owner}, delivers production-ready web engineering with clear technical guidance and reliable execution.',
     'about.skills': 'Core skills',
     'about.contact': 'Get in touch',
 
     // Stack
     'stack.title': 'The tools behind every build',
     'stack.desc':
-      'A focused stack I use day to day, chosen for speed, security and code that stays easy to change.',
+      'A focused, proven stack, chosen for speed, security and code that stays easy to change.',
 
     // Projects
     'projects.title': 'Projects',
@@ -79,7 +79,7 @@ export const ui = {
     'projects.overview': 'Overview',
     'projects.builtWith': 'Built with',
     'projects.built': 'What was built',
-    'projects.role': 'My role',
+    'projects.role': 'Our role',
     'projects.more': 'More projects',
     'projects.pageTitle': '{title} | Case study by LenoTech',
 
@@ -112,7 +112,7 @@ export const ui = {
     'est.mod.CMS': 'CMS or admin panel',
     'est.summaryLabel': 'Estimate summary',
     'est.summaryTitle': 'Your estimate',
-    'est.summarySub': 'Based on one developer working full time.',
+    'est.summarySub': 'Based on a standard full-time schedule.',
     'est.delivery': 'Delivery',
     'est.weeks': '{min} - {max} weeks',
     'est.workDays': 'Work days',
@@ -131,12 +131,12 @@ export const ui = {
     // Advantage
     'adv.title': 'Why work with LenoTech',
     'adv.desc':
-      'One developer means fewer hand-offs, faster answers and no surprises about who is building your product.',
+      'Clear communication, one accountable partner and a product that is built to last.',
 
     // Contact
-    'contact.title': 'Tell me what you want to build',
+    'contact.title': 'Tell us what you want to build',
     'contact.desc':
-      'Send a short description of the project. You get a reply from the developer, not a sales team.',
+      'Send a short description of the project. We reply with a clear scope, timeline and quote.',
     'contact.roleLine': '{role}, LenoTech',
     'contact.email': 'Email',
     'contact.phone': 'Phone',
@@ -155,18 +155,18 @@ export const ui = {
     'contact.toastMail': 'Your email app should open with the message ready to send.',
     'contact.toastCopied': 'Copied {email}',
     'contact.toastEmail': 'Email: {email}',
-    'map.eyebrow': 'Visit the studio',
+    'map.eyebrow': 'Visit our office',
     'map.title': 'LenoTech Software location on Google Maps',
     'map.directions': 'Get directions',
 
     // Footer
     'footer.mission':
       'Websites and web applications built end to end with React, Spring Boot and MySQL.',
-    'footer.runBy': 'Run by {owner}',
+    'footer.runBy': 'Led by {owner}',
     'footer.navigate': 'Navigate',
     'footer.services': 'Services',
     'footer.contact': 'Contact',
-    'footer.copy': '\u00a9 {year} {brand}. Run by {owner}.',
+    'footer.copy': '\u00a9 {year} {brand}. All rights reserved.',
     'footer.top': 'Back to top',
 
     // Premium layer
@@ -175,7 +175,7 @@ export const ui = {
     'stats.projects': 'Projects built',
     'stats.live': 'Client projects',
     'stats.tech': 'Technologies used',
-    'stats.direct': 'Direct with the developer',
+    'stats.direct': 'Direct with the founder',
     'marquee.label': 'Technologies LenoTech works with',
     'process.eyebrow': 'How it works',
     'process.title': 'From first message to launch',
@@ -187,7 +187,7 @@ export const ui = {
     'faq.more': 'Still have a question?',
     'faq.ask': 'Ask on WhatsApp',
     'cta.title': 'Have an idea? Let\u2019s build it properly.',
-    'cta.desc': 'Tell me about your project today and get a reply from the developer who will build it.',
+    'cta.desc': 'Tell us about your project today and we will come back with a clear plan to build it.',
     'cta.primary': 'Start your project',
     'cmd.open': 'Quick navigation',
     'cmd.search': 'Search',
@@ -228,9 +228,9 @@ export const ui = {
   ta: {
     'meta.title': 'LenoTech | Innovating the Future',
     'meta.description':
-      'LenoTech-ஐ நடத்தும் ஃபுல் ஸ்டாக் டெவலப்பர் Palpandi M, React, Spring Boot மற்றும் MySQL கொண்டு பிரீமியம் வெப்சைட்டுகள், வெப் அப்ளிகேஷன்கள், இ-காமர்ஸ் தளங்கள் மற்றும் தனிப்பயன் கருவிகளை உருவாக்குகிறார்.',
+      'LenoTech, தமிழ்நாட்டின் விருதுநகரில் உள்ள மென்பொருள் நிறுவனம். React, Spring Boot மற்றும் MySQL கொண்டு பிரீமியம் வெப்சைட்டுகள், வெப் அப்ளிகேஷன்கள், இ-காமர்ஸ் தளங்கள் மற்றும் தனிப்பயன் வணிக மென்பொருட்களை உருவாக்குகிறோம்.',
 
-    'site.role': 'ஃபுல் ஸ்டாக் டெவலப்பர்',
+    'site.role': 'நிறுவனர் & CEO',
     'site.location': 'விருதுநகர், தமிழ்நாடு',
 
     'lang.label': 'மொழி',
@@ -245,17 +245,17 @@ export const ui = {
     'dock.label': 'விரைவுத் தொடர்பு',
     'dock.call': 'அழைக்க',
     'dock.start': 'திட்டத்தைத் தொடங்க',
-    'dock.waText': 'வணக்கம் Palpandi, LenoTech-ஐப் பார்த்தேன். ஒரு திட்டம் பற்றிப் பேச விரும்புகிறேன்.',
+    'dock.waText': 'வணக்கம் LenoTech, உங்கள் வெப்சைட்டைப் பார்த்தேன். ஒரு திட்டம் பற்றிப் பேச விரும்புகிறேன்.',
 
-    'hero.pill': 'தேர்ந்தெடுத்த கிளையன்ட் திட்டங்களை ஏற்கத் தயார்',
+    'hero.pill': 'புதிய கிளையன்ட் திட்டங்களை ஏற்கிறோம்',
     'hero.title1': 'பிரீமியம் வெப்சைட்டுகளும் வெப் அப்ளிகேஷன்களும்,',
-    'hero.title2': 'ஒரே டெவலப்பரால் தொடக்கம் முதல் முடிவு வரை உருவாக்கப்படுகின்றன.',
+    'hero.title2': 'வடிவமைப்பு முதல் பராமரிப்பு வரை LenoTech.',
     'hero.subtitle':
-      'LenoTech என்பது {owner}-இன் ஃபுல் ஸ்டாக் ஸ்டுடியோ. வேகமான, சுத்தமான, பராமரிக்க எளிதான தீர்வு தேவைப்படும் வணிகங்களுக்காக React இன்டர்ஃபேஸ்கள், Spring Boot API-கள் மற்றும் MySQL டேட்டாபேஸ்கள்.',
+      'LenoTech, வணிக யோசனைகளை வேகமான, நம்பகமான தயாரிப்புகளாக மாற்றும் மென்பொருள் நிறுவனம். இன்டர்ஃபேஸை வடிவமைத்து, அதன் பின்னுள்ள அமைப்பை உருவாக்கி, வெளியான பிறகும் கவனித்துக்கொள்கிறோம்.',
     'hero.ctaProjects': 'திட்டங்களைப் பாருங்கள்',
     'hero.ctaPlan': 'உங்கள் திட்டத்தைத் திட்டமிடுங்கள்',
-    'hero.meta1': '{owner} நேரடியாக உருவாக்குகிறார்',
-    'hero.meta2': 'இடையில் அக்கவுண்ட் மேனேஜர்கள் இல்லை',
+    'hero.meta1': 'நிறுவனர் {owner} தலைமையில்',
+    'hero.meta2': 'வெளியீட்டுக்குப் பிறகும் ஆதரவு',
     'hero.meta3': 'React, Spring Boot மற்றும் MySQL',
     'hero.urlBar': 'LenoTech திட்ட முன்னோட்டம்',
     'hero.status': 'திட்டங்கள் ஏற்கப்படுகின்றன',
@@ -267,17 +267,17 @@ export const ui = {
     'services.desc':
       'நான்கு வகைத் திட்டங்கள். ஒவ்வொன்றும் ஒரே தொழில்நுட்பத் தொகுப்பில் உருவாக்கப்படுவதால், ஃப்ரன்ட்எண்ட், API, டேட்டாபேஸ் ஆகியவை எப்போதும் சீராகப் பொருந்தும்.',
 
-    'about.founder': 'நிறுவனர், LenoTech',
+    'about.founder': 'நிறுவனர் & CEO, LenoTech',
     'about.profileLabel': '{owner} சுயவிவரம்',
     'about.studio': 'ஸ்டுடியோ',
     'about.callout':
-      '{brand}-ஐ {owner} நடத்துகிறார்; தெளிவான தொழில்நுட்ப வழிகாட்டுதலுடனும் நம்பகமான செயலாக்கத்துடனும் புரொடக்ஷனுக்குத் தயாரான வெப் இன்ஜினியரிங்கை வழங்குகிறார்.',
+      '{owner} தலைமையிலான {brand}, தெளிவான தொழில்நுட்ப வழிகாட்டுதலுடனும் நம்பகமான செயலாக்கத்துடனும் புரொடக்ஷனுக்குத் தயாரான வெப் இன்ஜினியரிங்கை வழங்குகிறது.',
     'about.skills': 'முக்கியத் திறன்கள்',
     'about.contact': 'தொடர்பு கொள்ளுங்கள்',
 
     'stack.title': 'ஒவ்வொரு உருவாக்கத்திற்குப் பின்னும் உள்ள கருவிகள்',
     'stack.desc':
-      'வேகம், பாதுகாப்பு, எளிதாக மாற்றக்கூடிய கோடு ஆகியவற்றுக்காகத் தேர்ந்தெடுத்து, தினமும் நான் பயன்படுத்தும் தொகுப்பு.',
+      'வேகம், பாதுகாப்பு, எளிதாக மாற்றக்கூடிய கோடு ஆகியவற்றுக்காகத் தேர்ந்தெடுக்கப்பட்ட, நம்பகமான தொழில்நுட்பத் தொகுப்பு.',
 
     'projects.title': 'திட்டங்கள்',
     'projects.desc':
@@ -295,7 +295,7 @@ export const ui = {
     'projects.overview': 'கண்ணோட்டம்',
     'projects.builtWith': 'பயன்படுத்தியவை',
     'projects.built': 'என்ன உருவாக்கப்பட்டது',
-    'projects.role': 'எனது பங்கு',
+    'projects.role': 'எங்கள் பங்கு',
     'projects.more': 'மேலும் திட்டங்கள்',
     'projects.pageTitle': '{title} | LenoTech திட்டம்',
 
@@ -327,7 +327,7 @@ export const ui = {
     'est.mod.CMS': 'CMS அல்லது அட்மின் பேனல்',
     'est.summaryLabel': 'மதிப்பீட்டுச் சுருக்கம்',
     'est.summaryTitle': 'உங்கள் மதிப்பீடு',
-    'est.summarySub': 'ஒரு டெவலப்பர் முழு நேரமும் பணியாற்றுவதை அடிப்படையாகக் கொண்டது.',
+    'est.summarySub': 'வழக்கமான முழு நேரப் பணி அட்டவணையை அடிப்படையாகக் கொண்டது.',
     'est.delivery': 'டெலிவரி',
     'est.weeks': '{min} - {max} வாரங்கள்',
     'est.workDays': 'வேலை நாட்கள்',
@@ -345,11 +345,11 @@ export const ui = {
 
     'adv.title': 'LenoTech-உடன் ஏன் பணியாற்ற வேண்டும்',
     'adv.desc':
-      'ஒரே டெவலப்பர் என்றால் குறைவான கைமாற்றம், விரைவான பதில்கள், உங்கள் தயாரிப்பை யார் உருவாக்குகிறார் என்பதில் ஆச்சரியங்கள் இல்லை.',
+      'தெளிவான தொடர்பு, முழுப் பொறுப்பேற்கும் ஒரே நிறுவனம், நீண்ட காலம் நிலைக்கும் தயாரிப்பு.',
 
-    'contact.title': 'என்ன உருவாக்க விரும்புகிறீர்கள் என்று சொல்லுங்கள்',
+    'contact.title': 'என்ன உருவாக்க விரும்புகிறீர்கள் என்று எங்களிடம் சொல்லுங்கள்',
     'contact.desc':
-      'திட்டத்தைப் பற்றிய சிறு விளக்கத்தை அனுப்புங்கள். விற்பனைக் குழுவிடமிருந்து அல்ல, டெவலப்பரிடமிருந்தே பதில் வரும்.',
+      'திட்டத்தைப் பற்றிய சிறு விளக்கத்தை அனுப்புங்கள். தெளிவான வரம்பு, கால அளவு, விலை மதிப்பீட்டுடன் பதில் தருகிறோம்.',
     'contact.roleLine': '{role}, LenoTech',
     'contact.email': 'மின்னஞ்சல்',
     'contact.phone': 'தொலைபேசி',
@@ -374,11 +374,11 @@ export const ui = {
 
     'footer.mission':
       'React, Spring Boot மற்றும் MySQL கொண்டு தொடக்கம் முதல் முடிவு வரை உருவாக்கப்படும் வெப்சைட்டுகளும் வெப் அப்ளிகேஷன்களும்.',
-    'footer.runBy': 'நடத்துபவர்: {owner}',
+    'footer.runBy': 'தலைமை: {owner}',
     'footer.navigate': 'வழிசெலுத்தல்',
     'footer.services': 'சேவைகள்',
     'footer.contact': 'தொடர்புக்கு',
-    'footer.copy': '\u00a9 {year} {brand}. நடத்துபவர்: {owner}.',
+    'footer.copy': '\u00a9 {year} {brand}. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.',
     'footer.top': 'மேலே செல்',
 
     'hero.rotatePrefix': 'உருவாக்கப்படுவது',
@@ -386,7 +386,7 @@ export const ui = {
     'stats.projects': 'உருவாக்கிய திட்டங்கள்',
     'stats.live': 'கிளையன்ட் திட்டங்கள்',
     'stats.tech': 'பயன்படுத்திய தொழில்நுட்பங்கள்',
-    'stats.direct': 'டெவலப்பருடன் நேரடியாக',
+    'stats.direct': 'நிறுவனருடன் நேரடியாக',
     'marquee.label': 'LenoTech பயன்படுத்தும் தொழில்நுட்பங்கள்',
     'process.eyebrow': 'எப்படி வேலை நடக்கிறது',
     'process.title': 'முதல் செய்தியிலிருந்து வெளியீடு வரை',
@@ -398,7 +398,7 @@ export const ui = {
     'faq.more': 'இன்னும் கேள்வி இருக்கிறதா?',
     'faq.ask': 'வாட்ஸ்அப்பில் கேளுங்கள்',
     'cta.title': 'ஒரு யோசனை இருக்கிறதா? சரியாக உருவாக்குவோம்.',
-    'cta.desc': 'இன்றே உங்கள் திட்டத்தைப் பற்றிச் சொல்லுங்கள்; அதை உருவாக்கப்போகும் டெவலப்பரிடமிருந்தே பதில் வரும்.',
+    'cta.desc': 'இன்றே உங்கள் திட்டத்தைப் பற்றிச் சொல்லுங்கள்; அதை உருவாக்கத் தெளிவான திட்டத்துடன் பதில் தருகிறோம்.',
     'cta.primary': 'திட்டத்தைத் தொடங்குங்கள்',
     'cmd.open': 'விரைவு வழிசெலுத்தல்',
     'cmd.search': 'தேடு',

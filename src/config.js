@@ -2,8 +2,9 @@
 export const SITE = {
   // Public address, no slash at the end. Used for share previews, robots.txt and sitemap.xml.
   url: 'https://companywebsite-sooty.vercel.app',
+  brand: 'LenoTech',
   owner: 'Palpandi M',
-  role: 'Full Stack Developer',
+  role: 'Founder & CEO',
   email: 'lenotech.in@gmail.com',
   phone: '+91 9384904114',
   phoneHref: 'tel:+919384904114',

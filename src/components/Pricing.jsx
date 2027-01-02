@@ -34,7 +34,7 @@ export default function Pricing({ onApply }) {
                             <button type="button" className={`btn ${i === POPULAR ? 'btn-primary' : 'btn-secondary'}`}
                                 onClick={() => onApply({
                                     service: PLAN_SERVICE[i],
-                                    message: c.msg.replace('{name}', SITE.owner.split(' ')[0]).replace('{plan}', p.name)
+                                    message: c.msg.replace('{name}', SITE.brand).replace('{plan}', p.name)
                                 })}>
                                 {c.cta}
                             </button>

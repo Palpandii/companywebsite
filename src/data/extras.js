@@ -23,10 +23,10 @@ export const COPY = {
             title: 'How we work together',
             desc: 'Four clear steps. Tap a step to see what happens in it.',
             steps: [
-                { title: 'Discuss', sub: 'Your goal, audience and budget', body: 'A short call or WhatsApp chat. You tell me what the business does and what the site must achieve. I reply with a clear scope, timeline and quote.' },
+                { title: 'Discuss', sub: 'Your goal, audience and budget', body: 'A short call or WhatsApp chat. You tell us what the business does and what the site must achieve. We reply with a clear scope, timeline and quote.' },
                 { title: 'Design', sub: 'Layout and look, before any code', body: 'You see the page structure and visual direction first. We adjust before development starts, so changes stay quick and cheap.' },
                 { title: 'Build', sub: 'React front end, Spring Boot back end', body: 'Built with React, Spring Boot and MySQL. You can review progress as pages come together, so nothing is a surprise at the end.' },
-                { title: 'Launch', sub: 'Go live, then support', body: 'The site is deployed, tested on phone and desktop, and handed over. I stay available for fixes after launch.' }
+                { title: 'Launch', sub: 'Go live, then support', body: 'The site is deployed, tested on phone and desktop, and handed over. We stay available for fixes after launch.' }
             ]
         },
         pricing: {
@@ -42,17 +42,17 @@ export const COPY = {
         },
         faq: {
             title: 'Common questions',
-            desc: 'Short answers. For anything else, message me.',
+            desc: 'Short answers. For anything else, message us.',
             items: [
                 { title: 'How long will it take?', body: 'Roughly 2–3 weeks for a website and 4–5 weeks for a web app or e-commerce site, depending on features. The planner above gives an estimate for your scope.' },
-                { title: 'Do you include hosting?', body: 'I set up and deploy your site on hosting such as Vercel or Railway and hand the accounts over to you. Hosting and domain fees are paid to the provider directly.' },
+                { title: 'Do you include hosting?', body: 'We set up and deploy your site on hosting such as Vercel or Railway and hand the accounts over to you. Hosting and domain fees are paid to the provider directly.' },
                 { title: 'How does payment work?', body: 'Usually a part upfront to start, the rest at milestones and before launch. UPI and bank transfer both work. The exact split is agreed in the quote.' }
             ]
         },
         testimonials: { title: 'What clients say', desc: 'In their own words.' },
         tech: { label: 'Built with' },
         float: 'Chat on WhatsApp',
-        success: { title: 'Message ready', text: 'Send it from the app that just opened. I will reply soon.' },
+        success: { title: 'Message ready', text: 'Send it from the app that just opened. We will reply soon.' },
         case: { problem: 'Problem', solution: 'Solution', result: 'Result', shots: 'Screenshots' }
     },
     ta: {
@@ -60,10 +60,10 @@ export const COPY = {
             title: 'நாம் எப்படி வேலை செய்கிறோம்',
             desc: 'நான்கு தெளிவான படிகள். ஒரு படியைத் தொட்டால் விவரம் தெரியும்.',
             steps: [
-                { title: 'பேசுவோம்', sub: 'உங்கள் இலக்கு, பட்ஜெட்', body: 'ஒரு சிறிய அழைப்பு அல்லது WhatsApp உரையாடல். உங்கள் தொழில் என்ன, தளம் எதை சாதிக்க வேண்டும் என்று சொல்லுங்கள். நான் தெளிவான வரம்பு, கால அளவு, விலை மதிப்பீட்டுடன் பதில் தருகிறேன்.' },
+                { title: 'பேசுவோம்', sub: 'உங்கள் இலக்கு, பட்ஜெட்', body: 'ஒரு சிறிய அழைப்பு அல்லது WhatsApp உரையாடல். உங்கள் தொழில் என்ன, தளம் எதை சாதிக்க வேண்டும் என்று சொல்லுங்கள். தெளிவான வரம்பு, கால அளவு, விலை மதிப்பீட்டுடன் பதில் தருகிறோம்.' },
                 { title: 'வடிவமைப்பு', sub: 'கோடு எழுதும் முன் தோற்றம்', body: 'வளர்ச்சி தொடங்கும் முன் பக்க அமைப்பையும் தோற்றத்தையும் முதலில் பார்ப்பீர்கள். மாற்றங்கள் இந்தக் கட்டத்தில் எளிதாகவும் செலவு குறைவாகவும் இருக்கும்.' },
-                { title: 'உருவாக்கம்', sub: 'React முன்பக்கம், Spring Boot பின்பக்கம்', body: 'React, Spring Boot, MySQL கொண்டு உருவாக்குகிறேன். வேலை நடக்கும்போதே முன்னேற்றத்தைப் பார்க்கலாம், கடைசியில் ஆச்சரியம் இருக்காது.' },
-                { title: 'வெளியீடு', sub: 'லைவ் ஆனபின்பும் துணை', body: 'தளம் இணையத்தில் ஏற்றப்பட்டு, மொபைல் மற்றும் டெஸ்க்டாப்பில் சோதிக்கப்பட்டு ஒப்படைக்கப்படும். வெளியீட்டுக்குப் பிறகும் திருத்தங்களுக்கு நான் இருக்கிறேன்.' }
+                { title: 'உருவாக்கம்', sub: 'React முன்பக்கம், Spring Boot பின்பக்கம்', body: 'React, Spring Boot, MySQL கொண்டு உருவாக்குகிறோம். வேலை நடக்கும்போதே முன்னேற்றத்தைப் பார்க்கலாம், கடைசியில் ஆச்சரியம் இருக்காது.' },
+                { title: 'வெளியீடு', sub: 'லைவ் ஆனபின்பும் துணை', body: 'தளம் இணையத்தில் ஏற்றப்பட்டு, மொபைல் மற்றும் டெஸ்க்டாப்பில் சோதிக்கப்பட்டு ஒப்படைக்கப்படும். வெளியீட்டுக்குப் பிறகும் திருத்தங்களுக்கு நாங்கள் இருக்கிறோம்.' }
             ]
         },
         pricing: {
@@ -82,14 +82,14 @@ export const COPY = {
             desc: 'சுருக்கமான பதில்கள். வேறு ஏதாவது இருந்தால் மெசேஜ் செய்யுங்கள்.',
             items: [
                 { title: 'எவ்வளவு நாள் ஆகும்?', body: 'வெப்சைட்டுக்கு சுமார் 2–3 வாரங்கள்; வெப் அப்ளிகேஷன் அல்லது இ-காமர்ஸுக்கு 4–5 வாரங்கள் (வசதிகளைப் பொறுத்து). மேலே உள்ள பிளானர் உங்கள் தேவைக்கு மதிப்பீடு தரும்.' },
-                { title: 'ஹோஸ்டிங்கும் சேர்த்துத் தருவீர்களா?', body: 'Vercel, Railway போன்ற ஹோஸ்டிங்கில் தளத்தை அமைத்து ஏற்றி, அக்கவுண்ட்களை உங்களிடம் ஒப்படைப்பேன். ஹோஸ்டிங், டொமைன் கட்டணங்களை நீங்கள் நேரடியாக வழங்குநருக்குச் செலுத்துவீர்கள்.' },
+                { title: 'ஹோஸ்டிங்கும் சேர்த்துத் தருவீர்களா?', body: 'Vercel, Railway போன்ற ஹோஸ்டிங்கில் தளத்தை அமைத்து ஏற்றி, அக்கவுண்ட்களை உங்களிடம் ஒப்படைப்போம். ஹோஸ்டிங், டொமைன் கட்டணங்களை நீங்கள் நேரடியாக வழங்குநருக்குச் செலுத்துவீர்கள்.' },
                 { title: 'பணம் எப்படிச் செலுத்துவது?', body: 'பொதுவாகத் தொடங்க ஒரு பகுதி முன்பணம், மீதி முக்கிய கட்டங்களிலும் வெளியீட்டுக்கு முன்பும். UPI, வங்கி பரிமாற்றம் இரண்டும் சரி. சரியான பிரிவு விலை மதிப்பீட்டில் முடிவாகும்.' }
             ]
         },
         testimonials: { title: 'வாடிக்கையாளர்கள் சொன்னது', desc: 'அவர்களின் சொந்த வார்த்தைகளில்.' },
         tech: { label: 'பயன்படுத்தும் தொழில்நுட்பம்' },
         float: 'WhatsApp-ல் பேசுங்கள்',
-        success: { title: 'செய்தி தயார்', text: 'இப்போது திறந்த ஆப்பிலிருந்து அனுப்புங்கள். விரைவில் பதில் தருகிறேன்.' },
+        success: { title: 'செய்தி தயார்', text: 'இப்போது திறந்த ஆப்பிலிருந்து அனுப்புங்கள். விரைவில் பதில் தருகிறோம்.' },
         case: { problem: 'பிரச்சினை', solution: 'தீர்வு', result: 'முடிவு', shots: 'ஸ்கிரீன்ஷாட்கள்' }
     }
 };

@@ -57,15 +57,15 @@ export const SERVICES = [
 ];
 
 export const ABOUT = {
-  headline: 'One developer from database to interface.',
+  headline: 'The company behind your next digital product.',
   quote:
-    "I'm Palpandi M, a Full Stack Developer running LenoTech. I build modern web products that pair a clean interface with dependable engineering and practical business value.",
+    "At LenoTech we build modern web products that pair a clean interface with dependable engineering and practical business value.",
   paragraphs: [
-    'Proficient in React.js, Core Java, Advanced Java, OOP and Spring Boot. I build responsive frontends, RESTful APIs and backend services, and I keep the code clean and under version control.',
-    'You work directly with the person who designs the system, writes the code and releases it to production. There are no account managers between your idea and the developer.'
+    'We design and develop websites, web applications and business software with React, Java, Spring Boot and MySQL. Online stores, parcel management and finance systems are among the products we have built.',
+    'One company takes responsibility for the whole product: design, development, launch and support. You always know who to call and what comes next.'
   ],
   pillars: [
-    { icon: 'users', title: 'Direct communication', text: 'Requirements, timelines and trade-offs are discussed with the developer who builds the product.' },
+    { icon: 'users', title: 'Direct communication', text: 'Requirements, timelines and trade-offs are discussed openly with the people who build the product.' },
     { icon: 'layers', title: 'Full stack ownership', text: 'Database schema, server logic and responsive UI are designed together.' },
     { icon: 'zap', title: 'Performance first', text: 'Lean bundles, compressed images and pages that stay stable while loading.' },
     { icon: 'code', title: 'Maintainable code', text: 'Modular structure and readable code that is ready for the next feature.' }
@@ -104,8 +104,8 @@ export const STACK = [
 ];
 
 export const ADVANTAGES = [
-  { icon: 'users', title: 'Direct developer access', text: 'Every conversation about requirements, architecture and timelines happens with the developer building the product.' },
-  { icon: 'layers', title: 'Full stack consistency', text: 'The interface and the database are designed by the same person, so the two fit together without hand-offs.' },
+  { icon: 'users', title: 'One accountable partner', text: 'Design, development, hosting setup and support come from one company, so nothing falls between two vendors.' },
+  { icon: 'layers', title: 'Full stack consistency', text: 'The interface, the API and the database are designed together, so every part of the product fits.' },
   { icon: 'shield', title: 'Reviewable progress', text: 'Work is delivered in milestones, with code kept in a repository you can look at.' }
 ];
 
