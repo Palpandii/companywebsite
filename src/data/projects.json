@@ -124,7 +124,7 @@
     "category": "Logistics Software (LenoTech Product)",
     "tagline": "LenoTech's own booking, LR, tracking and accounts platform for parcel services that run across many hubs.",
     "cardText": "Public parcel-tracking website plus a staff app for bookings, LR numbers, invoices, hubs, staff activity, accounts and reports, with WhatsApp updates to the sender and the receiver.",
-    "summary": "LenoTech Cargo is a complete parcel management system for transport and parcel services all over Tamil Nadu and all over India, first built for a parcel company in Sivakasi. Customers track parcels on the public website in Tamil or English. Staff at each hub create bookings, print LRs and invoices and update parcel status, while the admin controls hubs, staff logins, reports and accounts from one place. The same system can be set up under any parcel company's own name and logo.",
+    "summary": "LenoTech Cargo is LenoTech's own product: a complete parcel management system for transport and parcel services all over Tamil Nadu and all over India. Customers track parcels on the public website in Tamil or English. Staff at each hub create bookings, print LRs and invoices and update parcel status, while the admin controls hubs, staff logins, reports and accounts from one place. The same system can be set up under any parcel company's own name and logo.",
     "role": "Product design and full stack engineering by Palpandi M",
     "imageUrl": "/assets/images/lenotech_cargo.webp",
     "imageSmall": "/assets/images/lenotech_cargo-640.webp",
