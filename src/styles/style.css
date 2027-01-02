@@ -2407,7 +2407,9 @@ html[lang="ta"] .nav-link {
   }
 
   .brand-tag {
-    display: none;
+    font-size: 0.6rem;
+    letter-spacing: 0;
+    white-space: nowrap;
   }
 }
 

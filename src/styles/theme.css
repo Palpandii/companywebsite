@@ -143,7 +143,7 @@ html {
 }
 
 .brand-tag {
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .nav-link {
@@ -2254,6 +2254,17 @@ html[lang="ta"] .work-sound-hint {
 @media (max-width: 400px) {
   .brand-link {
     gap: 6px;
+  }
+}
+
+/* Narrow phones: a slimmer language switch leaves room for the line under the company name */
+@media (max-width: 380px) {
+  .nav-actions {
+    gap: 8px;
+  }
+
+  .lang-switch button {
+    padding-inline: 8px;
   }
 }
 
