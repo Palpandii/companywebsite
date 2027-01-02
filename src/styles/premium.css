@@ -592,6 +592,36 @@ kbd {
   border-bottom-width: 2px;
 }
 
+/* Keys inside the search box: clickable, with a tap area larger than the key itself */
+.cmd-key {
+  position: relative;
+  padding: 0;
+  font: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.cmd-key::after {
+  content: '';
+  position: absolute;
+  inset: -12px -4px;
+}
+
+.cmd-key:hover kbd {
+  color: var(--carbon-deep);
+  border-color: var(--giallo);
+}
+
+.cmd-key:active kbd {
+  transform: translateY(1px);
+  background: var(--giallo);
+}
+
+.cmd-key kbd {
+  display: inline-block;
+}
+
 .cmd-backdrop {
   position: fixed;
   inset: 0;

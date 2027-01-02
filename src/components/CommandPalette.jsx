@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { SITE } from '../config.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { currentSlug, sectionHref } from '../lib/routes.js';
@@ -14,6 +14,7 @@ export default function CommandPalette({ onToast }) {
   const [active, setActive] = useState(0);
   const inputRef = useRef(null);
   const listRef = useRef(null);
+  const mouseAt = useRef('');
 
   const items = useMemo(() => {
     const go = (id) => () => {
@@ -154,11 +155,11 @@ export default function CommandPalette({ onToast }) {
     };
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!open) return;
     setQuery('');
     setActive(0);
-    requestAnimationFrame(() => inputRef.current?.focus());
+    inputRef.current?.focus();
   }, [open]);
 
   useEffect(() => setActive(0), [query]);
@@ -167,24 +168,46 @@ export default function CommandPalette({ onToast }) {
     listRef.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
   }, [active]);
 
-  if (!open) return null;
+  const close = () => setOpen(false);
 
   const run = (item) => {
-    setOpen(false);
+    if (!item) return;
+    close();
     setTimeout(item.run, 60);
   };
 
-  const onKeyDown = (e) => {
-    if (e.key === 'Escape') setOpen(false);
-    else if (e.key === 'ArrowDown') { e.preventDefault(); setActive((a) => (a + 1) % Math.max(1, filtered.length)); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); setActive((a) => (a - 1 + filtered.length) % Math.max(1, filtered.length)); }
-    else if (e.key === 'Enter' && filtered[active]) { e.preventDefault(); run(filtered[active]); }
+  const move = (step) => setActive((a) => (a + step + filtered.length) % Math.max(1, filtered.length));
+
+  // On window, so the keys work wherever the focus is while the search is open.
+  useEffect(() => {
+    if (!open) return undefined;
+    const keys = { Escape: close, ArrowDown: () => move(1), ArrowUp: () => move(-1), Enter: () => run(filtered[active]) };
+    const onKey = (e) => {
+      if (!keys[e.key] || e.isComposing) return; // isComposing: a Tamil keyboard is still finishing a word
+      e.preventDefault();
+      e.stopPropagation();
+      keys[e.key]();
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  });
+
+  if (!open) return null;
+
+  // Clicking a result or a key must not take the cursor out of the search box.
+  const keepTyping = (e) => e.target !== inputRef.current && e.preventDefault();
+
+  // The list scrolling under a resting mouse also fires mousemove: that must not undo an arrow key.
+  const onHover = (e, i) => {
+    const at = `${e.clientX},${e.clientY}`;
+    if (at !== mouseAt.current) setActive(i);
+    mouseAt.current = at;
   };
 
   let lastGroup = null;
   return (
     <div className="cmd-backdrop" onMouseDown={(e) => e.target === e.currentTarget && setOpen(false)}>
-      <div className="cmd-panel" role="dialog" aria-modal="true" aria-label={t('cmd.open')} onKeyDown={onKeyDown}>
+      <div className="cmd-panel" role="dialog" aria-modal="true" aria-label={t('cmd.open')} onMouseDown={keepTyping}>
         <div className="cmd-search">
           <Icon name="search" size={18} />
           <input
@@ -198,7 +221,7 @@ export default function CommandPalette({ onToast }) {
             aria-controls="cmd-list"
             aria-activedescendant={filtered[active] ? `cmd-opt-${active}` : undefined}
           />
-          <kbd>Esc</kbd>
+          <Key label={t('cmd.close')} onPress={close}>Esc</Key>
         </div>
         <ul className="cmd-list" id="cmd-list" role="listbox" ref={listRef}>
           {filtered.length === 0 && <li className="cmd-empty">{t('cmd.empty')}</li>}
@@ -213,7 +236,7 @@ export default function CommandPalette({ onToast }) {
                 role="option"
                 aria-selected={i === active}
                 className={`cmd-item${i === active ? ' is-active' : ''}`}
-                onMouseMove={() => setActive(i)}
+                onMouseMove={(e) => onHover(e, i)}
                 onClick={() => run(item)}
               >
                 <span className="cmd-item-icon"><Icon name={item.icon} size={16} /></span>
@@ -227,12 +250,21 @@ export default function CommandPalette({ onToast }) {
           })}
         </ul>
         <div className="cmd-footer">
-          <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
-          <span><kbd>↵</kbd> select</span>
+          <span><Key label={t('cmd.prev')} onPress={() => move(-1)}>↑</Key><Key label={t('cmd.next')} onPress={() => move(1)}>↓</Key> navigate</span>
+          <span><Key label={t('cmd.select')} onPress={() => run(filtered[active])}>↵</Key> select</span>
           <span className="cmd-brand">LenoTech</span>
         </div>
       </div>
     </div>
+  );
+}
+
+/** A key shown in the search box that can also be clicked or tapped. */
+function Key({ label, onPress, children }) {
+  return (
+    <button type="button" className="cmd-key" aria-label={label} tabIndex={-1} onClick={onPress}>
+      <kbd>{children}</kbd>
+    </button>
   );
 }
 
