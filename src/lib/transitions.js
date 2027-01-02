@@ -86,7 +86,7 @@ export function openProjectPage(project) {
 /** Look of a menu topic. Topics take turns: torn paper, curved wipe, torn paper... */
 function topicLook(id, nav) {
   const index = nav.findIndex((n) => n.id === id) + 1; // 0 is the home section
-  return { type: index % 2 ? 'curve' : 'tear', color: '#191b1f', accent: '#ff5a1f', title: index ? nav[index - 1].label : 'LenoTech' };
+  return { type: index % 2 ? 'curve' : 'tear', color: '#3b0f4a', accent: '#ff4a26', title: index ? nav[index - 1].label : 'LenoTech' };
 }
 
 /** Covers the page, jumps to a section behind the cover, then uncovers it there. */

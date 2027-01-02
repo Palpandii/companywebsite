@@ -13,7 +13,7 @@ const emblem = (size) => sharp(input).resize(size, size, { fit: 'contain', backg
 
 /** Emblem on a black tile, so the gold stays visible on light browser tabs and home screens. */
 const tile = async (size, radius, fill) => {
-    const bg = Buffer.from(`<svg width="${size}" height="${size}"><rect width="${size}" height="${size}" rx="${size * radius}" fill="#191b1f"/></svg>`);
+    const bg = Buffer.from(`<svg width="${size}" height="${size}"><rect width="${size}" height="${size}" rx="${size * radius}" fill="#3b0f4a"/></svg>`);
     return sharp(bg).composite([{ input: await emblem(Math.round(size * fill)) }]).png();
 };
 

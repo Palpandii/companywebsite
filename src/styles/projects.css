@@ -136,7 +136,7 @@
   padding: 5px 12px;
   font-size: 0.74rem;
   font-weight: 800;
-  color: #15161a;
+  color: #300b3d;
   background: var(--brand-accent);
   border-radius: 999px;
 }
@@ -183,7 +183,7 @@
   padding: 0 18px;
   font-size: 0.9rem;
   font-weight: 800;
-  color: #15161a;
+  color: #300b3d;
   text-decoration: none;
   background: var(--brand-accent);
   border: 1px solid var(--brand-accent);
@@ -203,7 +203,7 @@
   }
 
   .slat-btn:hover {
-    color: #15161a;
+    color: #300b3d;
     background: #fff;
     border-color: #fff;
   }

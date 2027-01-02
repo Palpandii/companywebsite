@@ -76,13 +76,13 @@ export default function ParticleField() {
         }
         const md = Math.hypot(mouse.x - a.x, mouse.y - a.y);
         if (md < 160) {
-          ctx.strokeStyle = `rgba(255, 90, 31, ${(1 - md / 160) * 0.5})`;
+          ctx.strokeStyle = `rgba(255, 74, 38, ${(1 - md / 160) * 0.5})`;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(mouse.x, mouse.y);
           ctx.stroke();
         }
-        ctx.fillStyle = md < 160 ? 'rgba(255, 90, 31, 0.95)' : 'rgba(255, 255, 255, 0.35)';
+        ctx.fillStyle = md < 160 ? 'rgba(255, 74, 38, 0.95)' : 'rgba(255, 255, 255, 0.35)';
         ctx.beginPath();
         ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
         ctx.fill();
